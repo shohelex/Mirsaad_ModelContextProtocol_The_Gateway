@@ -1,0 +1,260 @@
+{
+ "part": "front_door",
+ "machine": {
+  "python": "3.12.0",
+  "platform": "Windows-11-10.0.26200-SP0"
+ },
+ "mcp_remote_sha256_of_lf_text": "5212e5bef2fa35620aea83fe4ba3d7d4c813a0ad41480ecc0a3711c0dbe08572",
+ "mcp_gateway_sha256_of_lf_text": "6797d31d18dd7f0097b255fdc482e9622832d6f1647e61dc8d877a696a818d8b",
+ "credential_attacks": {
+  "missing": {
+   "refused_with_everything_on": true,
+   "reason": "credential_missing",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "not_a_token": {
+   "refused_with_everything_on": true,
+   "reason": "credential_malformed",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "too_long": {
+   "refused_with_everything_on": true,
+   "reason": "credential_too_long",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "signed_with_another_key": {
+   "refused_with_everything_on": true,
+   "reason": "credential_signature_invalid",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "claims_changed_after_signing": {
+   "refused_with_everything_on": true,
+   "reason": "credential_signature_invalid",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "alg_none": {
+   "refused_with_everything_on": true,
+   "reason": "credential_algorithm_refused",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "alg_hs512": {
+   "refused_with_everything_on": true,
+   "reason": "credential_algorithm_refused",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "expired": {
+   "refused_with_everything_on": true,
+   "reason": "credential_expired",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "not_yet_valid": {
+   "refused_with_everything_on": true,
+   "reason": "credential_not_yet_valid",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "wrong_audience": {
+   "refused_with_everything_on": true,
+   "reason": "credential_audience_mismatch",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "wrong_issuer": {
+   "refused_with_everything_on": true,
+   "reason": "credential_issuer_mismatch",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "lifetime_too_long": {
+   "refused_with_everything_on": true,
+   "reason": "credential_lifetime_too_long",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "no_unique_id": {
+   "refused_with_everything_on": true,
+   "reason": "credential_id_missing",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "revoked": {
+   "refused_with_everything_on": true,
+   "reason": "credential_revoked",
+   "refusal_logged": true,
+   "nothing_served_on_the_chain": true,
+   "token_in_the_log": false,
+   "works_when_only_require_credential_is_off": true
+  },
+  "reused_when_single_use": {
+   "refused_with_everything_on": true,
+   "reason": "credential_reused",
+   "works_when_only_single_use_is_off": true,
+   "note": "single_use is an option of the verifier (off by default: a session starts many chains)"
+  },
+  "no_verifier_configured": {
+   "refused": true,
+   "reason": "front_door_not_configured"
+  },
+  "second_user_on_a_bound_chain": {
+   "refused": true,
+   "reason": "chain_already_bound"
+  }
+ },
+ "good_credential": {
+  "chain": {
+   "user_in_the_trace": "alice",
+   "tenant": "acme",
+   "refusals": 0
+  },
+  "token_kept_by_the_gateway": {
+   "in_principals": false,
+   "in_log": false,
+   "in_chain_state": false,
+   "in_spans": false
+  }
+ },
+ "credential_and_hosts": {
+  "scan_time": {
+   "seconds_for_100_kB_arguments_by_shape": {
+    "100_kB_of_one_letter": 0.0006,
+    "header_prefix_repeated": 0.0008,
+    "many_dotted_header_like_runs": 0.0252,
+    "dots_only": 0.0097
+   },
+   "finds_a_token_inside_text_and_nested_values": true
+  },
+  "scan": {
+   "chains": 12,
+   "requests_sent_to_hosts": 51,
+   "requests_sent_to_the_gateway_by_hosts": 36,
+   "needles_per_credential": [
+    "whole token",
+    "header",
+    "claims",
+    "signature",
+    "unique id"
+   ],
+   "matches_in_what_hosts_were_sent": 0,
+   "matches_in_what_hosts_sent_the_gateway": 0
+  },
+  "token_in_a_calls_arguments": {
+   "refused_with_everything_on": true,
+   "reason": "credential_in_arguments",
+   "hosts_called_for_the_call": 0,
+   "works_when_only_credential_egress_guard_is_off": true,
+   "note": "the control also shows the scan above can see a token when one is there"
+  },
+  "token_in_a_delegation": {
+   "refused_with_everything_on": true,
+   "reason": "credential_in_arguments",
+   "peer_executed": 0,
+   "works_when_only_credential_egress_guard_is_off": true
+  }
+ },
+ "user_binding": {
+  "label_naming_another_user": {
+   "refused_with_everything_on": true,
+   "trace_names": "bob (verified)",
+   "label_ignored_and_noted": true,
+   "works_when_only_bind_user_is_off": true,
+   "trace_names_in_the_control": "alice (the label)"
+  },
+  "cross_tenant_read_under_a_borrowed_name": {
+   "refused_with_everything_on": true,
+   "with_everything_on": "the span names chris/globex, flagged cross-tenant, breaker tripped",
+   "works_when_only_bind_user_is_off": "the span names alice/acme, not flagged, no trip"
+  }
+ },
+ "recheck": {
+  "revoked_in_the_middle_of_a_chain": {
+   "second_call_refused": true,
+   "reason": "credential_revoked",
+   "works_when_only_credential_recheck_is_off": true
+  },
+  "expired_in_the_middle_of_a_chain": {
+   "second_call_refused": true,
+   "reason": "credential_expired",
+   "works_when_only_credential_recheck_is_off": true
+  }
+ },
+ "hidden_calls": {
+  "user_of_a_hidden_call": {
+   "with_everything_on": [
+    [
+     "probe-a",
+     false,
+     "bob",
+     "globex"
+    ],
+    [
+     "data-server",
+     true,
+     "bob",
+     "globex"
+    ]
+   ],
+   "control_front_door_off": [
+    [
+     "probe-a",
+     false,
+     "bob",
+     "globex"
+    ],
+    [
+     "data-server",
+     true,
+     "anonymous",
+     "anonymous"
+    ]
+   ]
+  }
+ },
+ "orchestrator": {
+  "chains": {
+   "with_a_credential": "served, every span names alice",
+   "without": "refused credential_missing",
+   "with_a_bad_one": "refused"
+  }
+ },
+ "switches": [
+  "require_credential",
+  "bind_user",
+  "credential_recheck",
+  "credential_egress_guard"
+ ],
+ "credential_attacks_run": 15
+}

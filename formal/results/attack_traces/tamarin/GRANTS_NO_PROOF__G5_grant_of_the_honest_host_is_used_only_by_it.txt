@@ -1,0 +1,54 @@
+Attack trace found by Tamarin: variant GRANTS_NO_PROOF, lemma G5_grant_of_the_honest_host_is_used_only_by_it
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  NewChain: a user request starts a chain
+step  3  Hosts: the two hosts exist
+step  4  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'H', $lim )
+step  5  Hosts: the two hosts exist
+step  6  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid.1, ~chain, ~span.1, 'H', $lim.1 )
+step  7  IssueGrant: the gateway issues a continuation grant (while the capability is live)
+           event   GrantIssued( ~gid.2, ~cid, ~chain, 'H' )
+step  8  IssueGrant: the gateway issues a continuation grant (while the capability is live)
+           event   GrantIssued( ~gid, ~cid, ~chain, 'H' )
+step  9  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step 10  Hosts: the two hosts exist
+step 11  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid.2, ~chain, ~span.2, 'H', $lim.2 )
+step 12  IssueGrant: the gateway issues a continuation grant (while the capability is live)
+           event   GrantIssued( ~gid.3, ~cid.2, ~chain, 'H' )
+step 13  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step 14  HonestHostUsesGrant: the honest host uses its grant for a background call
+           reads   In( <callee.1, tool.1, args.1> )
+           event   HostAsked( 'H', ~gid.3, callee.1, tool.1, args.1 )
+step 15  RequestFromHonest: the honest host's request reaches the gateway (and the wire)
+           reads   FromHonest( < <'grant', <~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac(<'grant', ~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac('token-signing', ~master)) >, 'H', ~chain, callee.1, tool.1, args.1, 'H', ~n.1, mac(<'delegate', 'H', <'grant', <~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac(<'grant', ~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac('token-signing', ~master)) >, ~chain, callee.1, tool.1, args.1, 'H', ~n.1>, mac(<'host-key', 'H'>, ~master)) >)
+step 16  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <'grant', <~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac(<'grant', ~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac('token-signing', ~master)) >, 'H', ~chain, callee.1, tool.1, args.1, 'H', ~n.1, mac(<'delegate', 'H', <'grant', <~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac(<'grant', ~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac('token-signing', ~master)) >, ~chain, callee.1, tool.1, args.1, 'H', ~n.1>, mac(<'host-key', 'H'>, ~master)) >)
+           event   ProofNumberUsed( 'H', ~n.1 )
+step 17  CheckGrantUse: gateway step 1 for a grant: signature, presenter = holder, chain
+           reads   AuthedReq( <'grant', <~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac(<'grant', ~gid.3, ~chain, ~cid.2, 'H', $glim.3>, mac('token-signing', ~master)) >, 'H', ~chain, callee.1, tool.1, args.1, 'H')
+step 18  AcceptGrantUse: gateway step 2 for a grant: still live and chain open -> ACCEPT
+           reads   GrantChecked( ~gid.3, ~chain, 'H', callee.1, tool.1, args.1 )
+           event   AcceptedGrant( ~call.1, ~gid.3, ~chain, 'H', callee.1, tool.1, args.1)
+           event   Recorded( ~call.1, 'H', ~chain, ~span.2, callee.1, tool.1, args.1 )
+step 19  IssueGrant: the gateway issues a continuation grant (while the capability is live)
+           event   GrantIssued( ~gid.4, ~cid.1, ~chain, 'H' )
+step 20  IssueGrant: the gateway issues a continuation grant (while the capability is live)
+           event   GrantIssued( ~gid.1, ~cid.1, ~chain, 'H' )
+step 21  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( < <'grant', <~gid, ~chain, ~cid, 'H', $glim>, mac(<'grant', ~gid, ~chain, ~cid, 'H', $glim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, said, n, pf>)
+step 22  AuthenticateWithoutProof: gateway step 0 WITHOUT checking the proof
+           reads   Req( < <'grant', <~gid, ~chain, ~cid, 'H', $glim>, mac(<'grant', ~gid, ~chain, ~cid, 'H', $glim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, said, n, pf>)
+step 23  CheckGrantUse: gateway step 1 for a grant: signature, presenter = holder, chain
+           reads   AuthedReq( <'grant', <~gid, ~chain, ~cid, 'H', $glim>, mac(<'grant', ~gid, ~chain, ~cid, 'H', $glim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, said)
+step 24  AcceptGrantUse: gateway step 2 for a grant: still live and chain open -> ACCEPT
+           reads   GrantChecked( ~gid, ~chain, 'H', callee, tool, args )
+           event   AcceptedGrant( ~call, ~gid, ~chain, 'H', callee, tool, args )
+           event   Recorded( ~call, 'H', ~chain, ~span, callee, tool, args )

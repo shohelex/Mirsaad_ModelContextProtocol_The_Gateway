@@ -1,0 +1,26 @@
+Attack trace found by Tamarin: variant V1_NO_HOLDER, lemma P4r_records_naming_the_honest_host_come_from_it
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  NewChain: a user request starts a chain
+step  3  Hosts: the two hosts exist
+step  4  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'M', $lim )
+step  5  Hosts: the two hosts exist
+step  6  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid.1, ~chain, ~span.1, 'M', $lim.1 )
+step  7  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( < <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, presenter, ~chain, callee, tool, args, 'H', n, pf>)
+step  8  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, presenter, ~chain, callee, tool, args, 'H', n, pf>)
+step  9  CheckTokenWithoutHolder: gateway step 1 WITHOUT 'presenter = holder' (caller taken from the body)
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, presenter, ~chain, callee, tool, args, 'H')
+step 10  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'M', $lim, 'H', ~chain, callee, tool, args)
+           event   Accepted( ~call, ~cid, ~chain, ~span, 'M', $lim, callee, tool, args)
+           event   ChainNamed( ~cid, ~chain )
+           event   Recorded( ~call, 'H', ~chain, ~span, callee, tool, args )

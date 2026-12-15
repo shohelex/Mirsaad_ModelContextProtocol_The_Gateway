@@ -1,0 +1,115 @@
+rule IssueGrant:
+  let gbody = <~gid, chain, cid, holder, $glim>
+      gtok  = <'grant', gbody, mac(<'grant', gbody>, sk)>
+  in
+  [ !Cap(holder, <<cid, chain, span, holder, lim>, sig>), LiveForGrants(cid, chain0, span),
+    !SignKey(sk), Fr(~gid) ]
+  --[ GrantIssued(~gid, cid, chain, holder) ]->
+  [ LiveForGrants(cid, chain0, span), GrantLive(~gid, chain0, span, holder), !GrantTok(holder, gtok) ]
+
+rule GiveGrantToMalicious:
+  [ !GrantTok('M', g) ] --> [ Out(g) ]
+
+rule GiveGrantToHonestOnTheWire:
+  [ !GrantTok('H', g) ] --> [ Out(g) ]
+
+rule HonestHostUsesGrant:
+  let g   = <'grant', <gid, chain, pcid, 'H', glim>, gsig>
+      req = <g, 'H', chain, callee, tool, args, 'H', ~n,
+             mac(<'delegate', 'H', g, chain, callee, tool, args, 'H', ~n>, hk)>
+  in
+  [ !GrantTok('H', g), !HostKey('H', hk), Fr(~n), In(<callee, tool, args>) ]
+  --[ HostAsked('H', gid, callee, tool, args) ]->
+  [ FromHonest(req) ]
+
+rule CheckGrantUse:
+  let gbody = <gid, chain, pcid, holder, glim>
+      g     = <'grant', gbody, mac(<'grant', gbody>, sk)>
+  in
+  [ AuthedReq(g, holder, chain, callee, tool, args, said), !SignKey(sk) ]
+  --> [ GrantChecked(gid, chain, holder, callee, tool, args) ]
+
+#ifdef NO_HOLDER
+
+rule CheckGrantUseWithoutHolder:
+  let gbody = <gid, chain, pcid, holder, glim>
+      g     = <'grant', gbody, mac(<'grant', gbody>, sk)>
+  in
+  [ AuthedReq(g, presenter, chain, callee, tool, args, said), !SignKey(sk) ]
+  --> [ GrantChecked(gid, chain, holder, callee, tool, args) ]
+#endif
+
+rule AcceptGrantUse:
+  [ GrantChecked(gid, chain, holder, callee, tool, args),
+    GrantLive(gid, chain0, span0, holder), ChainOpen(chain), Fr(~call) ]
+  --[ AcceptedGrant(~call, gid, chain, holder, callee, tool, args),
+      Recorded(~call, holder, chain0, span0, callee, tool, args) ]->
+  [ ChainOpen(chain), ToHost(~call, callee, tool, args) ]
+
+rule ChainEnds:
+  [ ChainOpen(chain) ] --[ ChainTornDown(chain) ]-> [ ]
+
+#ifdef not NO_EXPIRY
+rule GrantExpires:
+  [ GrantLive(gid, chain0, span0, holder) ] --[ GrantExpired(gid) ]-> [ ]
+#else
+rule GrantExpires:
+  [ GrantLive(gid, chain0, span0, holder) ] --[ GrantExpired(gid) ]-> [ GrantLive(gid, chain0, span0, holder) ]
+#endif
+
+#ifdef NO_TEARDOWN
+
+rule AcceptGrantUseAfterTeardown:
+  [ GrantChecked(gid, chain, holder, callee, tool, args),
+    GrantLive(gid, chain0, span0, holder), Fr(~call) ]
+  --[ AcceptedGrant(~call, gid, chain, holder, callee, tool, args),
+      Recorded(~call, holder, chain0, span0, callee, tool, args) ]->
+  [ ToHost(~call, callee, tool, args) ]
+#endif
+
+#ifdef NO_SINGLE_USE
+
+rule AcceptGrantUseAgain:
+  [ GrantChecked(gid, chain, holder, callee, tool, args),
+    GrantLive(gid, chain0, span0, holder), ChainOpen(chain), Fr(~call) ]
+  --[ AcceptedGrant(~call, gid, chain, holder, callee, tool, args),
+      Recorded(~call, holder, chain0, span0, callee, tool, args) ]->
+  [ GrantLive(gid, chain0, span0, holder), ChainOpen(chain), ToHost(~call, callee, tool, args) ]
+#endif
+
+lemma S5_background_work_after_return_runs:
+  exists-trace
+  "Ex call gid cid chain callee tool args #i #j #k #m.
+      GrantIssued(gid, cid, chain, 'H') @ i & Returned(cid) @ j
+    & HostAsked('H', gid, callee, tool, args) @ m
+    & AcceptedGrant(call, gid, chain, 'H', callee, tool, args) @ k & #i < #j & #j < #k"
+
+lemma G1a_a_grant_that_is_used_was_issued_to_its_holder:
+  "All call gid chain holder callee tool args #i.
+      AcceptedGrant(call, gid, chain, holder, callee, tool, args) @ i
+      ==> (Ex cid chain2 #j. GrantIssued(gid, cid, chain2, holder) @ j & #j < #i)"
+
+lemma G1b_a_grant_is_issued_only_while_the_parent_is_open [use_induction]:
+  "All gid cid chain holder #j.
+      GrantIssued(gid, cid, chain, holder) @ j
+      ==> not (Ex #k. Returned(cid) @ k & #k < #j)"
+
+lemma G2_grant_is_used_at_most_once:
+  "All call1 call2 gid chain1 chain2 h1 h2 c1 c2 t1 t2 a1 a2 #i #k.
+      AcceptedGrant(call1, gid, chain1, h1, c1, t1, a1) @ i
+    & AcceptedGrant(call2, gid, chain2, h2, c2, t2, a2) @ k ==> #i = #k"
+
+lemma G3_no_use_after_the_chain_is_torn_down [use_induction]:
+  "All call gid chain holder callee tool args #i.
+      AcceptedGrant(call, gid, chain, holder, callee, tool, args) @ i
+      ==> not (Ex #k. ChainTornDown(chain) @ k & #k < #i)"
+
+lemma G4_no_use_after_expiry:
+  "All call gid chain holder callee tool args #i.
+      AcceptedGrant(call, gid, chain, holder, callee, tool, args) @ i
+      ==> not (Ex #k. GrantExpired(gid) @ k & #k < #i)"
+
+lemma G5_grant_of_the_honest_host_is_used_only_by_it:
+  "All call gid chain callee tool args #i.
+      AcceptedGrant(call, gid, chain, 'H', callee, tool, args) @ i
+      ==> (Ex #j. HostAsked('H', gid, callee, tool, args) @ j & #j < #i)"

@@ -1,0 +1,55 @@
+Attack trace found by Tamarin: variant NO_HOLDER_TRACE, lemma P5_a_capability_is_accepted_only_in_its_own_chain
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  3  NewChain: a user request starts a chain
+step  4  Hosts: the two hosts exist
+step  5  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'M', $lim )
+step  6  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  7  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  8  Hosts: the two hosts exist
+step  9  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid.1, ~chain, ~span.1, 'H', $lim.1 )
+step 10  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step 11  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( < <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', named, callee, tool, args, said, n, mac(<'delegate', 'M', <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, named, callee, tool, args, said, n>, mac(<'host-key', 'M'>, ~master)) >)
+step 12  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', named, callee, tool, args, said, n, mac(<'delegate', 'M', <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, named, callee, tool, args, said, n>, mac(<'host-key', 'M'>, ~master)) >)
+           event   ProofNumberUsed( 'M', n )
+step 13  CheckTokenWithoutChain: gateway step 1 WITHOUT 'chain in request = chain in token'
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', named, callee, tool, args, said)
+step 14  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( < <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee.1, tool.1, args.1, said.1, n.1, mac(<'delegate', 'M', <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, ~chain, callee.1, tool.1, args.1, said.1, n.1>, mac(<'host-key', 'M'>, ~master)) >)
+step 15  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee.1, tool.1, args.1, said.1, n.1, mac(<'delegate', 'M', <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, ~chain, callee.1, tool.1, args.1, said.1, n.1>, mac(<'host-key', 'M'>, ~master)) >)
+           event   ProofNumberUsed( 'M', n.1 )
+step 16  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee.1, tool.1, args.1, said.1)
+step 17  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( < <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee.2, tool.2, args.2, said.2, n.2, mac(<'delegate', 'M', <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, ~chain, callee.2, tool.2, args.2, said.2, n.2>, mac(<'host-key', 'M'>, ~master)) >)
+step 18  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee.2, tool.2, args.2, said.2, n.2, mac(<'delegate', 'M', <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, ~chain, callee.2, tool.2, args.2, said.2, n.2>, mac(<'host-key', 'M'>, ~master)) >)
+           event   ProofNumberUsed( 'M', n.2 )
+step 19  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'M', $lim>, mac(<~cid, ~chain, ~span, 'M', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee.2, tool.2, args.2, said.2)
+step 20  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'M', $lim, 'M', ~chain, callee.2, tool.2, args.2)
+           event   Accepted( ~call.2, ~cid, ~chain, ~span, 'M', $lim, callee.2, tool.2, args.2)
+           event   ChainNamed( ~cid, ~chain )
+           event   Recorded( ~call.2, 'M', ~chain, ~span, callee.2, tool.2, args.2 )
+step 21  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'M', $lim, 'M', ~chain, callee.1, tool.1, args.1)
+           event   Accepted( ~call.1, ~cid, ~chain, ~span, 'M', $lim, callee.1, tool.1, args.1)
+           event   ChainNamed( ~cid, ~chain )
+           event   Recorded( ~call.1, 'M', ~chain, ~span, callee.1, tool.1, args.1 )
+step 22  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'M', $lim, 'M', named, callee, tool, args)
+           event   Accepted( ~call, ~cid, ~chain, ~span, 'M', $lim, callee, tool, args)
+           event   ChainNamed( ~cid, named )
+           event   Recorded( ~call, 'M', ~chain, ~span, callee, tool, args )

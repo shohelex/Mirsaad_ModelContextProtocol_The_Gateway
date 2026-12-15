@@ -1,0 +1,26 @@
+Attack trace found by Tamarin: variant NO_REVOKE, lemma P1_parent_still_open
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  3  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  4  NewChain: a user request starts a chain
+step  5  Hosts: the two hosts exist
+step  6  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'H', $lim )
+step  7  ParentReturns: the parent call returns (a correct gateway removes the capability now)
+           event   Returned( ~cid )
+step  8  HonestHostAsks: the honest host asks for a delegation, with a proof made with its own key
+           reads   In( <callee, tool, args> )
+           event   HostAsked( 'H', ~cid, callee, tool, args )
+step  9  RequestFromHonest: the honest host's request reaches the gateway (and the wire)
+           reads   FromHonest( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H', ~n, mac(<'delegate', 'H', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee, tool, args, 'H', ~n>, mac(<'host-key', 'H'>, ~master)) >)
+step 10  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H', ~n, mac(<'delegate', 'H', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee, tool, args, 'H', ~n>, mac(<'host-key', 'H'>, ~master)) >)
+           event   ProofNumberUsed( 'H', ~n )
+step 11  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H')

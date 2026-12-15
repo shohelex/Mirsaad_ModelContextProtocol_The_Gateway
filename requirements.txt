@@ -1,0 +1,14 @@
+opentelemetry-api==1.44.0
+opentelemetry-sdk==1.38.0
+cryptography==50.0.2
+requests==2.34.2
+python-dotenv==1.1.1
+numpy==2.3.4
+scipy==1.16.2
+scikit-learn==1.7.2
+torch==2.12.0
+torch-geometric==2.7.0
+sentence-transformers==6.1.0
+openai==3.40.0
+mcp==1.25.0
+pytest==8.4.2

@@ -1,0 +1,40 @@
+tamarin: '.' property holds (or, for the S lemmas, an example run exists)   'X' attack found   '!' the sanity example does NOT exist (model is broken)   '?' no answer   '-' not run   '*' after a mark: decided by the run that uses the goal ranking of oracle.py
+
+variant                 S1   S2   S3   S4   P1  P2a  P2b   P3  P3b   P4  P4r  P4c   P5   S5  G1a  G1b   G2   G3   G4   G5   what is different
+-- main model and its weakenings
+main                     .    .    .    .    .    .    .    .    .    .    .    .    .    -    -    -    -    -    -    -   the model as coded
+NO_REVOKE                .    .    .    -    X    .    .    .    .    .    .    .    .    -    -    -    -    -    -    -   capability not revoked when the parent call returns
+NO_RECORD                .    .    .    -    -    X    X    .    .    .    .    .    .    -    -    -    -    -    -    -   gateway may accept without writing the record
+NO_SIG                   .    .    .    -    .    .    .    X    .    .    .    .    X    -    -    -    -    -    -    -   gateway may skip the signature check
+NO_HOLDER                .    .    .    -    -    .    .    .    .   X*   X*   X*    .    -    -    -    -    -    -    -   gateway may skip 'presenter = holder'; caller taken from the body
+NO_TRACE                 .    .    .    -    -    .    .    .    .    .    .    .    X    -    -    -    -    -    -    -   gateway may skip 'chain in request = chain in token'
+NO_HOLDER_TRACE          .    .    .    -   .*    .    .    .    .   X*   X*    ?    X    -    -    -    -    -    -    -   both of the two above (the code's one holder_binding switch)
+NO_PROOF                 .    .    .    -    .    .    .    .    .    X    X   X*    .    -    -    -    -    -    -    -   gateway may skip the check of the host's proof
+NO_REPLAY                .    .    .    -    .    .    .    .    .    .    .   X*    .    -    -    -    -    -    -    -   gateway may accept the same proof twice
+NO_HOST_CHECK            .    .    .    .    -    .    X    .    .    .    .    -    .    -    -    -    -    -    -    -   a host runs a call without checking who sent it
+-- other situations
+PRIVATE                  .    .    .    .    .    .    .    .    .    .    .    .    .    -    -    -    -    -    -    -   channel between gateway and honest host is private
+ISOLATED                 .    .    .    .    .    .    .    .    .    .    .    .    .    -    -    -    -    -    -    -   hosts cannot reach each other's tool endpoints
+SHARED_SECRET            .    .    .    .    .    .    X    .    .    X    X    X    .    -    -    -    -    -    -    -   one secret for all hosts, readable network, hosts can reach each other
+-- first-round mode (one shared secret), private channel, isolated hosts
+V1                       .    .    .    .    .    .    .    .    .    .    .    .    .    -    -    -    -    -    -    -   first round as intended: private channel, isolated hosts
+V1_PRIVATE_ONLY          .    .    .    -    .    .    X    .    .    .    .    .    .    -    -    -    -    -    -    -   first round, private channel only (hosts can reach each other)
+V1_ISOLATED_ONLY         .    .    .    -    .    .    .    .    .    X    X    X    .    -    -    -    -    -    -    -   first round, isolated hosts only (readable network)
+V1_NO_REVOKE             .    .    .    .    X    .    .    .    .    .    .    .    .    -    -    -    -    -    -    -   ... and no revocation
+V1_NO_RECORD             .    .    .    .    -    X    X    .    .    .    .    -    .    -    -    -    -    -    -    -   ... and no record
+V1_NO_SIG                .    .    .    -    .    .    .    X    .    X    X   X*    X    -    -    -    -    -    -    -   ... and no signature check
+V1_NO_HOLDER             .    .    .    .    -    .    .    .    .    .    X    -    .    -    -    -    -    -    -    -   ... and no presenter/holder check
+V1_NO_TRACE              .    .    .    .    -    .    .    .    .    .    .    -    X    -    -    -    -    -    -    -   ... and no chain check
+V1_NO_HOLDER_TRACE       .    .    .    -    .    .    .    .    .    .    X    .    X    -    -    -    -    -    -    -   ... and neither (the code's one holder_binding switch)
+-- continuation grants
+GRANTS                   .    .    .    -    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .   main model plus continuation grants
+GRANTS_NO_REVOKE         .    .    .    -    -    -    -    -    -    -    -    -    -    -    -    X    -    -    -    -   ... capabilities not revoked, so a grant can be asked for late
+GRANTS_NO_TEARDOWN       .    .    .    -    -    -    -    -    -    -    -    -    -    -    -    -    -    X    -    -   ... a grant survives the end of its chain
+GRANTS_NO_SINGLE_USE     .    .    .    -    -    -    -    -    -    -    -    -    -    -    -    -    ?    -    -    -   ... a grant can be used again
+GRANTS_NO_EXPIRY         .    .    .    -    -    -    -    -    -    -    -    -    -    -    -    -    -    -    X    -   ... a grant never expires
+GRANTS_NO_PROOF          .    .    .    -    -    -    -    -    -    -    -    -    -    -    -    -    -    -    -   X*   ... the proof is not checked
+GRANTS_NO_HOLDER         .    .    .    -    -    -    -    -    -    -    -    -    -    -    -    -    -    -    -   X*   ... presenter is not compared with holder
+
+column key: S1 = S1_honest_delegation_runs  S2 = S2_malicious_hosts_own_delegation_runs  S3 = S3_accept_then_return  S4 = S4_malicious_host_can_pick_its_chain  P1 = P1_parent_still_open  P2a = P2a_accepted_means_recorded  P2b = P2b_every_run_on_the_honest_host_was_recorded_first  P3 = P3_only_genuine_capabilities_are_accepted  P3b = P3b_only_ids_that_were_minted_are_accepted  P4 = P4_capability_of_the_honest_host_is_accepted_only_from_it  P4r = P4r_records_naming_the_honest_host_come_from_it  P4c = P4c_a_request_of_the_honest_host_is_accepted_once  P5 = P5_a_capability_is_accepted_only_in_its_own_chain  S5 = S5_background_work_after_return_runs  G1a = G1a_a_grant_that_is_used_was_issued_to_its_holder  G1b = G1b_a_grant_is_issued_only_while_the_parent_is_open  G2 = G2_grant_is_used_at_most_once  G3 = G3_no_use_after_the_chain_is_torn_down  G4 = G4_no_use_after_expiry  G5 = G5_grant_of_the_honest_host_is_used_only_by_it
+
+Tamarin's own checks on every variant's theory (rules well formed; derivation check): all ok

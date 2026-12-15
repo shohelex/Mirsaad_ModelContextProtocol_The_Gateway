@@ -1,0 +1,28 @@
+Attack trace found by Tamarin: variant GRANTS_NO_TEARDOWN, lemma G3_no_use_after_the_chain_is_torn_down
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  NewChain: a user request starts a chain
+step  2  ChainEnds: the chain ends; a correct gateway stops its grants now
+           event   ChainTornDown( ~chain )
+step  3  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  4  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  5  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  6  Hosts: the two hosts exist
+step  7  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'H', $lim )
+step  8  IssueGrant: the gateway issues a continuation grant (while the capability is live)
+           event   GrantIssued( ~gid, ~cid, ~chain, 'H' )
+step  9  HonestHostUsesGrant: the honest host uses its grant for a background call
+           reads   In( <callee, tool, args> )
+           event   HostAsked( 'H', ~gid, callee, tool, args )
+step 10  RequestFromHonest: the honest host's request reaches the gateway (and the wire)
+           reads   FromHonest( < <'grant', <~gid, ~chain, ~cid, 'H', $glim>, mac(<'grant', ~gid, ~chain, ~cid, 'H', $glim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H', ~n, mac(<'delegate', 'H', <'grant', <~gid, ~chain, ~cid, 'H', $glim>, mac(<'grant', ~gid, ~chain, ~cid, 'H', $glim>, mac('token-signing', ~master)) >, ~chain, callee, tool, args, 'H', ~n>, mac(<'host-key', 'H'>, ~master)) >)
+step 11  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <'grant', <~gid, ~chain, ~cid, 'H', $glim>, mac(<'grant', ~gid, ~chain, ~cid, 'H', $glim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H', ~n, mac(<'delegate', 'H', <'grant', <~gid, ~chain, ~cid, 'H', $glim>, mac(<'grant', ~gid, ~chain, ~cid, 'H', $glim>, mac('token-signing', ~master)) >, ~chain, callee, tool, args, 'H', ~n>, mac(<'host-key', 'H'>, ~master)) >)
+           event   ProofNumberUsed( 'H', ~n )
+step 12  CheckGrantUse: gateway step 1 for a grant: signature, presenter = holder, chain
+           reads   AuthedReq( <'grant', <~gid, ~chain, ~cid, 'H', $glim>, mac(<'grant', ~gid, ~chain, ~cid, 'H', $glim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H')

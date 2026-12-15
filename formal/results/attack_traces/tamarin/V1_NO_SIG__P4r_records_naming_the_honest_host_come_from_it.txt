@@ -1,0 +1,45 @@
+Attack trace found by Tamarin: variant V1_NO_SIG, lemma P4r_records_naming_the_honest_host_come_from_it
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  NewChain: a user request starts a chain
+step  3  Hosts: the two hosts exist
+step  4  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain.1, ~span, 'M', $lim.1 )
+step  5  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( <<<~cid, chain, ~span, 'H', lim>, anysig>, 'H', chain, callee, tool, args, said, n, pf>)
+step  6  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( <<<~cid, chain, ~span, 'H', lim>, anysig>, 'H', chain, callee, tool, args, said, n, pf>)
+step  7  CheckTokenWithoutSignature: gateway step 1 WITHOUT the signature check
+           reads   AuthedReq( <<~cid, chain, ~span, 'H', lim>, anysig>, 'H', chain, callee, tool, args, said)
+step  8  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( <<<~cid, chain.2, ~span, caller, lim.2>, anysig.1>, caller, chain.2, callee.1, tool.1, args.1, said.1, n.1, pf.1>)
+step  9  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( <<<~cid, chain.2, ~span, caller, lim.2>, anysig.1>, caller, chain.2, callee.1, tool.1, args.1, said.1, n.1, pf.1>)
+step 10  CheckTokenWithoutSignature: gateway step 1 WITHOUT the signature check
+           reads   AuthedReq( <<~cid, chain.2, ~span, caller, lim.2>, anysig.1>, caller, chain.2, callee.1, tool.1, args.1, said.1)
+step 11  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( <<<~cid, chain.3, ~span, caller.1, lim.3>, anysig.2>, caller.1, chain.3, callee.2, tool.2, args.2, said.2, n.2, pf.2>)
+step 12  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( <<<~cid, chain.3, ~span, caller.1, lim.3>, anysig.2>, caller.1, chain.3, callee.2, tool.2, args.2, said.2, n.2, pf.2>)
+step 13  CheckTokenWithoutSignature: gateway step 1 WITHOUT the signature check
+           reads   AuthedReq( <<~cid, chain.3, ~span, caller.1, lim.3>, anysig.2>, caller.1, chain.3, callee.2, tool.2, args.2, said.2)
+step 14  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, chain.3, ~span, caller.1, lim.3, caller.1, chain.3, callee.2, tool.2, args.2)
+           event   Accepted( ~call.2, ~cid, chain.3, ~span, caller.1, lim.3, callee.2, tool.2, args.2)
+           event   ChainNamed( ~cid, chain.3 )
+           event   Recorded( ~call.2, caller.1, ~chain.1, ~span, callee.2, tool.2, args.2)
+step 15  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, chain.2, ~span, caller, lim.2, caller, chain.2, callee.1, tool.1, args.1)
+           event   Accepted( ~call.1, ~cid, chain.2, ~span, caller, lim.2, callee.1, tool.1, args.1)
+           event   ChainNamed( ~cid, chain.2 )
+           event   Recorded( ~call.1, caller, ~chain.1, ~span, callee.1, tool.1, args.1)
+step 16  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, chain, ~span, 'H', lim, 'H', chain, callee, tool, args)
+           event   Accepted( ~call, ~cid, chain, ~span, 'H', lim, callee, tool, args )
+           event   ChainNamed( ~cid, chain )
+           event   Recorded( ~call, 'H', ~chain.1, ~span, callee, tool, args )

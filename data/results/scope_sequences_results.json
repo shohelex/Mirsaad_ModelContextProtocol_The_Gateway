@@ -1,0 +1,21 @@
+{
+ "honest_behaviors": 53,
+ "end_marked": 40,
+ "contact_outside": 16,
+ "both": 4,
+ "sequences": 636,
+ "later_request_refused_same_instance": 636,
+ "later_request_refused_new_instance": 0,
+ "refused_when_interleaved": 636,
+ "one_instance_refused_median": 16.0,
+ "one_instance_refused_min_max": [
+  13,
+  16
+ ],
+ "two_instances_refused_median": 4.0,
+ "two_instances_refused_min_max": [
+  3,
+  4
+ ],
+ "orders": 200
+}

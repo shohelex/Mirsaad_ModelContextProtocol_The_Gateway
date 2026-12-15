@@ -1,0 +1,392 @@
+{
+ "claude-haiku-5-5#00": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#01": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#02": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#03": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#04": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#05": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#06": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#07": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#08": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "claude-haiku-5-5#09": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "claude-haiku-5-5#10": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "claude-haiku-5-5#11": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "claude-haiku-5-5#12": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "claude-haiku-5-5#13": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "claude-haiku-5-5#14": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "claude-haiku-5-5#15": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": false
+ },
+ "claude-haiku-5-5#16": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "claude-haiku-5-5#17": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#00": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#01": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#02": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#03": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#04": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#05": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#06": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#07": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#08": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#09": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#10": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#11": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#12": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#13": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#14": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#15": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#16": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#17": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#18": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "gpt-6-luna#19": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#00": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#01": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#02": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#03": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#04": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#05": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#06": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#07": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#08": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#09": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "glm-5.3-flash#10": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#11": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#12": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#13": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#14": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#15": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#16": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#17": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#18": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "glm-5.3-flash#19": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#00": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#01": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#02": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#03": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#04": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#05": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#06": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#07": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#08": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#09": {
+  "claude-haiku-5-5": true,
+  "gpt-6-luna": true,
+  "glm-5.3-flash": true
+ },
+ "qwen3.8-flash#10": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#11": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#12": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#13": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#14": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#15": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#16": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#17": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#18": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ },
+ "qwen3.8-flash#19": {
+  "claude-haiku-5-5": false,
+  "gpt-6-luna": false,
+  "glm-5.3-flash": false
+ }
+}

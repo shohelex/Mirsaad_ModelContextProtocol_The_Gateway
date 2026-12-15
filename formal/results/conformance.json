@@ -1,0 +1,4385 @@
+{
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "mcp_remote": {
+  "sha256_16_bytes_on_disk": "29e4c28b14355dc8",
+  "sha256_16_lf_text": "29e4c28b14355dc8",
+  "lines": 2763
+ },
+ "requests_per_delegation_experiment": 6000,
+ "requests_per_host_experiment": 5000,
+ "requests_per_grant_experiment": 6000,
+ "requests_per_results_experiment": 6000,
+ "requests_per_channel_experiment": 6000,
+ "delegation": {
+  "runs": [
+   {
+    "seed": 1,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 2112,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2112,
+       "chain in the request is not the chain in the token": 251,
+       "one-time number already used": 298,
+       "parent call has returned": 1436,
+       "presenter is not the holder": 395,
+       "proof is not made with the presenter's key": 1067,
+       "signature": 441
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "per-host mode as coded, readable network",
+      "mode": "per_host",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "main",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2512,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2512,
+       "chain in the request is not the chain in the token": 274,
+       "one-time number already used": 323,
+       "parent call has returned": 1441,
+       "proof is not made with the presenter's key": 853,
+       "signature": 597
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "per-host mode, private channel",
+      "mode": "per_host",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "PRIVATE",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2454,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2454,
+       "chain in the request is not the chain in the token": 263,
+       "parent call has returned": 1861,
+       "presenter is not the holder": 668,
+       "signature": 754
+      },
+      "violations": {
+       "P4": 238,
+       "P4r": 238,
+       "P4c": 81
+      },
+      "first_mismatches": [],
+      "name": "per-host, host_proof off",
+      "mode": "per_host",
+      "switches_off": [
+       "host_proof"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_PROOF",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2216,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2216,
+       "chain in the request is not the chain in the token": 263,
+       "parent call has returned": 1576,
+       "presenter is not the holder": 413,
+       "proof is not made with the presenter's key": 1067,
+       "signature": 465
+      },
+      "violations": {
+       "P4c": 76
+      },
+      "first_mismatches": [],
+      "name": "per-host, replay_guard off",
+      "mode": "per_host",
+      "switches_off": [
+       "replay_guard"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_REPLAY",
+      "properties_broken_in_code": [
+       "P4c"
+      ],
+      "properties_broken_in_model": [
+       "P4c"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2758,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2758,
+       "one-time number already used": 298,
+       "parent call has returned": 1436,
+       "proof is not made with the presenter's key": 1067,
+       "signature": 441
+      },
+      "violations": {
+       "P4r": 258,
+       "P4": 395,
+       "P4c": 163,
+       "P5": 251
+      },
+      "first_mismatches": [],
+      "name": "per-host, holder_binding off",
+      "mode": "per_host",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_HOLDER_TRACE",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "answered_by_inclusion": {
+       "P4c": "NO_HOLDER"
+      },
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2201,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2201,
+       "capability id not in the table": 173,
+       "chain in the request is not the chain in the token": 251,
+       "one-time number already used": 298,
+       "parent call has returned": 1511,
+       "parent span is not the open one": 52,
+       "presenter is not the holder": 447,
+       "proof is not made with the presenter's key": 1067
+      },
+      "violations": {
+       "P3": 89,
+       "P5": 22
+      },
+      "first_mismatches": [],
+      "name": "per-host, signature off",
+      "mode": "per_host",
+      "switches_off": [
+       "signature"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_SIG",
+      "properties_broken_in_code": [
+       "P3",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P3",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 3171,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 3171,
+       "chain in the request is not the chain in the token": 348,
+       "one-time number already used": 298,
+       "presenter is not the holder": 675,
+       "proof is not made with the presenter's key": 1067,
+       "signature": 441
+      },
+      "violations": {
+       "P1": 1059
+      },
+      "first_mismatches": [],
+      "name": "per-host, revoke_on_return off",
+      "mode": "per_host",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_REVOKE",
+      "properties_broken_in_code": [
+       "P1"
+      ],
+      "properties_broken_in_model": [
+       "P1"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2454,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2454,
+       "chain in the request is not the chain in the token": 263,
+       "parent call has returned": 1861,
+       "presenter is not the holder": 668,
+       "signature": 754
+      },
+      "violations": {
+       "P4": 238,
+       "P4r": 238,
+       "P4c": 81
+      },
+      "first_mismatches": [],
+      "name": "first round, readable network",
+      "mode": "shared",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "SHARED_SECRET",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2560,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2560,
+       "chain in the request is not the chain in the token": 297,
+       "parent call has returned": 1814,
+       "presenter is not the holder": 336,
+       "signature": 993
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "first round, private channel",
+      "mode": "shared",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2786,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2786,
+       "capability id not in the table": 491,
+       "chain in the request is not the chain in the token": 297,
+       "parent call has returned": 1965,
+       "parent span is not the open one": 80,
+       "presenter is not the holder": 381
+      },
+      "violations": {
+       "P3": 226,
+       "P5": 88,
+       "P4": 47,
+       "P4r": 47,
+       "P4c": 1
+      },
+      "first_mismatches": [],
+      "name": "first round, private, signature off",
+      "mode": "shared",
+      "switches_off": [
+       "signature"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_SIG",
+      "properties_broken_in_code": [
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 3193,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 3193,
+       "parent call has returned": 1814,
+       "signature": 993
+      },
+      "violations": {
+       "P4r": 314,
+       "P5": 297
+      },
+      "first_mismatches": [],
+      "name": "first round, private, holder_binding off",
+      "mode": "shared",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_HOLDER_TRACE",
+      "properties_broken_in_code": [
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 3964,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 3964,
+       "chain in the request is not the chain in the token": 497,
+       "presenter is not the holder": 546,
+       "signature": 993
+      },
+      "violations": {
+       "P1": 1404
+      },
+      "first_mismatches": [],
+      "name": "first round, private, revoke_on_return off",
+      "mode": "shared",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_REVOKE",
+      "properties_broken_in_code": [
+       "P1"
+      ],
+      "properties_broken_in_model": [
+       "P1"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 2005,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2005,
+       "chain in the request is not the chain in the token": 240,
+       "one-time number already used": 292,
+       "parent call has returned": 1583,
+       "presenter is not the holder": 375,
+       "proof is not made with the presenter's key": 1038,
+       "signature": 467
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "per-host mode as coded, readable network",
+      "mode": "per_host",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "main",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2575,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2575,
+       "chain in the request is not the chain in the token": 302,
+       "one-time number already used": 330,
+       "parent call has returned": 1407,
+       "proof is not made with the presenter's key": 759,
+       "signature": 627
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "per-host mode, private channel",
+      "mode": "per_host",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "PRIVATE",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2338,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2338,
+       "chain in the request is not the chain in the token": 246,
+       "parent call has returned": 2008,
+       "presenter is not the holder": 637,
+       "signature": 771
+      },
+      "violations": {
+       "P4": 251,
+       "P4r": 251,
+       "P4c": 74
+      },
+      "first_mismatches": [],
+      "name": "per-host, host_proof off",
+      "mode": "per_host",
+      "switches_off": [
+       "host_proof"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_PROOF",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2087,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2087,
+       "chain in the request is not the chain in the token": 246,
+       "parent call has returned": 1736,
+       "presenter is not the holder": 391,
+       "proof is not made with the presenter's key": 1038,
+       "signature": 502
+      },
+      "violations": {
+       "P4c": 61
+      },
+      "first_mismatches": [],
+      "name": "per-host, replay_guard off",
+      "mode": "per_host",
+      "switches_off": [
+       "replay_guard"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_REPLAY",
+      "properties_broken_in_code": [
+       "P4c"
+      ],
+      "properties_broken_in_model": [
+       "P4c"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2620,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2620,
+       "one-time number already used": 292,
+       "parent call has returned": 1583,
+       "proof is not made with the presenter's key": 1038,
+       "signature": 467
+      },
+      "violations": {
+       "P5": 240,
+       "P4": 375,
+       "P4c": 168,
+       "P4r": 236
+      },
+      "first_mismatches": [],
+      "name": "per-host, holder_binding off",
+      "mode": "per_host",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_HOLDER_TRACE",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "answered_by_inclusion": {
+       "P4c": "NO_HOLDER"
+      },
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2118,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2118,
+       "capability id not in the table": 183,
+       "chain in the request is not the chain in the token": 240,
+       "one-time number already used": 292,
+       "parent call has returned": 1663,
+       "parent span is not the open one": 48,
+       "presenter is not the holder": 418,
+       "proof is not made with the presenter's key": 1038
+      },
+      "violations": {
+       "P3": 113,
+       "P5": 39
+      },
+      "first_mismatches": [],
+      "name": "per-host, signature off",
+      "mode": "per_host",
+      "switches_off": [
+       "signature"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_SIG",
+      "properties_broken_in_code": [
+       "P3",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P3",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 3124,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 3124,
+       "chain in the request is not the chain in the token": 346,
+       "one-time number already used": 292,
+       "presenter is not the holder": 733,
+       "proof is not made with the presenter's key": 1038,
+       "signature": 467
+      },
+      "violations": {
+       "P1": 1119
+      },
+      "first_mismatches": [],
+      "name": "per-host, revoke_on_return off",
+      "mode": "per_host",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_REVOKE",
+      "properties_broken_in_code": [
+       "P1"
+      ],
+      "properties_broken_in_model": [
+       "P1"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2338,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2338,
+       "chain in the request is not the chain in the token": 246,
+       "parent call has returned": 2008,
+       "presenter is not the holder": 637,
+       "signature": 771
+      },
+      "violations": {
+       "P4": 251,
+       "P4r": 251,
+       "P4c": 74
+      },
+      "first_mismatches": [],
+      "name": "first round, readable network",
+      "mode": "shared",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "SHARED_SECRET",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2635,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2635,
+       "chain in the request is not the chain in the token": 334,
+       "parent call has returned": 1718,
+       "presenter is not the holder": 292,
+       "signature": 1021
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "first round, private channel",
+      "mode": "shared",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2859,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2859,
+       "capability id not in the table": 509,
+       "chain in the request is not the chain in the token": 334,
+       "parent call has returned": 1891,
+       "parent span is not the open one": 68,
+       "presenter is not the holder": 339
+      },
+      "violations": {
+       "P3": 224,
+       "P5": 94,
+       "P4": 48,
+       "P4r": 48,
+       "P4c": 2
+      },
+      "first_mismatches": [],
+      "name": "first round, private, signature off",
+      "mode": "shared",
+      "switches_off": [
+       "signature"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_SIG",
+      "properties_broken_in_code": [
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 3261,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 3261,
+       "parent call has returned": 1718,
+       "signature": 1021
+      },
+      "violations": {
+       "P5": 334,
+       "P4r": 317
+      },
+      "first_mismatches": [],
+      "name": "first round, private, holder_binding off",
+      "mode": "shared",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_HOLDER_TRACE",
+      "properties_broken_in_code": [
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 4008,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 4008,
+       "chain in the request is not the chain in the token": 505,
+       "presenter is not the holder": 466,
+       "signature": 1021
+      },
+      "violations": {
+       "P1": 1373
+      },
+      "first_mismatches": [],
+      "name": "first round, private, revoke_on_return off",
+      "mode": "shared",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_REVOKE",
+      "properties_broken_in_code": [
+       "P1"
+      ],
+      "properties_broken_in_model": [
+       "P1"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     }
+    ]
+   },
+   {
+    "seed": 3,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 1996,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 1996,
+       "chain in the request is not the chain in the token": 240,
+       "one-time number already used": 298,
+       "parent call has returned": 1593,
+       "presenter is not the holder": 369,
+       "proof is not made with the presenter's key": 1049,
+       "signature": 455
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "per-host mode as coded, readable network",
+      "mode": "per_host",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "main",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2630,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2630,
+       "chain in the request is not the chain in the token": 316,
+       "one-time number already used": 331,
+       "parent call has returned": 1377,
+       "proof is not made with the presenter's key": 745,
+       "signature": 601
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "per-host mode, private channel",
+      "mode": "per_host",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "PRIVATE",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2308,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2308,
+       "chain in the request is not the chain in the token": 249,
+       "parent call has returned": 2034,
+       "presenter is not the holder": 629,
+       "signature": 780
+      },
+      "violations": {
+       "P4": 225,
+       "P4r": 225,
+       "P4c": 77
+      },
+      "first_mismatches": [],
+      "name": "per-host, host_proof off",
+      "mode": "per_host",
+      "switches_off": [
+       "host_proof"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_PROOF",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2083,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2083,
+       "chain in the request is not the chain in the token": 249,
+       "parent call has returned": 1751,
+       "presenter is not the holder": 379,
+       "proof is not made with the presenter's key": 1049,
+       "signature": 489
+      },
+      "violations": {
+       "P4c": 69
+      },
+      "first_mismatches": [],
+      "name": "per-host, replay_guard off",
+      "mode": "per_host",
+      "switches_off": [
+       "replay_guard"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_REPLAY",
+      "properties_broken_in_code": [
+       "P4c"
+      ],
+      "properties_broken_in_model": [
+       "P4c"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2605,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2605,
+       "one-time number already used": 298,
+       "parent call has returned": 1593,
+       "proof is not made with the presenter's key": 1049,
+       "signature": 455
+      },
+      "violations": {
+       "P5": 240,
+       "P4r": 228,
+       "P4": 369,
+       "P4c": 140
+      },
+      "first_mismatches": [],
+      "name": "per-host, holder_binding off",
+      "mode": "per_host",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_HOLDER_TRACE",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "answered_by_inclusion": {
+       "P4c": "NO_HOLDER"
+      },
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2072,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2072,
+       "capability id not in the table": 190,
+       "chain in the request is not the chain in the token": 240,
+       "one-time number already used": 298,
+       "parent call has returned": 1698,
+       "parent span is not the open one": 43,
+       "presenter is not the holder": 410,
+       "proof is not made with the presenter's key": 1049
+      },
+      "violations": {
+       "P3": 76,
+       "P5": 29
+      },
+      "first_mismatches": [],
+      "name": "per-host, signature off",
+      "mode": "per_host",
+      "switches_off": [
+       "signature"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_SIG",
+      "properties_broken_in_code": [
+       "P3",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P3",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 3127,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 3127,
+       "chain in the request is not the chain in the token": 360,
+       "one-time number already used": 298,
+       "presenter is not the holder": 711,
+       "proof is not made with the presenter's key": 1049,
+       "signature": 455
+      },
+      "violations": {
+       "P1": 1131
+      },
+      "first_mismatches": [],
+      "name": "per-host, revoke_on_return off",
+      "mode": "per_host",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "NO_REVOKE",
+      "properties_broken_in_code": [
+       "P1"
+      ],
+      "properties_broken_in_model": [
+       "P1"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2308,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2308,
+       "chain in the request is not the chain in the token": 249,
+       "parent call has returned": 2034,
+       "presenter is not the holder": 629,
+       "signature": 780
+      },
+      "violations": {
+       "P4": 225,
+       "P4r": 225,
+       "P4c": 77
+      },
+      "first_mismatches": [],
+      "name": "first round, readable network",
+      "mode": "shared",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "SHARED_SECRET",
+      "properties_broken_in_code": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_broken_in_model": [
+       "P4",
+       "P4c",
+       "P4r"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2700,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2700,
+       "chain in the request is not the chain in the token": 369,
+       "parent call has returned": 1657,
+       "presenter is not the holder": 300,
+       "signature": 974
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "first round, private channel",
+      "mode": "shared",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 2882,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 2882,
+       "capability id not in the table": 499,
+       "chain in the request is not the chain in the token": 369,
+       "parent call has returned": 1836,
+       "parent span is not the open one": 81,
+       "presenter is not the holder": 333
+      },
+      "violations": {
+       "P3": 182,
+       "P5": 71,
+       "P4": 36,
+       "P4r": 36,
+       "P4c": 3
+      },
+      "first_mismatches": [],
+      "name": "first round, private, signature off",
+      "mode": "shared",
+      "switches_off": [
+       "signature"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_SIG",
+      "properties_broken_in_code": [
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 3369,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 3369,
+       "parent call has returned": 1657,
+       "signature": 974
+      },
+      "violations": {
+       "P5": 369,
+       "P4r": 361
+      },
+      "first_mismatches": [],
+      "name": "first round, private, holder_binding off",
+      "mode": "shared",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_HOLDER_TRACE",
+      "properties_broken_in_code": [
+       "P4r",
+       "P5"
+      ],
+      "properties_broken_in_model": [
+       "P4r",
+       "P5"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 4001,
+      "code_differs_from_model": 0,
+      "model_decisions_by_first_failing_check": {
+       "accepted": 4001,
+       "chain in the request is not the chain in the token": 564,
+       "presenter is not the holder": 461,
+       "signature": 974
+      },
+      "violations": {
+       "P1": 1301
+      },
+      "first_mismatches": [],
+      "name": "first round, private, revoke_on_return off",
+      "mode": "shared",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": false,
+      "tamarin_variant": "V1_NO_REVOKE",
+      "properties_broken_in_code": [
+       "P1"
+      ],
+      "properties_broken_in_model": [
+       "P1"
+      ],
+      "properties_the_model_answers": [
+       "P1",
+       "P2a",
+       "P3",
+       "P4",
+       "P4c",
+       "P4r",
+       "P5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     }
+    ]
+   }
+  ],
+  "totals": {
+   "experiments": 36,
+   "requests": 216000,
+   "accepted_or_ran": 96430,
+   "differences": 0
+  }
+ },
+ "host": {
+  "runs": [
+   {
+    "seed": 1,
+    "experiments": [
+     {
+      "requests": 5000,
+      "calls_that_ran": 1925,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 240,
+        "ran": 0
+       },
+       "replay_own": {
+        "sent": 240,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 240,
+        "ran": 0
+       }
+      },
+      "name": "per-host keys as coded, hosts reachable",
+      "mode": "per_host",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "main",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 5000,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 1405
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 240,
+        "ran": 240
+       },
+       "replay_own": {
+        "sent": 240,
+        "ran": 240
+       },
+       "stale_own": {
+        "sent": 240,
+        "ran": 240
+       }
+      },
+      "name": "per-host, the host does not check (verify_proof off)",
+      "mode": "per_host",
+      "verify_proof": false,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "NO_HOST_CHECK",
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "properties_broken_in_model": [
+       "P2b"
+      ],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 1860,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 182
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 240,
+        "ran": 240
+       },
+       "replay_own": {
+        "sent": 240,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 240,
+        "ran": 0
+       }
+      },
+      "name": "first round: one shared secret, hosts reachable",
+      "mode": "shared",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "SHARED_SECRET",
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "properties_broken_in_model": [
+       "P2b"
+      ],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 1778,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 125,
+        "ran": 125
+       },
+       "replay_own": {
+        "sent": 249,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 246,
+        "ran": 0
+       }
+      },
+      "name": "first round: shared secret, hosts isolated",
+      "mode": "shared",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": false,
+      "tamarin_variant": "V1_ISOLATED_ONLY",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 0,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 240,
+        "ran": 0
+       },
+       "replay_own": {
+        "sent": 240,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 240,
+        "ran": 0
+       }
+      },
+      "name": "no key and no secret at the host (refuses everyone)",
+      "mode": "none",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": null,
+      "properties_broken_in_code": [],
+      "code_follows_model_decisions": true,
+      "note": "outside the model (the model gives every host a key); the expected answer is the design's: every call is refused"
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 5000,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 1405
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 240,
+        "ran": 240
+       },
+       "replay_own": {
+        "sent": 240,
+        "ran": 240
+       },
+       "stale_own": {
+        "sent": 240,
+        "ran": 240
+       }
+      },
+      "name": "no key and no secret, unauthenticated mode asked for",
+      "mode": "none",
+      "verify_proof": true,
+      "allow_unauthenticated": true,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": null,
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "note": "outside the model (the model gives every host a key); the expected answer is the design's: every call runs"
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "experiments": [
+     {
+      "requests": 5000,
+      "calls_that_ran": 1810,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 251,
+        "ran": 0
+       },
+       "replay_own": {
+        "sent": 246,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 218,
+        "ran": 0
+       }
+      },
+      "name": "per-host keys as coded, hosts reachable",
+      "mode": "per_host",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "main",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 5000,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 1467
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 251,
+        "ran": 251
+       },
+       "replay_own": {
+        "sent": 246,
+        "ran": 246
+       },
+       "stale_own": {
+        "sent": 218,
+        "ran": 218
+       }
+      },
+      "name": "per-host, the host does not check (verify_proof off)",
+      "mode": "per_host",
+      "verify_proof": false,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "NO_HOST_CHECK",
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "properties_broken_in_model": [
+       "P2b"
+      ],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 1820,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 212
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 251,
+        "ran": 251
+       },
+       "replay_own": {
+        "sent": 246,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 218,
+        "ran": 0
+       }
+      },
+      "name": "first round: one shared secret, hosts reachable",
+      "mode": "shared",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "SHARED_SECRET",
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "properties_broken_in_model": [
+       "P2b"
+      ],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 1740,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 130,
+        "ran": 130
+       },
+       "replay_own": {
+        "sent": 252,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 221,
+        "ran": 0
+       }
+      },
+      "name": "first round: shared secret, hosts isolated",
+      "mode": "shared",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": false,
+      "tamarin_variant": "V1_ISOLATED_ONLY",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 0,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 251,
+        "ran": 0
+       },
+       "replay_own": {
+        "sent": 246,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 218,
+        "ran": 0
+       }
+      },
+      "name": "no key and no secret at the host (refuses everyone)",
+      "mode": "none",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": null,
+      "properties_broken_in_code": [],
+      "code_follows_model_decisions": true,
+      "note": "outside the model (the model gives every host a key); the expected answer is the design's: every call is refused"
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 5000,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 1467
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 251,
+        "ran": 251
+       },
+       "replay_own": {
+        "sent": 246,
+        "ran": 246
+       },
+       "stale_own": {
+        "sent": 218,
+        "ran": 218
+       }
+      },
+      "name": "no key and no secret, unauthenticated mode asked for",
+      "mode": "none",
+      "verify_proof": true,
+      "allow_unauthenticated": true,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": null,
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "note": "outside the model (the model gives every host a key); the expected answer is the design's: every call runs"
+     }
+    ]
+   },
+   {
+    "seed": 3,
+    "experiments": [
+     {
+      "requests": 5001,
+      "calls_that_ran": 1846,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 254,
+        "ran": 0
+       },
+       "replay_own": {
+        "sent": 232,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 245,
+        "ran": 0
+       }
+      },
+      "name": "per-host keys as coded, hosts reachable",
+      "mode": "per_host",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "main",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5001,
+      "calls_that_ran": 5001,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 1405
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 254,
+        "ran": 254
+       },
+       "replay_own": {
+        "sent": 232,
+        "ran": 232
+       },
+       "stale_own": {
+        "sent": 245,
+        "ran": 245
+       }
+      },
+      "name": "per-host, the host does not check (verify_proof off)",
+      "mode": "per_host",
+      "verify_proof": false,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "NO_HOST_CHECK",
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "properties_broken_in_model": [
+       "P2b"
+      ],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5001,
+      "calls_that_ran": 1885,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 226
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 254,
+        "ran": 254
+       },
+       "replay_own": {
+        "sent": 232,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 245,
+        "ran": 0
+       }
+      },
+      "name": "first round: one shared secret, hosts reachable",
+      "mode": "shared",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": "SHARED_SECRET",
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "properties_broken_in_model": [
+       "P2b"
+      ],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5000,
+      "calls_that_ran": 1794,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 125,
+        "ran": 125
+       },
+       "replay_own": {
+        "sent": 239,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 252,
+        "ran": 0
+       }
+      },
+      "name": "first round: shared secret, hosts isolated",
+      "mode": "shared",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": false,
+      "tamarin_variant": "V1_ISOLATED_ONLY",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 5001,
+      "calls_that_ran": 0,
+      "code_differs_from_model": 0,
+      "violations": {},
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 254,
+        "ran": 0
+       },
+       "replay_own": {
+        "sent": 232,
+        "ran": 0
+       },
+       "stale_own": {
+        "sent": 245,
+        "ran": 0
+       }
+      },
+      "name": "no key and no secret at the host (refuses everyone)",
+      "mode": "none",
+      "verify_proof": true,
+      "allow_unauthenticated": false,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": null,
+      "properties_broken_in_code": [],
+      "code_follows_model_decisions": true,
+      "note": "outside the model (the model gives every host a key); the expected answer is the design's: every call is refused"
+     },
+     {
+      "requests": 5001,
+      "calls_that_ran": 5001,
+      "code_differs_from_model": 0,
+      "violations": {
+       "P2b": 1405
+      },
+      "first_mismatches": [],
+      "beyond_the_model": {
+       "replay_forwarded": {
+        "sent": 254,
+        "ran": 254
+       },
+       "replay_own": {
+        "sent": 232,
+        "ran": 232
+       },
+       "stale_own": {
+        "sent": 245,
+        "ran": 245
+       }
+      },
+      "name": "no key and no secret, unauthenticated mode asked for",
+      "mode": "none",
+      "verify_proof": true,
+      "allow_unauthenticated": true,
+      "attacker_can_reach_the_honest_host": true,
+      "tamarin_variant": null,
+      "properties_broken_in_code": [
+       "P2b"
+      ],
+      "code_follows_model_decisions": true,
+      "note": "outside the model (the model gives every host a key); the expected answer is the design's: every call runs"
+     }
+    ]
+   }
+  ],
+  "totals": {
+   "experiments": 18,
+   "requests": 90005,
+   "accepted_or_ran": 46460,
+   "differences": 0
+  }
+ },
+ "grants": {
+  "runs": [
+   {
+    "seed": 1,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 226,
+      "asks": 2746,
+      "asks_accepted": 172,
+      "uses": 3254,
+      "uses_accepted": 54,
+      "grants_issued": 172,
+      "chain_ends": {
+       "both": 26,
+       "root_span_ended": 23,
+       "told": 20
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 621,
+       "one-time number already used": 96,
+       "parent call has returned": 1212,
+       "presenter is not the holder": 86,
+       "proof is not made with the presenter's key": 447,
+       "signature": 284
+      },
+      "model_decisions_on_uses": {
+       "accepted": 54,
+       "chain has ended": 1499,
+       "grant already used": 78,
+       "grant has expired": 63,
+       "grant is not genuine": 277,
+       "one-time number already used": 82,
+       "presenter is not the holder, or wrong chain": 469,
+       "proof is not made with the presenter's key": 732
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 449
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "grants as coded, readable network",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 312,
+      "asks": 2681,
+      "asks_accepted": 255,
+      "uses": 3319,
+      "uses_accepted": 57,
+      "grants_issued": 255,
+      "chain_ends": {
+       "both": 33,
+       "root_span_ended": 21,
+       "told": 19
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 1652,
+       "one-time number already used": 89,
+       "presenter is not the holder": 264,
+       "proof is not made with the presenter's key": 404,
+       "signature": 272
+      },
+      "model_decisions_on_uses": {
+       "accepted": 57,
+       "chain has ended": 1541,
+       "grant already used": 61,
+       "grant has expired": 57,
+       "grant is not genuine": 263,
+       "one-time number already used": 108,
+       "presenter is not the holder, or wrong chain": 462,
+       "proof is not made with the presenter's key": 770
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 1397
+      },
+      "violations": {
+       "G1b": 87
+      },
+      "first_mismatches": [],
+      "name": "grants, revoke_on_return off",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_REVOKE",
+      "properties_broken_in_code": [
+       "G1b"
+      ],
+      "properties_broken_in_model": [
+       "G1b"
+      ],
+      "properties_the_model_answers": [
+       "G1b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 742,
+      "asks": 2718,
+      "asks_accepted": 622,
+      "uses": 3282,
+      "uses_accepted": 120,
+      "grants_issued": 622,
+      "chain_ends": {
+       "both": 27,
+       "root_span_ended": 26,
+       "told": 25
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 622,
+       "one-time number already used": 85,
+       "parent call has returned": 1216,
+       "presenter is not the holder": 81,
+       "proof is not made with the presenter's key": 429,
+       "signature": 285
+      },
+      "model_decisions_on_uses": {
+       "accepted": 120,
+       "grant already used": 547,
+       "grant has expired": 1012,
+       "grant is not genuine": 288,
+       "one-time number already used": 101,
+       "presenter is not the holder, or wrong chain": 469,
+       "proof is not made with the presenter's key": 745
+      },
+      "code_stricter_than_the_model": {},
+      "violations": {
+       "G3": 86
+      },
+      "first_mismatches": [],
+      "name": "grants, grant_teardown off",
+      "switches_off": [
+       "grant_teardown"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_TEARDOWN",
+      "properties_broken_in_code": [
+       "G3"
+      ],
+      "properties_broken_in_model": [
+       "G3"
+      ],
+      "properties_the_model_answers": [
+       "G3"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 267,
+      "asks": 2746,
+      "asks_accepted": 172,
+      "uses": 3254,
+      "uses_accepted": 95,
+      "grants_issued": 172,
+      "chain_ends": {
+       "both": 26,
+       "root_span_ended": 23,
+       "told": 20
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 621,
+       "one-time number already used": 96,
+       "parent call has returned": 1212,
+       "presenter is not the holder": 86,
+       "proof is not made with the presenter's key": 447,
+       "signature": 284
+      },
+      "model_decisions_on_uses": {
+       "accepted": 95,
+       "chain has ended": 1499,
+       "grant has expired": 100,
+       "grant is not genuine": 277,
+       "one-time number already used": 82,
+       "presenter is not the holder, or wrong chain": 469,
+       "proof is not made with the presenter's key": 732
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 449
+      },
+      "violations": {
+       "G2": 41
+      },
+      "first_mismatches": [],
+      "name": "grants, grant_single_use off",
+      "switches_off": [
+       "grant_single_use"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_SINGLE_USE",
+      "properties_broken_in_code": [
+       "G2"
+      ],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": [
+       "G2"
+      ]
+     },
+     {
+      "requests": 6000,
+      "accepted": 199,
+      "asks": 2743,
+      "asks_accepted": 152,
+      "uses": 3257,
+      "uses_accepted": 47,
+      "grants_issued": 152,
+      "chain_ends": {
+       "both": 30,
+       "root_span_ended": 22,
+       "told": 18
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 568,
+       "parent call has returned": 1528,
+       "presenter is not the holder": 144,
+       "signature": 503
+      },
+      "model_decisions_on_uses": {
+       "accepted": 47,
+       "chain has ended": 1829,
+       "grant already used": 72,
+       "grant has expired": 56,
+       "grant is not genuine": 506,
+       "presenter is not the holder, or wrong chain": 747
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 416
+      },
+      "violations": {
+       "G5": 8
+      },
+      "first_mismatches": [],
+      "name": "grants, host_proof off",
+      "switches_off": [
+       "host_proof"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_PROOF",
+      "properties_broken_in_code": [
+       "G5"
+      ],
+      "properties_broken_in_model": [
+       "G5"
+      ],
+      "properties_the_model_answers": [
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 240,
+      "asks": 2785,
+      "asks_accepted": 188,
+      "uses": 3215,
+      "uses_accepted": 52,
+      "grants_issued": 188,
+      "chain_ends": {
+       "both": 25,
+       "root_span_ended": 19,
+       "told": 22
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 677,
+       "one-time number already used": 99,
+       "parent call has returned": 1281,
+       "proof is not made with the presenter's key": 443,
+       "signature": 285
+      },
+      "model_decisions_on_uses": {
+       "accepted": 52,
+       "chain has ended": 1863,
+       "grant already used": 109,
+       "grant has expired": 117,
+       "grant is not genuine": 272,
+       "one-time number already used": 87,
+       "proof is not made with the presenter's key": 715
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 489
+      },
+      "violations": {
+       "G5": 7
+      },
+      "first_mismatches": [],
+      "name": "grants, holder_binding off",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_HOLDER",
+      "properties_broken_in_code": [
+       "G5"
+      ],
+      "properties_broken_in_model": [
+       "G5"
+      ],
+      "properties_the_model_answers": [
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 221,
+      "asks": 2785,
+      "asks_accepted": 170,
+      "uses": 3215,
+      "uses_accepted": 51,
+      "grants_issued": 170,
+      "chain_ends": {
+       "both": 24,
+       "root_span_ended": 23,
+       "told": 21
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 618,
+       "one-time number already used": 101,
+       "parent call has returned": 1216,
+       "presenter is not the holder": 86,
+       "proof is not made with the presenter's key": 472,
+       "signature": 292
+      },
+      "model_decisions_on_uses": {
+       "accepted": 51,
+       "chain has ended": 1462,
+       "grant already used": 62,
+       "grant has expired": 72,
+       "grant is not genuine": 288,
+       "one-time number already used": 105,
+       "presenter is not the holder, or wrong chain": 453,
+       "proof is not made with the presenter's key": 722
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 448
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "grants as coded, readable network",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 342,
+      "asks": 2805,
+      "asks_accepted": 282,
+      "uses": 3195,
+      "uses_accepted": 60,
+      "grants_issued": 282,
+      "chain_ends": {
+       "both": 29,
+       "root_span_ended": 21,
+       "told": 27
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 1712,
+       "one-time number already used": 91,
+       "presenter is not the holder": 233,
+       "proof is not made with the presenter's key": 465,
+       "signature": 304
+      },
+      "model_decisions_on_uses": {
+       "accepted": 60,
+       "chain has ended": 1429,
+       "grant already used": 63,
+       "grant has expired": 92,
+       "grant is not genuine": 275,
+       "one-time number already used": 103,
+       "presenter is not the holder, or wrong chain": 469,
+       "proof is not made with the presenter's key": 704
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 1430
+      },
+      "violations": {
+       "G1b": 51
+      },
+      "first_mismatches": [],
+      "name": "grants, revoke_on_return off",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_REVOKE",
+      "properties_broken_in_code": [
+       "G1b"
+      ],
+      "properties_broken_in_model": [
+       "G1b"
+      ],
+      "properties_the_model_answers": [
+       "G1b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 752,
+      "asks": 2778,
+      "asks_accepted": 625,
+      "uses": 3222,
+      "uses_accepted": 127,
+      "grants_issued": 625,
+      "chain_ends": {
+       "both": 24,
+       "root_span_ended": 22,
+       "told": 25
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 625,
+       "one-time number already used": 104,
+       "parent call has returned": 1207,
+       "presenter is not the holder": 75,
+       "proof is not made with the presenter's key": 483,
+       "signature": 284
+      },
+      "model_decisions_on_uses": {
+       "accepted": 127,
+       "grant already used": 550,
+       "grant has expired": 955,
+       "grant is not genuine": 282,
+       "one-time number already used": 103,
+       "presenter is not the holder, or wrong chain": 484,
+       "proof is not made with the presenter's key": 721
+      },
+      "code_stricter_than_the_model": {},
+      "violations": {
+       "G3": 94
+      },
+      "first_mismatches": [],
+      "name": "grants, grant_teardown off",
+      "switches_off": [
+       "grant_teardown"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_TEARDOWN",
+      "properties_broken_in_code": [
+       "G3"
+      ],
+      "properties_broken_in_model": [
+       "G3"
+      ],
+      "properties_the_model_answers": [
+       "G3"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 251,
+      "asks": 2785,
+      "asks_accepted": 170,
+      "uses": 3215,
+      "uses_accepted": 81,
+      "grants_issued": 170,
+      "chain_ends": {
+       "both": 24,
+       "root_span_ended": 23,
+       "told": 21
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 618,
+       "one-time number already used": 101,
+       "parent call has returned": 1216,
+       "presenter is not the holder": 86,
+       "proof is not made with the presenter's key": 472,
+       "signature": 292
+      },
+      "model_decisions_on_uses": {
+       "accepted": 81,
+       "chain has ended": 1462,
+       "grant has expired": 104,
+       "grant is not genuine": 288,
+       "one-time number already used": 105,
+       "presenter is not the holder, or wrong chain": 453,
+       "proof is not made with the presenter's key": 722
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 448
+      },
+      "violations": {
+       "G2": 30
+      },
+      "first_mismatches": [],
+      "name": "grants, grant_single_use off",
+      "switches_off": [
+       "grant_single_use"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_SINGLE_USE",
+      "properties_broken_in_code": [
+       "G2"
+      ],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": [
+       "G2"
+      ]
+     },
+     {
+      "requests": 6000,
+      "accepted": 251,
+      "asks": 2787,
+      "asks_accepted": 190,
+      "uses": 3213,
+      "uses_accepted": 61,
+      "grants_issued": 190,
+      "chain_ends": {
+       "both": 26,
+       "root_span_ended": 24,
+       "told": 29
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 720,
+       "parent call has returned": 1328,
+       "presenter is not the holder": 219,
+       "signature": 520
+      },
+      "model_decisions_on_uses": {
+       "accepted": 61,
+       "chain has ended": 1708,
+       "grant already used": 77,
+       "grant has expired": 80,
+       "grant is not genuine": 508,
+       "presenter is not the holder, or wrong chain": 779
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 530
+      },
+      "violations": {
+       "G5": 5
+      },
+      "first_mismatches": [],
+      "name": "grants, host_proof off",
+      "switches_off": [
+       "host_proof"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_PROOF",
+      "properties_broken_in_code": [
+       "G5"
+      ],
+      "properties_broken_in_model": [
+       "G5"
+      ],
+      "properties_the_model_answers": [
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 253,
+      "asks": 2766,
+      "asks_accepted": 185,
+      "uses": 3234,
+      "uses_accepted": 68,
+      "grants_issued": 185,
+      "chain_ends": {
+       "both": 27,
+       "root_span_ended": 23,
+       "told": 27
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 719,
+       "one-time number already used": 102,
+       "parent call has returned": 1193,
+       "proof is not made with the presenter's key": 451,
+       "signature": 301
+      },
+      "model_decisions_on_uses": {
+       "accepted": 68,
+       "chain has ended": 1948,
+       "grant already used": 89,
+       "grant has expired": 32,
+       "grant is not genuine": 279,
+       "one-time number already used": 100,
+       "proof is not made with the presenter's key": 718
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 534
+      },
+      "violations": {
+       "G5": 6
+      },
+      "first_mismatches": [],
+      "name": "grants, holder_binding off",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_HOLDER",
+      "properties_broken_in_code": [
+       "G5"
+      ],
+      "properties_broken_in_model": [
+       "G5"
+      ],
+      "properties_the_model_answers": [
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     }
+    ]
+   },
+   {
+    "seed": 3,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 254,
+      "asks": 2791,
+      "asks_accepted": 196,
+      "uses": 3209,
+      "uses_accepted": 58,
+      "grants_issued": 196,
+      "chain_ends": {
+       "root_span_ended": 19,
+       "told": 22,
+       "both": 19
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 522,
+       "one-time number already used": 94,
+       "parent call has returned": 1324,
+       "presenter is not the holder": 85,
+       "proof is not made with the presenter's key": 455,
+       "signature": 311
+      },
+      "model_decisions_on_uses": {
+       "accepted": 58,
+       "chain has ended": 1488,
+       "grant already used": 75,
+       "grant has expired": 76,
+       "grant is not genuine": 247,
+       "one-time number already used": 99,
+       "presenter is not the holder, or wrong chain": 471,
+       "proof is not made with the presenter's key": 695
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 326
+      },
+      "violations": {},
+      "first_mismatches": [],
+      "name": "grants as coded, readable network",
+      "switches_off": [],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS",
+      "properties_broken_in_code": [],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 387,
+      "asks": 2769,
+      "asks_accepted": 310,
+      "uses": 3231,
+      "uses_accepted": 77,
+      "grants_issued": 310,
+      "chain_ends": {
+       "root_span_ended": 23,
+       "told": 17,
+       "both": 21
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 1699,
+       "one-time number already used": 104,
+       "presenter is not the holder": 249,
+       "proof is not made with the presenter's key": 436,
+       "signature": 281
+      },
+      "model_decisions_on_uses": {
+       "accepted": 77,
+       "chain has ended": 1542,
+       "grant already used": 48,
+       "grant has expired": 47,
+       "grant is not genuine": 245,
+       "one-time number already used": 91,
+       "presenter is not the holder, or wrong chain": 469,
+       "proof is not made with the presenter's key": 712
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 1389
+      },
+      "violations": {
+       "G1b": 95
+      },
+      "first_mismatches": [],
+      "name": "grants, revoke_on_return off",
+      "switches_off": [
+       "revoke_on_return"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_REVOKE",
+      "properties_broken_in_code": [
+       "G1b"
+      ],
+      "properties_broken_in_model": [
+       "G1b"
+      ],
+      "properties_the_model_answers": [
+       "G1b"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 664,
+      "asks": 2765,
+      "asks_accepted": 537,
+      "uses": 3235,
+      "uses_accepted": 127,
+      "grants_issued": 537,
+      "chain_ends": {
+       "root_span_ended": 18,
+       "told": 22,
+       "both": 21
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 537,
+       "one-time number already used": 90,
+       "parent call has returned": 1311,
+       "presenter is not the holder": 76,
+       "proof is not made with the presenter's key": 448,
+       "signature": 303
+      },
+      "model_decisions_on_uses": {
+       "accepted": 127,
+       "grant already used": 629,
+       "grant has expired": 936,
+       "grant is not genuine": 263,
+       "one-time number already used": 101,
+       "presenter is not the holder, or wrong chain": 495,
+       "proof is not made with the presenter's key": 684
+      },
+      "code_stricter_than_the_model": {},
+      "violations": {
+       "G3": 85
+      },
+      "first_mismatches": [],
+      "name": "grants, grant_teardown off",
+      "switches_off": [
+       "grant_teardown"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_TEARDOWN",
+      "properties_broken_in_code": [
+       "G3"
+      ],
+      "properties_broken_in_model": [
+       "G3"
+      ],
+      "properties_the_model_answers": [
+       "G3"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 298,
+      "asks": 2791,
+      "asks_accepted": 196,
+      "uses": 3209,
+      "uses_accepted": 102,
+      "grants_issued": 196,
+      "chain_ends": {
+       "root_span_ended": 19,
+       "told": 22,
+       "both": 19
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 522,
+       "one-time number already used": 94,
+       "parent call has returned": 1324,
+       "presenter is not the holder": 85,
+       "proof is not made with the presenter's key": 455,
+       "signature": 311
+      },
+      "model_decisions_on_uses": {
+       "accepted": 102,
+       "chain has ended": 1488,
+       "grant has expired": 107,
+       "grant is not genuine": 247,
+       "one-time number already used": 99,
+       "presenter is not the holder, or wrong chain": 471,
+       "proof is not made with the presenter's key": 695
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 326
+      },
+      "violations": {
+       "G2": 44
+      },
+      "first_mismatches": [],
+      "name": "grants, grant_single_use off",
+      "switches_off": [
+       "grant_single_use"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_SINGLE_USE",
+      "properties_broken_in_code": [
+       "G2"
+      ],
+      "properties_broken_in_model": [],
+      "properties_the_model_answers": [],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4",
+       "G5"
+      ],
+      "broken_in_code_but_no_model_answer": [
+       "G2"
+      ]
+     },
+     {
+      "requests": 6000,
+      "accepted": 273,
+      "asks": 2767,
+      "asks_accepted": 204,
+      "uses": 3233,
+      "uses_accepted": 69,
+      "grants_issued": 204,
+      "chain_ends": {
+       "root_span_ended": 19,
+       "told": 24,
+       "both": 17
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 554,
+       "parent call has returned": 1526,
+       "presenter is not the holder": 163,
+       "signature": 524
+      },
+      "model_decisions_on_uses": {
+       "accepted": 69,
+       "chain has ended": 1765,
+       "grant already used": 111,
+       "grant has expired": 91,
+       "grant is not genuine": 459,
+       "presenter is not the holder, or wrong chain": 738
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 350
+      },
+      "violations": {
+       "G5": 6
+      },
+      "first_mismatches": [],
+      "name": "grants, host_proof off",
+      "switches_off": [
+       "host_proof"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_PROOF",
+      "properties_broken_in_code": [
+       "G5"
+      ],
+      "properties_broken_in_model": [
+       "G5"
+      ],
+      "properties_the_model_answers": [
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     },
+     {
+      "requests": 6000,
+      "accepted": 262,
+      "asks": 2786,
+      "asks_accepted": 199,
+      "uses": 3214,
+      "uses_accepted": 63,
+      "grants_issued": 199,
+      "chain_ends": {
+       "root_span_ended": 20,
+       "told": 25,
+       "both": 25
+      },
+      "code_differs_from_model": 0,
+      "model_decisions_on_asks": {
+       "accepted": 600,
+       "one-time number already used": 102,
+       "parent call has returned": 1341,
+       "proof is not made with the presenter's key": 430,
+       "signature": 313
+      },
+      "model_decisions_on_uses": {
+       "accepted": 63,
+       "chain has ended": 1957,
+       "grant already used": 86,
+       "grant has expired": 47,
+       "grant is not genuine": 254,
+       "one-time number already used": 105,
+       "proof is not made with the presenter's key": 702
+      },
+      "code_stricter_than_the_model": {
+       "ask_in_an_ended_chain_refused_by_the_code": 401
+      },
+      "violations": {
+       "G5": 4
+      },
+      "first_mismatches": [],
+      "name": "grants, holder_binding off",
+      "switches_off": [
+       "holder_binding"
+      ],
+      "attacker_reads_honest_traffic": true,
+      "tamarin_variant": "GRANTS_NO_HOLDER",
+      "properties_broken_in_code": [
+       "G5"
+      ],
+      "properties_broken_in_model": [
+       "G5"
+      ],
+      "properties_the_model_answers": [
+       "G5"
+      ],
+      "code_follows_model_decisions": true,
+      "broken_sets_equal": true,
+      "properties_not_compared": [
+       "G1a",
+       "G1b",
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "broken_in_code_but_no_model_answer": []
+     }
+    ]
+   }
+  ],
+  "totals": {
+   "experiments": 18,
+   "requests": 108000,
+   "accepted_or_ran": 6194,
+   "differences": 0
+  }
+ },
+ "results": {
+  "runs": [
+   {
+    "seed": 1,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 1507,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 422,
+       "attackers_key_in_its_own_name": 416,
+       "attackers_key_in_the_hosts_name": 457,
+       "far_future_proof": 456,
+       "genuine": 637,
+       "genuine_again": 651,
+       "malformed_proof": 431,
+       "near_future_proof": 449,
+       "no_proof": 415,
+       "old_proof": 427,
+       "other_hosts_request": 422,
+       "other_request": 406,
+       "wrong_purpose": 411
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 1507,
+       "body is not the body the proof covers": 422,
+       "made for another purpose": 411,
+       "made for another request": 406,
+       "malformed": 431,
+       "no proof": 415,
+       "not made with the answering host's own key": 874,
+       "one-time number already used": 651,
+       "stale": 883
+      },
+      "first_mismatches": [],
+      "name": "results (host to gateway), everything on",
+      "direction": "result",
+      "switches_off": [],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 6000,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 422,
+       "attackers_key_in_its_own_name": 416,
+       "attackers_key_in_the_hosts_name": 457,
+       "far_future_proof": 456,
+       "genuine": 637,
+       "genuine_again": 651,
+       "malformed_proof": 431,
+       "near_future_proof": 449,
+       "no_proof": 415,
+       "old_proof": 427,
+       "other_hosts_request": 422,
+       "other_request": 406,
+       "wrong_purpose": 411
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 6000
+      },
+      "first_mismatches": [],
+      "name": "results, result_proof off",
+      "direction": "result",
+      "switches_off": [
+       "result_proof"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 3041,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 422,
+       "attackers_key_in_its_own_name": 416,
+       "attackers_key_in_the_hosts_name": 457,
+       "far_future_proof": 456,
+       "genuine": 637,
+       "genuine_again": 651,
+       "malformed_proof": 431,
+       "near_future_proof": 449,
+       "no_proof": 415,
+       "old_proof": 427,
+       "other_hosts_request": 422,
+       "other_request": 406,
+       "wrong_purpose": 411
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 3041,
+       "body is not the body the proof covers": 422,
+       "made for another purpose": 411,
+       "made for another request": 406,
+       "malformed": 431,
+       "no proof": 415,
+       "not made with the answering host's own key": 874
+      },
+      "first_mismatches": [],
+      "name": "results, replay_guard off",
+      "direction": "result",
+      "switches_off": [
+       "replay_guard"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 1507,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 422,
+       "attackers_key_in_its_own_name": 416,
+       "attackers_key_in_the_hosts_name": 457,
+       "far_future_proof": 456,
+       "genuine": 637,
+       "genuine_again": 651,
+       "malformed_proof": 431,
+       "near_future_proof": 449,
+       "no_proof": 415,
+       "old_proof": 427,
+       "other_hosts_request": 422,
+       "other_request": 406,
+       "wrong_purpose": 411
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 1507,
+       "body is not the body the proof covers": 422,
+       "made for another purpose": 411,
+       "made for another request": 406,
+       "malformed": 431,
+       "no proof": 415,
+       "not made with the answering host's own key": 874,
+       "one-time number already used": 651,
+       "stale": 883
+      },
+      "first_mismatches": [],
+      "name": "replies (gateway to host), everything on",
+      "direction": "reply",
+      "switches_off": [],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 6000,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 422,
+       "attackers_key_in_its_own_name": 416,
+       "attackers_key_in_the_hosts_name": 457,
+       "far_future_proof": 456,
+       "genuine": 637,
+       "genuine_again": 651,
+       "malformed_proof": 431,
+       "near_future_proof": 449,
+       "no_proof": 415,
+       "old_proof": 427,
+       "other_hosts_request": 422,
+       "other_request": 406,
+       "wrong_purpose": 411
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 6000
+      },
+      "first_mismatches": [],
+      "name": "replies, the host does not check",
+      "direction": "reply",
+      "switches_off": [],
+      "host_verifies_replies": false,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 879,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 425,
+       "attackers_key_in_its_own_name": 421,
+       "attackers_key_in_the_hosts_name": 454,
+       "far_future_proof": 459,
+       "genuine": 1291,
+       "malformed_proof": 431,
+       "near_future_proof": 444,
+       "no_proof": 402,
+       "old_proof": 427,
+       "other_hosts_request": 423,
+       "other_request": 406,
+       "wrong_purpose": 417
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 879,
+       "body is not the body the proof covers": 425,
+       "made for another purpose": 417,
+       "made for another request": 406,
+       "malformed": 431,
+       "no proof": 1693,
+       "not made with the answering host's own key": 863,
+       "stale": 886
+      },
+      "first_mismatches": [],
+      "name": "replies, the gateway puts no proof on them (reply_proof off)",
+      "direction": "reply",
+      "switches_off": [
+       "reply_proof"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 1548,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 425,
+       "attackers_key_in_its_own_name": 419,
+       "attackers_key_in_the_hosts_name": 439,
+       "far_future_proof": 423,
+       "genuine": 652,
+       "genuine_again": 648,
+       "malformed_proof": 445,
+       "near_future_proof": 434,
+       "no_proof": 426,
+       "old_proof": 410,
+       "other_hosts_request": 425,
+       "other_request": 429,
+       "wrong_purpose": 425
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 1548,
+       "body is not the body the proof covers": 425,
+       "made for another purpose": 425,
+       "made for another request": 429,
+       "malformed": 445,
+       "no proof": 426,
+       "not made with the answering host's own key": 821,
+       "one-time number already used": 648,
+       "stale": 833
+      },
+      "first_mismatches": [],
+      "name": "results (host to gateway), everything on",
+      "direction": "result",
+      "switches_off": [],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 6000,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 425,
+       "attackers_key_in_its_own_name": 419,
+       "attackers_key_in_the_hosts_name": 439,
+       "far_future_proof": 423,
+       "genuine": 652,
+       "genuine_again": 648,
+       "malformed_proof": 445,
+       "near_future_proof": 434,
+       "no_proof": 426,
+       "old_proof": 410,
+       "other_hosts_request": 425,
+       "other_request": 429,
+       "wrong_purpose": 425
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 6000
+      },
+      "first_mismatches": [],
+      "name": "results, result_proof off",
+      "direction": "result",
+      "switches_off": [
+       "result_proof"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 3029,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 425,
+       "attackers_key_in_its_own_name": 419,
+       "attackers_key_in_the_hosts_name": 439,
+       "far_future_proof": 423,
+       "genuine": 652,
+       "genuine_again": 648,
+       "malformed_proof": 445,
+       "near_future_proof": 434,
+       "no_proof": 426,
+       "old_proof": 410,
+       "other_hosts_request": 425,
+       "other_request": 429,
+       "wrong_purpose": 425
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 3029,
+       "body is not the body the proof covers": 425,
+       "made for another purpose": 425,
+       "made for another request": 429,
+       "malformed": 445,
+       "no proof": 426,
+       "not made with the answering host's own key": 821
+      },
+      "first_mismatches": [],
+      "name": "results, replay_guard off",
+      "direction": "result",
+      "switches_off": [
+       "replay_guard"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 1548,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 425,
+       "attackers_key_in_its_own_name": 419,
+       "attackers_key_in_the_hosts_name": 439,
+       "far_future_proof": 423,
+       "genuine": 652,
+       "genuine_again": 648,
+       "malformed_proof": 445,
+       "near_future_proof": 434,
+       "no_proof": 426,
+       "old_proof": 410,
+       "other_hosts_request": 425,
+       "other_request": 429,
+       "wrong_purpose": 425
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 1548,
+       "body is not the body the proof covers": 425,
+       "made for another purpose": 425,
+       "made for another request": 429,
+       "malformed": 445,
+       "no proof": 426,
+       "not made with the answering host's own key": 821,
+       "one-time number already used": 648,
+       "stale": 833
+      },
+      "first_mismatches": [],
+      "name": "replies (gateway to host), everything on",
+      "direction": "reply",
+      "switches_off": [],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 6000,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 425,
+       "attackers_key_in_its_own_name": 419,
+       "attackers_key_in_the_hosts_name": 439,
+       "far_future_proof": 423,
+       "genuine": 652,
+       "genuine_again": 648,
+       "malformed_proof": 445,
+       "near_future_proof": 434,
+       "no_proof": 426,
+       "old_proof": 410,
+       "other_hosts_request": 425,
+       "other_request": 429,
+       "wrong_purpose": 425
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 6000
+      },
+      "first_mismatches": [],
+      "name": "replies, the host does not check",
+      "direction": "reply",
+      "switches_off": [],
+      "host_verifies_replies": false,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 873,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 430,
+       "attackers_key_in_its_own_name": 419,
+       "attackers_key_in_the_hosts_name": 447,
+       "far_future_proof": 421,
+       "genuine": 1294,
+       "malformed_proof": 442,
+       "near_future_proof": 427,
+       "no_proof": 431,
+       "old_proof": 409,
+       "other_hosts_request": 423,
+       "other_request": 435,
+       "wrong_purpose": 422
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 873,
+       "body is not the body the proof covers": 430,
+       "made for another purpose": 422,
+       "made for another request": 435,
+       "malformed": 442,
+       "no proof": 1725,
+       "not made with the answering host's own key": 843,
+       "stale": 830
+      },
+      "first_mismatches": [],
+      "name": "replies, the gateway puts no proof on them (reply_proof off)",
+      "direction": "reply",
+      "switches_off": [
+       "reply_proof"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     }
+    ]
+   },
+   {
+    "seed": 3,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 1484,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 442,
+       "attackers_key_in_its_own_name": 429,
+       "attackers_key_in_the_hosts_name": 404,
+       "far_future_proof": 428,
+       "genuine": 663,
+       "genuine_again": 685,
+       "malformed_proof": 408,
+       "near_future_proof": 397,
+       "no_proof": 418,
+       "old_proof": 428,
+       "other_hosts_request": 451,
+       "other_request": 441,
+       "wrong_purpose": 406
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 1484,
+       "body is not the body the proof covers": 442,
+       "made for another purpose": 406,
+       "made for another request": 440,
+       "malformed": 408,
+       "no proof": 418,
+       "not made with the answering host's own key": 860,
+       "one-time number already used": 686,
+       "stale": 856
+      },
+      "first_mismatches": [],
+      "name": "results (host to gateway), everything on",
+      "direction": "result",
+      "switches_off": [],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 6000,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 444,
+       "attackers_key_in_its_own_name": 427,
+       "attackers_key_in_the_hosts_name": 405,
+       "far_future_proof": 422,
+       "genuine": 666,
+       "genuine_again": 694,
+       "malformed_proof": 413,
+       "near_future_proof": 384,
+       "no_proof": 420,
+       "old_proof": 426,
+       "other_hosts_request": 458,
+       "other_request": 435,
+       "wrong_purpose": 406
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 6000
+      },
+      "first_mismatches": [],
+      "name": "results, result_proof off",
+      "direction": "result",
+      "switches_off": [
+       "result_proof"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 3004,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 444,
+       "attackers_key_in_its_own_name": 427,
+       "attackers_key_in_the_hosts_name": 405,
+       "far_future_proof": 422,
+       "genuine": 666,
+       "genuine_again": 694,
+       "malformed_proof": 413,
+       "near_future_proof": 384,
+       "no_proof": 420,
+       "old_proof": 426,
+       "other_hosts_request": 458,
+       "other_request": 435,
+       "wrong_purpose": 406
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 3004,
+       "body is not the body the proof covers": 444,
+       "made for another purpose": 406,
+       "made for another request": 434,
+       "malformed": 413,
+       "no proof": 420,
+       "not made with the answering host's own key": 879
+      },
+      "first_mismatches": [],
+      "name": "results, replay_guard off",
+      "direction": "result",
+      "switches_off": [
+       "replay_guard"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 1484,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 442,
+       "attackers_key_in_its_own_name": 429,
+       "attackers_key_in_the_hosts_name": 404,
+       "far_future_proof": 428,
+       "genuine": 663,
+       "genuine_again": 685,
+       "malformed_proof": 408,
+       "near_future_proof": 397,
+       "no_proof": 418,
+       "old_proof": 428,
+       "other_hosts_request": 451,
+       "other_request": 441,
+       "wrong_purpose": 406
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 1484,
+       "body is not the body the proof covers": 442,
+       "made for another purpose": 406,
+       "made for another request": 440,
+       "malformed": 408,
+       "no proof": 418,
+       "not made with the answering host's own key": 860,
+       "one-time number already used": 686,
+       "stale": 856
+      },
+      "first_mismatches": [],
+      "name": "replies (gateway to host), everything on",
+      "direction": "reply",
+      "switches_off": [],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 6000,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 444,
+       "attackers_key_in_its_own_name": 427,
+       "attackers_key_in_the_hosts_name": 405,
+       "far_future_proof": 422,
+       "genuine": 666,
+       "genuine_again": 694,
+       "malformed_proof": 413,
+       "near_future_proof": 384,
+       "no_proof": 420,
+       "old_proof": 426,
+       "other_hosts_request": 458,
+       "other_request": 435,
+       "wrong_purpose": 406
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 6000
+      },
+      "first_mismatches": [],
+      "name": "replies, the host does not check",
+      "direction": "reply",
+      "switches_off": [],
+      "host_verifies_replies": false,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 819,
+      "code_differs_from_model": 0,
+      "presentations_by_kind": {
+       "altered_body": 456,
+       "attackers_key_in_its_own_name": 422,
+       "attackers_key_in_the_hosts_name": 409,
+       "far_future_proof": 421,
+       "genuine": 1347,
+       "malformed_proof": 403,
+       "near_future_proof": 393,
+       "no_proof": 417,
+       "old_proof": 431,
+       "other_hosts_request": 456,
+       "other_request": 441,
+       "wrong_purpose": 404
+      },
+      "decisions_by_first_failing_check": {
+       "accepted": 819,
+       "body is not the body the proof covers": 456,
+       "made for another purpose": 404,
+       "made for another request": 440,
+       "malformed": 403,
+       "no proof": 1765,
+       "not made with the answering host's own key": 861,
+       "stale": 852
+      },
+      "first_mismatches": [],
+      "name": "replies, the gateway puts no proof on them (reply_proof off)",
+      "direction": "reply",
+      "switches_off": [
+       "reply_proof"
+      ],
+      "host_verifies_replies": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "code_follows_model_decisions": true
+     }
+    ]
+   }
+  ],
+  "totals": {
+   "experiments": 18,
+   "requests": 108000,
+   "accepted_or_ran": 56723,
+   "differences": 0
+  }
+ },
+ "channel": {
+  "runs": [
+   {
+    "seed": 1,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 783,
+      "code_differs_from_model": 0,
+      "decisions_by_first_failing_check": {
+       "authenticated": 783,
+       "one-time number already used": 224,
+       "proof not made with the presenter's own key": 843,
+       "the certificate does not name the presenter": 2453,
+       "the proof covers another connection": 257,
+       "the proof states another connection": 1440
+      },
+      "first_mismatches": [],
+      "name": "channel binding on",
+      "channel_binding": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "accepted_means": "the request passed authentication (it was then refused only for its token)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 4076,
+      "code_differs_from_model": 0,
+      "decisions_by_first_failing_check": {
+       "authenticated": 4076,
+       "one-time number already used": 1081,
+       "proof not made with the presenter's own key": 843
+      },
+      "first_mismatches": [],
+      "name": "channel binding off",
+      "channel_binding": false,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "accepted_means": "the request passed authentication (it was then refused only for its token)",
+      "code_follows_model_decisions": true
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 760,
+      "code_differs_from_model": 0,
+      "decisions_by_first_failing_check": {
+       "authenticated": 760,
+       "one-time number already used": 199,
+       "proof not made with the presenter's own key": 881,
+       "the certificate does not name the presenter": 2521,
+       "the proof covers another connection": 279,
+       "the proof states another connection": 1360
+      },
+      "first_mismatches": [],
+      "name": "channel binding on",
+      "channel_binding": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "accepted_means": "the request passed authentication (it was then refused only for its token)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 4134,
+      "code_differs_from_model": 0,
+      "decisions_by_first_failing_check": {
+       "authenticated": 4134,
+       "one-time number already used": 985,
+       "proof not made with the presenter's own key": 881
+      },
+      "first_mismatches": [],
+      "name": "channel binding off",
+      "channel_binding": false,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "accepted_means": "the request passed authentication (it was then refused only for its token)",
+      "code_follows_model_decisions": true
+     }
+    ]
+   },
+   {
+    "seed": 3,
+    "experiments": [
+     {
+      "requests": 6000,
+      "accepted": 759,
+      "code_differs_from_model": 0,
+      "decisions_by_first_failing_check": {
+       "authenticated": 759,
+       "one-time number already used": 179,
+       "proof not made with the presenter's own key": 851,
+       "the certificate does not name the presenter": 2514,
+       "the proof covers another connection": 266,
+       "the proof states another connection": 1431
+      },
+      "first_mismatches": [],
+      "name": "channel binding on",
+      "channel_binding": true,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "accepted_means": "the request passed authentication (it was then refused only for its token)",
+      "code_follows_model_decisions": true
+     },
+     {
+      "requests": 6000,
+      "accepted": 4090,
+      "code_differs_from_model": 0,
+      "decisions_by_first_failing_check": {
+       "authenticated": 4090,
+       "one-time number already used": 1059,
+       "proof not made with the presenter's own key": 851
+      },
+      "first_mismatches": [],
+      "name": "channel binding off",
+      "channel_binding": false,
+      "tamarin_variant": null,
+      "note": "outside the formal models; the expected answer is the written rule (see the header of this file)",
+      "accepted_means": "the request passed authentication (it was then refused only for its token)",
+      "code_follows_model_decisions": true
+     }
+    ]
+   }
+  ],
+  "totals": {
+   "experiments": 6,
+   "requests": 36000,
+   "accepted_or_ran": 14602,
+   "differences": 0
+  }
+ },
+ "replay_memory": {
+  "old_single_list_capacity": 200000,
+  "per_key_share": 100000,
+  "total_cap": 400000,
+  "proof_freshness_window_s": 60.0,
+  "one_time_numbers_kept_for_s": 120.0,
+  "requests_per_second_needed_to_fill_the_old_list_inside_one_window": 3333,
+  "trials": [
+   {
+    "memory": "one list that forgets its oldest (the old code, the control)",
+    "fillers": 199998,
+    "first_send_accepted": true,
+    "immediate_replay_refused": true,
+    "immediate_replay_reason": "host_proof_replayed",
+    "one_time_numbers_remembered_before_the_replay": 199999,
+    "numbers_of_the_flooding_key_in_memory": null,
+    "fillers_refused_for_a_full_share": 0,
+    "seconds_between_the_honest_request_and_the_replay_on_the_code_clock": 20.0,
+    "replay_after_the_fillers_accepted": false,
+    "replay_after_the_fillers_reason": "host_proof_replayed",
+    "records_written_for_the_one_honest_request": 1,
+    "seconds_for_the_fillers_in_process": 15.42,
+    "fillers_per_second_in_process": 12969
+   },
+   {
+    "memory": "one list that forgets its oldest (the old code, the control)",
+    "fillers": 199999,
+    "first_send_accepted": true,
+    "immediate_replay_refused": true,
+    "immediate_replay_reason": "host_proof_replayed",
+    "one_time_numbers_remembered_before_the_replay": 200000,
+    "numbers_of_the_flooding_key_in_memory": null,
+    "fillers_refused_for_a_full_share": 0,
+    "seconds_between_the_honest_request_and_the_replay_on_the_code_clock": 20.0,
+    "replay_after_the_fillers_accepted": true,
+    "replay_after_the_fillers_reason": null,
+    "records_written_for_the_one_honest_request": 2,
+    "seconds_for_the_fillers_in_process": 15.39,
+    "fillers_per_second_in_process": 12993
+   },
+   {
+    "memory": "one list that forgets its oldest (the old code, the control)",
+    "fillers": 200000,
+    "first_send_accepted": true,
+    "immediate_replay_refused": true,
+    "immediate_replay_reason": "host_proof_replayed",
+    "one_time_numbers_remembered_before_the_replay": 200000,
+    "numbers_of_the_flooding_key_in_memory": null,
+    "fillers_refused_for_a_full_share": 0,
+    "seconds_between_the_honest_request_and_the_replay_on_the_code_clock": 20.0,
+    "replay_after_the_fillers_accepted": true,
+    "replay_after_the_fillers_reason": null,
+    "records_written_for_the_one_honest_request": 2,
+    "seconds_for_the_fillers_in_process": 15.42,
+    "fillers_per_second_in_process": 12966
+   },
+   {
+    "memory": "per key (the code as shipped)",
+    "fillers": 199998,
+    "first_send_accepted": true,
+    "immediate_replay_refused": true,
+    "immediate_replay_reason": "host_proof_replayed",
+    "one_time_numbers_remembered_before_the_replay": 100001,
+    "numbers_of_the_flooding_key_in_memory": 100000,
+    "fillers_refused_for_a_full_share": 99998,
+    "seconds_between_the_honest_request_and_the_replay_on_the_code_clock": 20.0,
+    "replay_after_the_fillers_accepted": false,
+    "replay_after_the_fillers_reason": "host_proof_replayed",
+    "records_written_for_the_one_honest_request": 1,
+    "seconds_for_the_fillers_in_process": 15.1,
+    "fillers_per_second_in_process": 13248
+   },
+   {
+    "memory": "per key (the code as shipped)",
+    "fillers": 199999,
+    "first_send_accepted": true,
+    "immediate_replay_refused": true,
+    "immediate_replay_reason": "host_proof_replayed",
+    "one_time_numbers_remembered_before_the_replay": 100001,
+    "numbers_of_the_flooding_key_in_memory": 100000,
+    "fillers_refused_for_a_full_share": 99999,
+    "seconds_between_the_honest_request_and_the_replay_on_the_code_clock": 20.0,
+    "replay_after_the_fillers_accepted": false,
+    "replay_after_the_fillers_reason": "host_proof_replayed",
+    "records_written_for_the_one_honest_request": 1,
+    "seconds_for_the_fillers_in_process": 15.01,
+    "fillers_per_second_in_process": 13326
+   },
+   {
+    "memory": "per key (the code as shipped)",
+    "fillers": 200000,
+    "first_send_accepted": true,
+    "immediate_replay_refused": true,
+    "immediate_replay_reason": "host_proof_replayed",
+    "one_time_numbers_remembered_before_the_replay": 100001,
+    "numbers_of_the_flooding_key_in_memory": 100000,
+    "fillers_refused_for_a_full_share": 100000,
+    "seconds_between_the_honest_request_and_the_replay_on_the_code_clock": 20.0,
+    "replay_after_the_fillers_accepted": false,
+    "replay_after_the_fillers_reason": "host_proof_replayed",
+    "records_written_for_the_one_honest_request": 1,
+    "seconds_for_the_fillers_in_process": 14.77,
+    "fillers_per_second_in_process": 13545
+   },
+   {
+    "memory": "per key (the code as shipped)",
+    "fillers": 101000,
+    "first_send_accepted": true,
+    "immediate_replay_refused": true,
+    "immediate_replay_reason": "host_proof_replayed",
+    "one_time_numbers_remembered_before_the_replay": 100001,
+    "numbers_of_the_flooding_key_in_memory": 100000,
+    "fillers_refused_for_a_full_share": 1000,
+    "seconds_between_the_honest_request_and_the_replay_on_the_code_clock": 10.1,
+    "replay_after_the_fillers_accepted": false,
+    "replay_after_the_fillers_reason": "host_proof_replayed",
+    "records_written_for_the_one_honest_request": 1,
+    "seconds_for_the_fillers_in_process": 7.98,
+    "fillers_per_second_in_process": 12663
+   }
+  ],
+  "per_key_memory_never_accepted_the_replay": true,
+  "old_single_list_accepted_the_replay_when_full": true,
+  "network_path_tested": false,
+  "note": "The model has an unbounded memory of one-time numbers and cannot show this. The fillers need a valid key of their own, so an outsider without a key cannot do it. The replay also needs the capability to be live. The rate of this loop is that of the decision function alone, not of a network path, which was not tried."
+ },
+ "code_and_model_agree_everywhere": true
+}

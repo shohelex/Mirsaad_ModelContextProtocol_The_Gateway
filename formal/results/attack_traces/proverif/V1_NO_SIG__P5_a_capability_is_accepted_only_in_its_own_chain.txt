@@ -1,0 +1,171 @@
+ProVerif, variant V1_NO_SIG, query P5_a_capability_is_accepted_only_in_its_own_chain
+Starting query event(chainnamed(cid_7,named_2)) ==> event(minted(cid_7,named_2,span_7,h_6,l_5))
+goal reachable: b-event(minted(cid_7,chain_8,span_7,hostM,lim[])) && attacker(named_2) -> event(chainnamed(cid_7,named_2))
+Abbreviations:
+cid_7 = cid_1[!2 = @sid,!1 = @sid_1]
+chain_8 = chain[!1 = @sid_1]
+span_7 = span_1[!2 = @sid,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+cid_7 = cid_1[!2 = @sid,!1 = @sid_1]
+chain_8 = chain[!1 = @sid_1]
+span_7 = span_1[!2 = @sid,!1 = @sid_1]
+
+1. The attacker has some term pf_3.
+attacker(pf_3).
+
+2. The attacker has some term n_4.
+attacker(n_4).
+
+3. The attacker has some term said_2.
+attacker(said_2).
+
+4. The attacker has some term args_4.
+attacker(args_4).
+
+5. The attacker has some term tool_4.
+attacker(tool_4).
+
+6. The attacker has some term callee_4.
+attacker(callee_4).
+
+7. We assume as hypothesis that
+attacker(named_2).
+
+8. The attacker has some term presenter_2.
+attacker(presenter_2).
+
+9. The attacker has some term sg_5.
+attacker(sg_5).
+
+10. The attacker has some term l_5.
+attacker(l_5).
+
+11. The event minted(cid_7,chain_8,span_7,hostM,lim[]) may be executed at {40}.
+So the message span_7 may be sent to the attacker at output {42}.
+attacker(span_7).
+
+12. The event minted(cid_7,chain_8,span_7,hostM,lim[]) may be executed at {40}.
+So the message ((cid_7,chain_8,span_7,hostM,lim[]),mac((cid_7,chain_8,span_7,hostM,lim[]),k[])) may be sent to the attacker at output {45}.
+attacker(((cid_7,chain_8,span_7,hostM,lim[]),mac((cid_7,chain_8,span_7,hostM,lim[]),k[]))).
+
+13. By 12, the attacker may know ((cid_7,chain_8,span_7,hostM,lim[]),mac((cid_7,chain_8,span_7,hostM,lim[]),k[])).
+Using the function 1-proj-2-tuple the attacker may obtain (cid_7,chain_8,span_7,hostM,lim[]).
+attacker((cid_7,chain_8,span_7,hostM,lim[])).
+
+14. By 13, the attacker may know (cid_7,chain_8,span_7,hostM,lim[]).
+Using the function 1-proj-5-tuple the attacker may obtain cid_7.
+attacker(cid_7).
+
+15. By 14, the attacker may know cid_7.
+By 7, the attacker may know named_2.
+By 11, the attacker may know span_7.
+By 8, the attacker may know presenter_2.
+By 10, the attacker may know l_5.
+Using the function 5-tuple the attacker may obtain (cid_7,named_2,span_7,presenter_2,l_5).
+attacker((cid_7,named_2,span_7,presenter_2,l_5)).
+
+16. By 15, the attacker may know (cid_7,named_2,span_7,presenter_2,l_5).
+By 9, the attacker may know sg_5.
+Using the function 2-tuple the attacker may obtain ((cid_7,named_2,span_7,presenter_2,l_5),sg_5).
+attacker(((cid_7,named_2,span_7,presenter_2,l_5),sg_5)).
+
+17. By 16, the attacker may know ((cid_7,named_2,span_7,presenter_2,l_5),sg_5).
+By 8, the attacker may know presenter_2.
+By 7, the attacker may know named_2.
+By 6, the attacker may know callee_4.
+By 5, the attacker may know tool_4.
+By 4, the attacker may know args_4.
+By 3, the attacker may know said_2.
+By 2, the attacker may know n_4.
+By 1, the attacker may know pf_3.
+Using the function 9-tuple the attacker may obtain (((cid_7,named_2,span_7,presenter_2,l_5),sg_5),presenter_2,named_2,callee_4,tool_4,args_4,said_2,n_4,pf_3).
+attacker((((cid_7,named_2,span_7,presenter_2,l_5),sg_5),presenter_2,named_2,callee_4,tool_4,args_4,said_2,n_4,pf_3)).
+
+18. The event minted(cid_7,chain_8,span_7,hostM,lim[]) may be executed at {40}.
+So the entry live(cid_7,chain_8,span_7) may be inserted in a table at insert {41}.
+table(live(cid_7,chain_8,span_7)).
+
+19. The message (((cid_7,named_2,span_7,presenter_2,l_5),sg_5),presenter_2,named_2,callee_4,tool_4,args_4,said_2,n_4,pf_3) that the attacker may have by 17 may be received at input {65}.
+The entry live(cid_7,chain_8,span_7) that may be in a table by 18 may be read at get {118}.
+So event chainnamed(cid_7,named_2) may be executed at {104}.
+event(chainnamed(cid_7,named_2)).
+
+20. By 19, event(chainnamed(cid_7,named_2)).
+The goal is reached, represented in the following fact:
+event(chainnamed(cid_7,named_2)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k: key creating k_4 at {10}
+
+new hkH: key creating hkH_2 at {11}
+
+new hkM: key creating hkM_2 at {12}
+
+insert hostkey(hostH,hkH_2) at {13}
+
+insert hostkey(hostM,hkM_2) at {14}
+
+out(net, ~M) with ~M = hkM_2 at {15}
+
+new chain: id creating chain_9 at {18} in copy a
+
+out(net, ~M_1) with ~M_1 = chain_9 at {19} in copy a
+
+new cid_1: id creating cid_8 at {36} in copy a, a_1
+
+new span_1: id creating span_8 at {37} in copy a, a_1
+
+event minted(cid_8,chain_9,span_8,hostM,lim) at {40} in copy a, a_1
+
+insert live(cid_8,chain_9,span_8) at {41} in copy a, a_1
+
+out(net, ((~M_2,~M_3,~M_4,~M_5,~M_6),~M_7)) with ~M_2 = cid_8, ~M_3 = chain_9, ~M_4 = span_8, ~M_5 = hostM, ~M_6 = lim, ~M_7 = mac((cid_8,chain_9,span_8,hostM,lim),k_4) at {45} in copy a, a_1
+
+out(net, ~M_8) with ~M_8 = span_8 at {42} in copy a, a_1
+
+in(net, (((~M_2,a_2,~M_4,a_3,a_4),a_5),a_3,a_2,a_6,a_7,a_8,a_9,a_10,a_11)) with ~M_2 = cid_8, ~M_4 = span_8 at {65} in copy a_12
+
+get live(cid_8,chain_9,span_8) at {118} in copy a_12
+
+new call_3: id creating call_13 at {98} in copy a_12
+
+event recorded(call_13,a_3,chain_9,span_8,a_6,a_7,a_8) at {102} in copy a_12
+
+event accepted(call_13,cid_8,a_2,span_8,a_3,a_4,a_6,a_7,a_8) at {103} in copy a_12
+
+event chainnamed(cid_8,a_2) at {104} in copy a_12 (goal)
+
+The event chainnamed(cid_8,a_2) is executed at {104} in copy a_12.
+A trace has been found.
+RESULT event(chainnamed(cid_7,named_2)) ==> event(minted(cid_7,named_2,span_7,h_6,l_5)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(accepted(call_13,cid_7,chain_8,span_7,hostH,l_5,callee_4,tool_4,args_4)) is false.
+
+Query not event(accepted(call_13,cid_7,chain_8,span_7,hostM,l_5,callee_4,tool_4,args_4)) is false.
+
+Query not event(executed(call_13,callee_4,tool_4,args_4)) is false.
+
+Query event(accepted(call_13,cid_7,chain_8,span_7,h_6,l_5,callee_4,tool_4,args_4)) ==> event(recorded(call_13,caller,chain0_4,span0,callee_4,tool_4,args_4)) is true.
+
+Query inj-event(executed(call_13,hostH,tool_4,args_4)) ==> inj-event(recorded(call_13,caller,chain_8,span_7,hostH,tool_4,args_4)) is true.
+
+Query event(accepted(call_13,cid_7,chain_8,span_7,h_6,l_5,callee_4,tool_4,args_4)) ==> event(minted(cid_7,chain_8,span_7,h_6,l_5)) is false.
+
+Query event(accepted(call_13,cid_7,chain_8,span_7,h_6,l_5,callee_4,tool_4,args_4)) ==> event(minted(cid_7,chain2,span2,h2,l2)) is true.
+
+Query event(accepted(call_13,cid_7,chain_8,span_7,hostH,l_5,callee_4,tool_4,args_4)) ==> event(hostasked(hostH,cid_7,callee_4,tool_4,args_4)) is false.
+
+Query event(recorded(call_13,hostH,chain_8,span_7,callee_4,tool_4,args_4)) ==> event(hostasked(hostH,cid_7,callee_4,tool_4,args_4)) is false.
+
+Query event(chainnamed(cid_7,named_2)) ==> event(minted(cid_7,named_2,span_7,h_6,l_5)) is false.
+
+--------------------------------------------------------------
+

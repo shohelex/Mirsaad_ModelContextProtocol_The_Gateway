@@ -1,0 +1,24 @@
+Attack trace found by Tamarin: variant V1_NO_RECORD, lemma P2b_every_run_on_the_honest_host_was_recorded_first
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  NewChain: a user request starts a chain
+step  3  Hosts: the two hosts exist
+step  4  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'H', $lim )
+step  5  HonestHostAsks: the honest host asks for a delegation, with a proof made with its own key
+           reads   In( <'H', tool, args> )
+           event   HostAsked( 'H', ~cid, 'H', tool, args )
+step  6  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, 'H', tool, args, 'H')
+step  7  AcceptWithoutRecord: gateway step 2 -> ACCEPT and forward, WITHOUT writing the record
+           reads   Checked( ~cid, ~chain, ~span, 'H', $lim, 'H', ~chain, 'H', tool, args)
+           event   Accepted( ~call, ~cid, ~chain, ~span, 'H', $lim, 'H', tool, args )
+           event   ChainNamed( ~cid, ~chain )
+step  8  HostRuns: the callee host runs the call the gateway forwarded
+           reads   ToHost( ~call, 'H', tool, args )
+           event   Executed( ~call, 'H', tool, args )

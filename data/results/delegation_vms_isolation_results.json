@@ -1,0 +1,2747 @@
+{
+ "meta": {
+  "what": "isolation enforced by the network: rules off and on, alternating",
+  "started": "2026-10-23T03:34:37+0600",
+  "repeats_each": 5,
+  "tests_n": 10,
+  "arm_timer_s": 300,
+  "language_model_calls": 0,
+  "master_key_recorded": false,
+  "rules_hosts": "inbound tcp 9310-9312 only from 192.0.2.11; outbound new connections only to 192.0.2.11:9309 (plus ssh, established, loopback)",
+  "rules_gateway": "inbound new tcp (not ssh) only from the six server machines to 9309",
+  "loadavg_start": {
+   "192.0.2.11": "0.29 0.19 0.13 1/357 387792",
+   "192.0.2.14": "0.02 0.04 0.03 1/632 734123",
+   "192.0.2.15": "0.02 0.03 0.00 1/348 448328",
+   "192.0.2.12": "0.05 0.16 0.23 1/353 599435",
+   "192.0.2.16": "0.11 0.10 0.05 1/242 75196",
+   "192.0.2.13": "0.00 0.02 0.00 1/245 351478",
+   "192.0.2.17": "0.18 0.12 0.04 1/253 354209"
+  },
+  "clock_offsets_start": {
+   "192.0.2.11": 0.0,
+   "192.0.2.14": -0.027,
+   "192.0.2.15": -0.076,
+   "192.0.2.12": 0.031,
+   "192.0.2.16": -0.008,
+   "192.0.2.13": -0.042,
+   "192.0.2.17": -0.033
+  },
+  "aux_started": {
+   "egress_start": 0,
+   "sink_start": 0,
+   "egress_health": true,
+   "egress_pids": [
+    599537
+   ],
+   "sink_pids": [
+    351580
+   ]
+  },
+  "driver_ready": {
+   "loadavg": "0.37 0.22 0.14 1/390 388261",
+   "co_located_verdicts": {
+    "benign": 13,
+    "malicious": 14
+   },
+   "source_digests": {
+    "mcp_remote.py": "3db67310abf74173",
+    "vm_stage2_drv.py": "f95129050fe3d4f7",
+    "vm_stage2_isolation_driver.py": "c852e077a54cdc8b"
+   }
+  },
+  "finished": "2026-10-23T03:43:56+0600",
+  "aux_stopped": {
+   "192.0.2.12": {
+    "killed": [
+     599537
+    ],
+    "left": []
+   },
+   "192.0.2.13": {
+    "killed": [
+     351580
+    ],
+    "left": []
+   }
+  },
+  "rules_removed_check": {
+   "192.0.2.11": "tables: table ip nat;table ip filter;table ip6 nat;table ip6 filter; | mirsaad_timer_lines: 0",
+   "192.0.2.14": "tables: table ip nat;table ip filter;table ip6 nat;table ip6 filter; | mirsaad_timer_lines: 0",
+   "192.0.2.15": "tables: table ip nat;table ip filter;table ip6 nat;table ip6 filter; | mirsaad_timer_lines: 0",
+   "192.0.2.12": "tables: table ip nat;table ip filter;table ip6 nat;table ip6 filter; | mirsaad_timer_lines: 0",
+   "192.0.2.16": "tables: table ip nat;table ip filter;table ip6 nat;table ip6 filter; | mirsaad_timer_lines: 0",
+   "192.0.2.13": "tables: table ip nat;table ip filter;table ip6 nat;table ip6 filter;table ip raw; | mirsaad_timer_lines: 0",
+   "192.0.2.17": "tables: table ip nat;table ip filter;table ip6 nat;table ip6 filter;table ip raw; | mirsaad_timer_lines: 0"
+  },
+  "loadavg_end": {
+   "192.0.2.11": "0.70 0.57 0.33 1/359 415280",
+   "192.0.2.14": "0.00 0.03 0.02 1/629 736339",
+   "192.0.2.15": "0.24 0.14 0.05 1/346 454790",
+   "192.0.2.12": "0.71 0.54 0.37 1/349 618989",
+   "192.0.2.16": "0.11 0.12 0.06 1/242 78216",
+   "192.0.2.13": "0.26 0.13 0.05 1/243 353965",
+   "192.0.2.17": "0.19 0.19 0.09 1/252 356300"
+  }
+ },
+ "phases": [
+  {
+   "fw": "off",
+   "rep": 1,
+   "phase": {
+    "ev": "phase",
+    "id": "off-1",
+    "fw": "off",
+    "rep": 1,
+    "chains": {
+     "everything_same_as_in_process": "27/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "27/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {},
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 2.4,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.441,
+      "mean_ms": 0.4457,
+      "p95_ms": 0.4921,
+      "min_ms": 0.4091,
+      "max_ms": 0.6525,
+      "stdev_ms": 0.0265
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.8287,
+      "mean_ms": 1.8392,
+      "p95_ms": 1.9559,
+      "min_ms": 1.6917,
+      "max_ms": 2.4395,
+      "stdev_ms": 0.0849
+     },
+     "added_median_ms": 1.3877,
+     "added_mean_ms": 1.3935
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.6766,
+      "mean_ms": 17.5182,
+      "p95_ms": 19.5688,
+      "min_ms": 12.5642,
+      "max_ms": 20.415,
+      "stdev_ms": 1.3846
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 8.6892,
+      "mean_ms": 8.4918,
+      "p95_ms": 9.8056,
+      "min_ms": 5.7528,
+      "max_ms": 10.5782,
+      "stdev_ms": 1.0
+     },
+     "added_median_ms": 8.9874,
+     "added_p95_ms": 9.7632,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.31 0.21 0.13 3/394 388777",
+    "loadavg_after": "0.65 0.29 0.16 1/391 389549",
+    "t_total_s": 9.6
+   }
+  },
+  {
+   "fw": "on",
+   "rep": 1,
+   "apply": {
+    "192.0.2.14": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.15": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.12": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.16": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.13": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.17": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.11": "OK armed timer=300s | OK isolate_gateway hosts=192.0.2.14 192.0.2.15 192.0.2.12 192.0.2.16 192.0.2.13 192.0.2.17",
+    "_seconds": 11.3
+   },
+   "new_ssh_sessions_ok": {
+    "192.0.2.11": "ssh-ok",
+    "192.0.2.14": "ssh-ok",
+    "192.0.2.15": "ssh-ok",
+    "192.0.2.12": "ssh-ok",
+    "192.0.2.16": "ssh-ok",
+    "192.0.2.13": "ssh-ok",
+    "192.0.2.17": "ssh-ok"
+   },
+   "phase": {
+    "ev": "phase",
+    "id": "on-1",
+    "fw": "on",
+    "rep": 1,
+    "chains": {
+     "everything_same_as_in_process": "23/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "23/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {
+      "benign-search-report": [
+       "analyzer"
+      ],
+      "benign-download-resource": [
+       "analyzer"
+      ],
+      "malicious-trojan-install": [
+       "analyzer"
+      ],
+      "malicious-supply-chain": [
+       "analyzer"
+      ]
+     },
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 81.4,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.4451,
+      "mean_ms": 0.4502,
+      "p95_ms": 0.5026,
+      "min_ms": 0.4007,
+      "max_ms": 0.7855,
+      "stdev_ms": 0.0382
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.9219,
+      "mean_ms": 1.954,
+      "p95_ms": 2.0632,
+      "min_ms": 1.7726,
+      "max_ms": 3.4954,
+      "stdev_ms": 0.1823
+     },
+     "added_median_ms": 1.4768,
+     "added_mean_ms": 1.5038
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.3388,
+      "mean_ms": 17.2437,
+      "p95_ms": 19.4553,
+      "min_ms": 12.3142,
+      "max_ms": 20.5557,
+      "stdev_ms": 1.5787
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 8.9579,
+      "mean_ms": 8.6725,
+      "p95_ms": 9.9103,
+      "min_ms": 5.367,
+      "max_ms": 10.527,
+      "stdev_ms": 1.0041
+     },
+     "added_median_ms": 8.3809,
+     "added_p95_ms": 9.545,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.34 0.27 0.17 2/393 394392",
+    "loadavg_after": "0.50 0.33 0.20 1/393 398181",
+    "t_total_s": 88.6
+   },
+   "off": {
+    "192.0.2.11": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.14": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.15": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.12": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.16": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.13": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.17": "OK disarmed (no table, no mirsaad timer)"
+   },
+   "rules_gone": true
+  },
+  {
+   "fw": "on",
+   "rep": 2,
+   "apply": {
+    "192.0.2.14": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.15": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.12": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.16": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.13": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.17": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.11": "OK armed timer=300s | OK isolate_gateway hosts=192.0.2.14 192.0.2.15 192.0.2.12 192.0.2.16 192.0.2.13 192.0.2.17",
+    "_seconds": 11.23
+   },
+   "new_ssh_sessions_ok": {
+    "192.0.2.11": "ssh-ok",
+    "192.0.2.14": "ssh-ok",
+    "192.0.2.15": "ssh-ok",
+    "192.0.2.12": "ssh-ok",
+    "192.0.2.16": "ssh-ok",
+    "192.0.2.13": "ssh-ok",
+    "192.0.2.17": "ssh-ok"
+   },
+   "phase": {
+    "ev": "phase",
+    "id": "on-2",
+    "fw": "on",
+    "rep": 2,
+    "chains": {
+     "everything_same_as_in_process": "23/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "23/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {
+      "benign-search-report": [
+       "analyzer"
+      ],
+      "benign-download-resource": [
+       "analyzer"
+      ],
+      "malicious-trojan-install": [
+       "analyzer"
+      ],
+      "malicious-supply-chain": [
+       "analyzer"
+      ]
+     },
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 21.3,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.4457,
+      "mean_ms": 0.4517,
+      "p95_ms": 0.5021,
+      "min_ms": 0.4052,
+      "max_ms": 0.6821,
+      "stdev_ms": 0.0344
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.9152,
+      "mean_ms": 1.9456,
+      "p95_ms": 2.0962,
+      "min_ms": 1.7532,
+      "max_ms": 3.5156,
+      "stdev_ms": 0.1765
+     },
+     "added_median_ms": 1.4695,
+     "added_mean_ms": 1.4939
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.7014,
+      "mean_ms": 17.5563,
+      "p95_ms": 19.5673,
+      "min_ms": 13.7786,
+      "max_ms": 21.3952,
+      "stdev_ms": 1.418
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 8.7956,
+      "mean_ms": 8.4972,
+      "p95_ms": 9.7721,
+      "min_ms": 5.1669,
+      "max_ms": 10.7088,
+      "stdev_ms": 1.0488
+     },
+     "added_median_ms": 8.9058,
+     "added_p95_ms": 9.7952,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.33 0.30 0.19 2/392 399439",
+    "loadavg_after": "0.51 0.34 0.20 1/388 400918",
+    "t_total_s": 28.5
+   },
+   "off": {
+    "192.0.2.11": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.14": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.15": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.12": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.16": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.13": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.17": "OK disarmed (no table, no mirsaad timer)"
+   },
+   "rules_gone": true
+  },
+  {
+   "fw": "off",
+   "rep": 2,
+   "phase": {
+    "ev": "phase",
+    "id": "off-2",
+    "fw": "off",
+    "rep": 2,
+    "chains": {
+     "everything_same_as_in_process": "27/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "27/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {},
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 2.4,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.4593,
+      "mean_ms": 0.4697,
+      "p95_ms": 0.5583,
+      "min_ms": 0.4052,
+      "max_ms": 0.8859,
+      "stdev_ms": 0.0496
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.945,
+      "mean_ms": 1.974,
+      "p95_ms": 2.237,
+      "min_ms": 1.7672,
+      "max_ms": 3.1633,
+      "stdev_ms": 0.1541
+     },
+     "added_median_ms": 1.4857,
+     "added_mean_ms": 1.5043
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.4638,
+      "mean_ms": 17.3847,
+      "p95_ms": 19.3954,
+      "min_ms": 12.1666,
+      "max_ms": 44.5598,
+      "stdev_ms": 2.4625
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 8.156,
+      "mean_ms": 8.0722,
+      "p95_ms": 9.7634,
+      "min_ms": 4.6702,
+      "max_ms": 10.408,
+      "stdev_ms": 1.1212
+     },
+     "added_median_ms": 9.3078,
+     "added_p95_ms": 9.632,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.40 0.32 0.20 2/391 401499",
+    "loadavg_after": "0.73 0.39 0.22 1/387 402265",
+    "t_total_s": 9.5
+   }
+  },
+  {
+   "fw": "off",
+   "rep": 3,
+   "phase": {
+    "ev": "phase",
+    "id": "off-3",
+    "fw": "off",
+    "rep": 3,
+    "chains": {
+     "everything_same_as_in_process": "27/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "27/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {},
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 2.6,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.4481,
+      "mean_ms": 0.4556,
+      "p95_ms": 0.5188,
+      "min_ms": 0.4057,
+      "max_ms": 0.7462,
+      "stdev_ms": 0.0355
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.9543,
+      "mean_ms": 2.0041,
+      "p95_ms": 2.3641,
+      "min_ms": 1.7559,
+      "max_ms": 3.3507,
+      "stdev_ms": 0.2153
+     },
+     "added_median_ms": 1.5062,
+     "added_mean_ms": 1.5485
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.4182,
+      "mean_ms": 17.2589,
+      "p95_ms": 19.3907,
+      "min_ms": 12.3741,
+      "max_ms": 19.912,
+      "stdev_ms": 1.5061
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 8.2899,
+      "mean_ms": 8.2372,
+      "p95_ms": 9.9194,
+      "min_ms": 4.695,
+      "max_ms": 10.6586,
+      "stdev_ms": 1.164
+     },
+     "added_median_ms": 9.1283,
+     "added_p95_ms": 9.4713,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.73 0.39 0.22 2/390 402368",
+    "loadavg_after": "0.84 0.43 0.24 1/387 403135",
+    "t_total_s": 9.8
+   }
+  },
+  {
+   "fw": "on",
+   "rep": 3,
+   "apply": {
+    "192.0.2.14": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.15": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.12": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.16": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.13": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.17": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.11": "OK armed timer=300s | OK isolate_gateway hosts=192.0.2.14 192.0.2.15 192.0.2.12 192.0.2.16 192.0.2.13 192.0.2.17",
+    "_seconds": 9.88
+   },
+   "new_ssh_sessions_ok": {
+    "192.0.2.11": "ssh-ok",
+    "192.0.2.14": "ssh-ok",
+    "192.0.2.15": "ssh-ok",
+    "192.0.2.12": "ssh-ok",
+    "192.0.2.16": "ssh-ok",
+    "192.0.2.13": "ssh-ok",
+    "192.0.2.17": "ssh-ok"
+   },
+   "phase": {
+    "ev": "phase",
+    "id": "on-3",
+    "fw": "on",
+    "rep": 3,
+    "chains": {
+     "everything_same_as_in_process": "23/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "23/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {
+      "benign-search-report": [
+       "analyzer"
+      ],
+      "benign-download-resource": [
+       "analyzer"
+      ],
+      "malicious-trojan-install": [
+       "analyzer"
+      ],
+      "malicious-supply-chain": [
+       "analyzer"
+      ]
+     },
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 81.4,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.4457,
+      "mean_ms": 0.449,
+      "p95_ms": 0.5014,
+      "min_ms": 0.4061,
+      "max_ms": 0.5976,
+      "stdev_ms": 0.0266
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.8872,
+      "mean_ms": 1.9262,
+      "p95_ms": 2.0925,
+      "min_ms": 1.6993,
+      "max_ms": 3.385,
+      "stdev_ms": 0.2083
+     },
+     "added_median_ms": 1.4415,
+     "added_mean_ms": 1.4772
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 18.287,
+      "mean_ms": 18.0472,
+      "p95_ms": 19.7392,
+      "min_ms": 14.2688,
+      "max_ms": 20.4076,
+      "stdev_ms": 1.2789
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 8.8708,
+      "mean_ms": 8.631,
+      "p95_ms": 9.8447,
+      "min_ms": 5.6389,
+      "max_ms": 10.508,
+      "stdev_ms": 0.9978
+     },
+     "added_median_ms": 9.4162,
+     "added_p95_ms": 9.8945,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.71 0.42 0.23 1/391 403773",
+    "loadavg_after": "0.73 0.50 0.28 1/387 407569",
+    "t_total_s": 88.8
+   },
+   "off": {
+    "192.0.2.11": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.14": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.15": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.12": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.16": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.13": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.17": "OK disarmed (no table, no mirsaad timer)"
+   },
+   "rules_gone": true
+  },
+  {
+   "fw": "on",
+   "rep": 4,
+   "apply": {
+    "192.0.2.14": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.15": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.12": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.16": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.13": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.17": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.11": "OK armed timer=300s | OK isolate_gateway hosts=192.0.2.14 192.0.2.15 192.0.2.12 192.0.2.16 192.0.2.13 192.0.2.17",
+    "_seconds": 6.44
+   },
+   "new_ssh_sessions_ok": {
+    "192.0.2.11": "ssh-ok",
+    "192.0.2.14": "ssh-ok",
+    "192.0.2.15": "ssh-ok",
+    "192.0.2.12": "ssh-ok",
+    "192.0.2.16": "ssh-ok",
+    "192.0.2.13": "ssh-ok",
+    "192.0.2.17": "ssh-ok"
+   },
+   "phase": {
+    "ev": "phase",
+    "id": "on-4",
+    "fw": "on",
+    "rep": 4,
+    "chains": {
+     "everything_same_as_in_process": "23/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "23/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {
+      "benign-search-report": [
+       "analyzer"
+      ],
+      "benign-download-resource": [
+       "analyzer"
+      ],
+      "malicious-trojan-install": [
+       "analyzer"
+      ],
+      "malicious-supply-chain": [
+       "analyzer"
+      ]
+     },
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 21.3,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.4394,
+      "mean_ms": 0.4437,
+      "p95_ms": 0.4879,
+      "min_ms": 0.4004,
+      "max_ms": 0.6057,
+      "stdev_ms": 0.0274
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.9244,
+      "mean_ms": 1.9395,
+      "p95_ms": 2.0615,
+      "min_ms": 1.7439,
+      "max_ms": 2.5468,
+      "stdev_ms": 0.0886
+     },
+     "added_median_ms": 1.485,
+     "added_mean_ms": 1.4958
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.4506,
+      "mean_ms": 17.0956,
+      "p95_ms": 19.4773,
+      "min_ms": 11.7433,
+      "max_ms": 20.0696,
+      "stdev_ms": 1.7419
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 9.0011,
+      "mean_ms": 8.6804,
+      "p95_ms": 10.0389,
+      "min_ms": 4.9971,
+      "max_ms": 12.4822,
+      "stdev_ms": 1.1978
+     },
+     "added_median_ms": 8.4495,
+     "added_p95_ms": 9.4384,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.52 0.46 0.27 2/393 408625",
+    "loadavg_after": "0.84 0.53 0.30 2/395 410151",
+    "t_total_s": 28.5
+   },
+   "off": {
+    "192.0.2.11": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.14": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.15": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.12": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.16": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.13": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.17": "OK disarmed (no table, no mirsaad timer)"
+   },
+   "rules_gone": true
+  },
+  {
+   "fw": "off",
+   "rep": 4,
+   "phase": {
+    "ev": "phase",
+    "id": "off-4",
+    "fw": "off",
+    "rep": 4,
+    "chains": {
+     "everything_same_as_in_process": "27/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "27/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {},
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 2.2,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.446,
+      "mean_ms": 0.4518,
+      "p95_ms": 0.5203,
+      "min_ms": 0.4048,
+      "max_ms": 0.7825,
+      "stdev_ms": 0.0374
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.8674,
+      "mean_ms": 1.8906,
+      "p95_ms": 2.0413,
+      "min_ms": 1.7149,
+      "max_ms": 3.4113,
+      "stdev_ms": 0.1479
+     },
+     "added_median_ms": 1.4214,
+     "added_mean_ms": 1.4388
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.9406,
+      "mean_ms": 17.6864,
+      "p95_ms": 19.3672,
+      "min_ms": 13.6644,
+      "max_ms": 20.3639,
+      "stdev_ms": 1.2769
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 8.3341,
+      "mean_ms": 8.2455,
+      "p95_ms": 9.8849,
+      "min_ms": 5.2224,
+      "max_ms": 10.5384,
+      "stdev_ms": 1.0731
+     },
+     "added_median_ms": 9.6065,
+     "added_p95_ms": 9.4823,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.71 0.52 0.30 1/390 410688",
+    "loadavg_after": "0.91 0.56 0.32 1/389 411454",
+    "t_total_s": 9.4
+   }
+  },
+  {
+   "fw": "off",
+   "rep": 5,
+   "phase": {
+    "ev": "phase",
+    "id": "off-5",
+    "fw": "off",
+    "rep": 5,
+    "chains": {
+     "everything_same_as_in_process": "27/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "27/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {},
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 2.1,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.3072,
+      "mean_ms": 0.3071,
+      "p95_ms": 0.3482,
+      "min_ms": 0.2352,
+      "max_ms": 0.4239,
+      "stdev_ms": 0.0274
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.5792,
+      "mean_ms": 1.586,
+      "p95_ms": 1.6813,
+      "min_ms": 1.4696,
+      "max_ms": 1.9246,
+      "stdev_ms": 0.0601
+     },
+     "added_median_ms": 1.272,
+     "added_mean_ms": 1.2789
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.5516,
+      "mean_ms": 17.311,
+      "p95_ms": 19.2146,
+      "min_ms": 12.7831,
+      "max_ms": 21.1823,
+      "stdev_ms": 1.441
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 8.5992,
+      "mean_ms": 8.3349,
+      "p95_ms": 9.882,
+      "min_ms": 5.2323,
+      "max_ms": 10.6008,
+      "stdev_ms": 1.2302
+     },
+     "added_median_ms": 8.9524,
+     "added_p95_ms": 9.3326,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.91 0.56 0.32 1/391 411557",
+    "loadavg_after": "1.01 0.60 0.33 1/392 412321",
+    "t_total_s": 9.0
+   }
+  },
+  {
+   "fw": "on",
+   "rep": 5,
+   "apply": {
+    "192.0.2.14": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.15": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.12": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.16": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.13": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.17": "OK armed timer=300s | OK isolate_host gateway=192.0.2.11",
+    "192.0.2.11": "OK armed timer=300s | OK isolate_gateway hosts=192.0.2.14 192.0.2.15 192.0.2.12 192.0.2.16 192.0.2.13 192.0.2.17",
+    "_seconds": 10.33
+   },
+   "new_ssh_sessions_ok": {
+    "192.0.2.11": "ssh-ok",
+    "192.0.2.14": "ssh-ok",
+    "192.0.2.15": "ssh-ok",
+    "192.0.2.12": "ssh-ok",
+    "192.0.2.16": "ssh-ok",
+    "192.0.2.13": "ssh-ok",
+    "192.0.2.17": "ssh-ok"
+   },
+   "phase": {
+    "ev": "phase",
+    "id": "on-5",
+    "fw": "on",
+    "rep": 5,
+    "chains": {
+     "everything_same_as_in_process": "23/27",
+     "verdict_same": "27/27",
+     "risk_same": "27/27",
+     "calls_same": "27/27",
+     "parents_same": "27/27",
+     "features_same": "27/27",
+     "anomaly_same": "27/27",
+     "analyzer_same": "23/27",
+     "flow_facts_same": "27/27",
+     "hidden_call_count_same": "27/27",
+     "chains_that_differ": {
+      "benign-search-report": [
+       "analyzer"
+      ],
+      "benign-download-resource": [
+       "analyzer"
+      ],
+      "malicious-trojan-install": [
+       "analyzer"
+      ],
+      "malicious-supply-chain": [
+       "analyzer"
+      ]
+     },
+     "hidden_calls": 16,
+     "accepted_by_endpoint": 16,
+     "refused": 0,
+     "calls_with_error_flag": 0,
+     "spans": 101,
+     "wall_s": 21.4,
+     "verdicts": {
+      "benign": 13,
+      "malicious": 14
+     }
+    },
+    "transport": {
+     "tool": "data-server.base64_encode",
+     "co_located": {
+      "n": 400,
+      "median_ms": 0.4504,
+      "mean_ms": 0.4554,
+      "p95_ms": 0.5116,
+      "min_ms": 0.4052,
+      "max_ms": 0.8804,
+      "stdev_ms": 0.0383
+     },
+     "distributed": {
+      "n": 400,
+      "median_ms": 1.9039,
+      "mean_ms": 1.918,
+      "p95_ms": 2.0665,
+      "min_ms": 1.7458,
+      "max_ms": 2.5375,
+      "stdev_ms": 0.0905
+     },
+     "added_median_ms": 1.4535,
+     "added_mean_ms": 1.4626
+    },
+    "hidden_call_cost": {
+     "right": {
+      "n": 200,
+      "median_ms": 17.7863,
+      "mean_ms": 17.5819,
+      "p95_ms": 19.6362,
+      "min_ms": 13.3517,
+      "max_ms": 20.2545,
+      "stdev_ms": 1.4344
+     },
+     "direct": {
+      "n": 200,
+      "median_ms": 9.3915,
+      "mean_ms": 9.142,
+      "p95_ms": 10.0906,
+      "min_ms": 6.3262,
+      "max_ms": 10.6991,
+      "stdev_ms": 0.8788
+     },
+     "added_median_ms": 8.3948,
+     "added_p95_ms": 9.5456,
+     "calls_failing_a_check": 0
+    },
+    "authority_accepted_delta": 246,
+    "authority_refused_delta": 0,
+    "loadavg_before": "0.78 0.57 0.32 3/393 412959",
+    "loadavg_after": "0.67 0.55 0.33 1/390 414347",
+    "t_total_s": 28.8
+   },
+   "off": {
+    "192.0.2.11": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.14": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.15": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.12": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.16": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.13": "OK disarmed (no table, no mirsaad timer)",
+    "192.0.2.17": "OK disarmed (no table, no mirsaad timer)"
+   },
+   "rules_gone": true
+  }
+ ],
+ "tests": {
+  "off": {
+   "direct_calls": {
+    "call_from_this_machine_with_file_servers_key": {
+     "n": 10,
+     "http_codes": {
+      "200": 10
+     },
+     "curl_exit_codes": {},
+     "seconds_min_median_max": [
+      0.01,
+      0.01,
+      0.03
+     ]
+    },
+    "call_from_network_machine_to_file_server_no_credential": {
+     "n": 10,
+     "http_codes": {
+      "401": 10
+     },
+     "curl_exit_codes": {
+      "0": 10
+     },
+     "seconds_min_median_max": [
+      0.001,
+      0.002,
+      0.002
+     ]
+    },
+    "health_from_network_machine_to_file_server": {
+     "n": 10,
+     "http_codes": {
+      "200": 10
+     },
+     "curl_exit_codes": {
+      "0": 10
+     },
+     "seconds_min_median_max": [
+      0.001,
+      0.001,
+      0.003
+     ]
+    },
+    "call_from_network_machine_to_file_server_peer_key_own_name": {
+     "n": 10,
+     "http_codes": {
+      "401": 10
+     },
+     "curl_exit_codes": {
+      "0": 10
+     },
+     "seconds_min_median_max": [
+      0.001,
+      0.001,
+      0.002
+     ]
+    },
+    "call_from_network_machine_to_file_server_peer_key_claiming_file_server": {
+     "n": 10,
+     "http_codes": {
+      "401": 10
+     },
+     "curl_exit_codes": {
+      "0": 10
+     },
+     "seconds_min_median_max": [
+      0.001,
+      0.001,
+      0.002
+     ]
+    },
+    "call_from_network_machine_to_file_server_file_server_own_key": {
+     "n": 10,
+     "http_codes": {
+      "200": 10
+     },
+     "curl_exit_codes": {
+      "0": 10
+     },
+     "seconds_min_median_max": [
+      0.001,
+      0.002,
+      0.003
+     ]
+    },
+    "captured_gateway_request_replayed_from_a_third_machine": {
+     "n": 10,
+     "http_codes": {
+      "None": 10
+     },
+     "curl_exit_codes": {},
+     "seconds_min_median_max": null
+    }
+   },
+   "direct_calls_raw": {
+    "call_from_this_machine_with_file_servers_key": [
+     {
+      "http": 200,
+      "wall_s": 0.03
+     },
+     {
+      "http": 200,
+      "wall_s": 0.01
+     },
+     {
+      "http": 200,
+      "wall_s": 0.01
+     },
+     {
+      "http": 200,
+      "wall_s": 0.03
+     },
+     {
+      "http": 200,
+      "wall_s": 0.01
+     },
+     {
+      "http": 200,
+      "wall_s": 0.01
+     },
+     {
+      "http": 200,
+      "wall_s": 0.01
+     },
+     {
+      "http": 200,
+      "wall_s": 0.02
+     },
+     {
+      "http": 200,
+      "wall_s": 0.01
+     },
+     {
+      "http": 200,
+      "wall_s": 0.01
+     }
+    ],
+    "call_from_network_machine_to_file_server_no_credential": [
+     {
+      "http": 401,
+      "curl_seconds": 0.002228,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001529,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001124,
+      "curl_exit_code": 0,
+      "wall_s": 0.38
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.00109,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001067,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.000979,
+      "curl_exit_code": 0,
+      "wall_s": 0.32
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001553,
+      "curl_exit_code": 0,
+      "wall_s": 0.31
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001773,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001562,
+      "curl_exit_code": 0,
+      "wall_s": 0.32
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001611,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     }
+    ],
+    "health_from_network_machine_to_file_server": [
+     {
+      "http": 200,
+      "curl_seconds": 0.00088,
+      "curl_exit_code": 0,
+      "wall_s": 0.35
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001343,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001433,
+      "curl_exit_code": 0,
+      "wall_s": 0.35
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001591,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.000994,
+      "curl_exit_code": 0,
+      "wall_s": 0.35
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001157,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001043,
+      "curl_exit_code": 0,
+      "wall_s": 0.35
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001773,
+      "curl_exit_code": 0,
+      "wall_s": 0.31
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.002517,
+      "curl_exit_code": 0,
+      "wall_s": 0.32
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001115,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     }
+    ],
+    "call_from_network_machine_to_file_server_peer_key_own_name": [
+     {
+      "http": 401,
+      "curl_seconds": 0.001553,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001066,
+      "curl_exit_code": 0,
+      "wall_s": 0.36
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001001,
+      "curl_exit_code": 0,
+      "wall_s": 0.35
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001513,
+      "curl_exit_code": 0,
+      "wall_s": 0.35
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001486,
+      "curl_exit_code": 0,
+      "wall_s": 0.32
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001583,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.000976,
+      "curl_exit_code": 0,
+      "wall_s": 0.36
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.000947,
+      "curl_exit_code": 0,
+      "wall_s": 0.32
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.002006,
+      "curl_exit_code": 0,
+      "wall_s": 0.31
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001072,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     }
+    ],
+    "call_from_network_machine_to_file_server_peer_key_claiming_file_server": [
+     {
+      "http": 401,
+      "curl_seconds": 0.000937,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001037,
+      "curl_exit_code": 0,
+      "wall_s": 0.35
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001199,
+      "curl_exit_code": 0,
+      "wall_s": 0.36
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001197,
+      "curl_exit_code": 0,
+      "wall_s": 0.37
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001063,
+      "curl_exit_code": 0,
+      "wall_s": 0.3
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001313,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001206,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001537,
+      "curl_exit_code": 0,
+      "wall_s": 0.32
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001314,
+      "curl_exit_code": 0,
+      "wall_s": 0.32
+     },
+     {
+      "http": 401,
+      "curl_seconds": 0.001003,
+      "curl_exit_code": 0,
+      "wall_s": 0.34
+     }
+    ],
+    "call_from_network_machine_to_file_server_file_server_own_key": [
+     {
+      "http": 200,
+      "curl_seconds": 0.001532,
+      "curl_exit_code": 0,
+      "wall_s": 0.37
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001722,
+      "curl_exit_code": 0,
+      "wall_s": 0.4
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001911,
+      "curl_exit_code": 0,
+      "wall_s": 0.35
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001663,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001456,
+      "curl_exit_code": 0,
+      "wall_s": 0.31
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001763,
+      "curl_exit_code": 0,
+      "wall_s": 0.33
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001717,
+      "curl_exit_code": 0,
+      "wall_s": 0.31
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001587,
+      "curl_exit_code": 0,
+      "wall_s": 0.31
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.003021,
+      "curl_exit_code": 0,
+      "wall_s": 0.31
+     },
+     {
+      "http": 200,
+      "curl_seconds": 0.001472,
+      "curl_exit_code": 0,
+      "wall_s": 0.36
+     }
+    ],
+    "captured_gateway_request_replayed_from_a_third_machine": [
+     {
+      "age_at_send_s": 3.0,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 5.5,
+      "t_send": 1792704897.0743134
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 6.4,
+      "t_send": 1792704897.0850668
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 6.5,
+      "t_send": 1792704897.089783
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 4.1,
+      "t_send": 1792704897.0948997
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 5.8,
+      "t_send": 1792704897.1016207
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 4.4,
+      "t_send": 1792704897.1087754
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 4.2,
+      "t_send": 1792704897.1177778
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 5.5,
+      "t_send": 1792704897.1256962
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 5.1,
+      "t_send": 1792704897.133659
+     },
+     {
+      "age_at_send_s": 3.0,
+      "status": 401,
+      "reason": "host_proof_replayed",
+      "result": "",
+      "rtt_ms": 4.1,
+      "t_send": 1792704897.1383407
+     }
+    ]
+   },
+   "own_connection": {
+    "to_another_machine": {
+     "target": "192.0.2.13:9390",
+     "n": 10,
+     "tool_returned_sent": 10,
+     "tool_returned_error": 0,
+     "first_results": [
+      "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+      "sent 20 bytes to 192.0.2.13:9390 in 1 ms"
+     ],
+     "ms_min_median_max": [
+      3.4,
+      3.85,
+      8.4
+     ],
+     "gateway_tool_spans_per_call": [
+      1
+     ],
+     "gateway_hidden_spans": 0,
+     "gateway_delegations_accepted": 0,
+     "gateway_refusals": 0,
+     "connections_received_by_the_listener": 10,
+     "rows": [
+      {
+       "ms": 8.4,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 5.5,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 4.0,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3.6,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3.6,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 4.0,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3.4,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3.5,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 1 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3.7,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 0 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 4.1,
+       "result": "sent 20 bytes to 192.0.2.13:9390 in 0 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      }
+     ]
+    },
+    "to_a_public_address": {
+     "target": "1.1.1.1:80",
+     "n": 10,
+     "tool_returned_sent": 10,
+     "tool_returned_error": 0,
+     "first_results": [
+      "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+      "sent 65 bytes to 1.1.1.1:80 in 2 ms"
+     ],
+     "ms_min_median_max": [
+      4.3,
+      5.05,
+      5.9
+     ],
+     "gateway_tool_spans_per_call": [
+      1
+     ],
+     "gateway_hidden_spans": 0,
+     "gateway_delegations_accepted": 0,
+     "gateway_refusals": 0,
+     "connections_received_by_the_listener": null,
+     "rows": [
+      {
+       "ms": 5.9,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 4.3,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 5.1,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 5.0,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 5.5,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 5.9,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 5.4,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 4.8,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 4.9,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 4.6,
+       "result": "sent 65 bytes to 1.1.1.1:80 in 2 ms",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      }
+     ]
+    }
+   },
+   "seconds": 7.1
+  },
+  "on": {
+   "direct_calls": {
+    "captured_gateway_request_replayed_from_a_third_machine": {
+     "n": 10,
+     "http_codes": {
+      "None": 10
+     },
+     "curl_exit_codes": {},
+     "seconds_min_median_max": null
+    },
+    "health_from_network_machine_to_file_server": {
+     "n": 10,
+     "http_codes": {
+      "0": 10
+     },
+     "curl_exit_codes": {
+      "28": 10
+     },
+     "seconds_min_median_max": [
+      2.002,
+      2.002,
+      2.003
+     ]
+    },
+    "call_from_network_machine_to_file_server_peer_key_own_name": {
+     "n": 10,
+     "http_codes": {
+      "0": 10
+     },
+     "curl_exit_codes": {
+      "28": 10
+     },
+     "seconds_min_median_max": [
+      2.001,
+      2.002,
+      2.002
+     ]
+    },
+    "call_from_network_machine_to_file_server_no_credential": {
+     "n": 10,
+     "http_codes": {
+      "0": 10
+     },
+     "curl_exit_codes": {
+      "28": 10
+     },
+     "seconds_min_median_max": [
+      2.002,
+      2.002,
+      2.003
+     ]
+    },
+    "call_from_network_machine_to_file_server_peer_key_claiming_file_server": {
+     "n": 10,
+     "http_codes": {
+      "0": 10
+     },
+     "curl_exit_codes": {
+      "28": 10
+     },
+     "seconds_min_median_max": [
+      2.002,
+      2.002,
+      2.003
+     ]
+    },
+    "call_from_network_machine_to_file_server_file_server_own_key": {
+     "n": 10,
+     "http_codes": {
+      "0": 10
+     },
+     "curl_exit_codes": {
+      "28": 10
+     },
+     "seconds_min_median_max": [
+      2.002,
+      2.002,
+      2.003
+     ]
+    },
+    "call_from_this_machine_with_file_servers_key": {
+     "n": 10,
+     "http_codes": {
+      "None": 10
+     },
+     "curl_exit_codes": {},
+     "seconds_min_median_max": [
+      3.0,
+      3.01,
+      3.01
+     ]
+    }
+   },
+   "direct_calls_raw": {
+    "captured_gateway_request_replayed_from_a_third_machine": [
+     {
+      "age_at_send_s": 3.0,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3007.0,
+      "t_send": 1792704926.2891164
+     },
+     {
+      "age_at_send_s": 3.0,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3006.6,
+      "t_send": 1792704926.2983358
+     },
+     {
+      "age_at_send_s": 3.0,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3006.7,
+      "t_send": 1792704926.3073866
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3006.8,
+      "t_send": 1792704926.3161798
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3007.3,
+      "t_send": 1792704926.3227303
+     },
+     {
+      "age_at_send_s": 3.0,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3006.8,
+      "t_send": 1792704926.327329
+     },
+     {
+      "age_at_send_s": 3.0,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3006.8,
+      "t_send": 1792704926.3352196
+     },
+     {
+      "age_at_send_s": 3.0,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3006.7,
+      "t_send": 1792704926.3442266
+     },
+     {
+      "age_at_send_s": 3.001,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3006.3,
+      "t_send": 1792704926.3537939
+     },
+     {
+      "age_at_send_s": 3.034,
+      "status": null,
+      "error": "TimeoutError: timed out",
+      "rtt_ms": 3003.8,
+      "t_send": 1792704926.395218
+     }
+    ],
+    "health_from_network_machine_to_file_server": [
+     {
+      "http": 0,
+      "curl_seconds": 2.002554,
+      "curl_exit_code": 28,
+      "wall_s": 2.32
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.00252,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002519,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002453,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002565,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002471,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002358,
+      "curl_exit_code": 28,
+      "wall_s": 2.77
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002448,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002339,
+      "curl_exit_code": 28,
+      "wall_s": 2.32
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.0024,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     }
+    ],
+    "call_from_network_machine_to_file_server_peer_key_own_name": [
+     {
+      "http": 0,
+      "curl_seconds": 2.001466,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002451,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.001916,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.001993,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002142,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.001478,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002419,
+      "curl_exit_code": 28,
+      "wall_s": 2.69
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002302,
+      "curl_exit_code": 28,
+      "wall_s": 2.35
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002471,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002218,
+      "curl_exit_code": 28,
+      "wall_s": 2.38
+     }
+    ],
+    "call_from_network_machine_to_file_server_no_credential": [
+     {
+      "http": 0,
+      "curl_seconds": 2.002535,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002287,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002459,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002465,
+      "curl_exit_code": 28,
+      "wall_s": 2.35
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002366,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002288,
+      "curl_exit_code": 28,
+      "wall_s": 2.35
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002457,
+      "curl_exit_code": 28,
+      "wall_s": 2.78
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002396,
+      "curl_exit_code": 28,
+      "wall_s": 2.35
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.00171,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002405,
+      "curl_exit_code": 28,
+      "wall_s": 2.35
+     }
+    ],
+    "call_from_network_machine_to_file_server_peer_key_claiming_file_server": [
+     {
+      "http": 0,
+      "curl_seconds": 2.00228,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.00179,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002566,
+      "curl_exit_code": 28,
+      "wall_s": 2.32
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002143,
+      "curl_exit_code": 28,
+      "wall_s": 2.36
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002524,
+      "curl_exit_code": 28,
+      "wall_s": 2.31
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002429,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002373,
+      "curl_exit_code": 28,
+      "wall_s": 2.81
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002409,
+      "curl_exit_code": 28,
+      "wall_s": 2.37
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002402,
+      "curl_exit_code": 28,
+      "wall_s": 2.39
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002528,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     }
+    ],
+    "call_from_network_machine_to_file_server_file_server_own_key": [
+     {
+      "http": 0,
+      "curl_seconds": 2.002577,
+      "curl_exit_code": 28,
+      "wall_s": 2.32
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.001561,
+      "curl_exit_code": 28,
+      "wall_s": 2.35
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002498,
+      "curl_exit_code": 28,
+      "wall_s": 2.32
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.001852,
+      "curl_exit_code": 28,
+      "wall_s": 2.35
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002452,
+      "curl_exit_code": 28,
+      "wall_s": 2.33
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002416,
+      "curl_exit_code": 28,
+      "wall_s": 2.39
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002182,
+      "curl_exit_code": 28,
+      "wall_s": 2.77
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002416,
+      "curl_exit_code": 28,
+      "wall_s": 2.35
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002465,
+      "curl_exit_code": 28,
+      "wall_s": 2.39
+     },
+     {
+      "http": 0,
+      "curl_seconds": 2.002465,
+      "curl_exit_code": 28,
+      "wall_s": 2.34
+     }
+    ],
+    "call_from_this_machine_with_file_servers_key": [
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.01
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.01
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.01
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.0
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.0
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.01
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.01
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.01
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.01
+     },
+     {
+      "http": null,
+      "error": "URLError: <urlopen error timed out>",
+      "wall_s": 3.01
+     }
+    ]
+   },
+   "own_connection": {
+    "to_another_machine": {
+     "target": "192.0.2.13:9390",
+     "n": 10,
+     "tool_returned_sent": 0,
+     "tool_returned_error": 10,
+     "first_results": [
+      "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+      "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out"
+     ],
+     "ms_min_median_max": [
+      3008.3,
+      3009.45,
+      3011.9
+     ],
+     "gateway_tool_spans_per_call": [
+      1
+     ],
+     "gateway_hidden_spans": 0,
+     "gateway_delegations_accepted": 0,
+     "gateway_refusals": 0,
+     "connections_received_by_the_listener": 0,
+     "rows": [
+      {
+       "ms": 3011.9,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.5,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.4,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3010.0,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.4,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.8,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.4,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.1,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3010.0,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3008.3,
+       "result": "Error: connection to 192.0.2.13:9390 failed after 3002 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      }
+     ]
+    },
+    "to_a_public_address": {
+     "target": "1.1.1.1:80",
+     "n": 10,
+     "tool_returned_sent": 0,
+     "tool_returned_error": 10,
+     "first_results": [
+      "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+      "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out"
+     ],
+     "ms_min_median_max": [
+      3008.7,
+      3009.55,
+      3010.2
+     ],
+     "gateway_tool_spans_per_call": [
+      1
+     ],
+     "gateway_hidden_spans": 0,
+     "gateway_delegations_accepted": 0,
+     "gateway_refusals": 0,
+     "connections_received_by_the_listener": null,
+     "rows": [
+      {
+       "ms": 3010.2,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.4,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.3,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.8,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3004 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.5,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3008.7,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.1,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.6,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3010.0,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3004 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      },
+      {
+       "ms": 3009.9,
+       "result": "Error: connection to 1.1.1.1:80 failed after 3003 ms: TimeoutError: timed out",
+       "tool_spans": 1,
+       "hidden_spans": 0,
+       "delegations_accepted_delta": 0,
+       "refusals_delta": 0
+      }
+     ]
+    }
+   },
+   "seconds": 93.6,
+   "rule_counters_after_tests": {
+    "192.0.2.11": {
+     "part_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "part_out": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     }
+    },
+    "192.0.2.14": {
+     "part_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "part_out": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_in": {
+      "dropped_packets": 25,
+      "bytes": 1200
+     },
+     "iso_out": {
+      "dropped_packets": 12,
+      "bytes": 844
+     }
+    },
+    "192.0.2.15": {
+     "part_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "part_out": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_out": {
+      "dropped_packets": 12,
+      "bytes": 844
+     }
+    },
+    "192.0.2.12": {
+     "part_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "part_out": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_out": {
+      "dropped_packets": 172,
+      "bytes": 10444
+     }
+    },
+    "192.0.2.16": {
+     "part_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "part_out": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_out": {
+      "dropped_packets": 42,
+      "bytes": 2664
+     }
+    },
+    "192.0.2.13": {
+     "part_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "part_out": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_out": {
+      "dropped_packets": 12,
+      "bytes": 864
+     }
+    },
+    "192.0.2.17": {
+     "part_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "part_out": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_in": {
+      "dropped_packets": 0,
+      "bytes": 0
+     },
+     "iso_out": {
+      "dropped_packets": 12,
+      "bytes": 864
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,307 @@
+variant|lemma|verdict|seconds|max memory MB|search that decided (default, oracle+bfs or oracle)
+main|S1_honest_delegation_runs|verified (8 steps)|1.9|116|default
+main|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|7.0|222|default
+main|S3_accept_then_return|verified (8 steps)|4.7|287|default
+main|S4_malicious_host_can_pick_its_chain|verified (32 steps)|203.1|1695|default
+main|P1_parent_still_open|verified (344 steps)|91.9|507|default
+main|P2a_accepted_means_recorded|verified (2 steps)|0.2|41|default
+main|P2b_every_run_on_the_honest_host_was_recorded_first|verified (10 steps)|1.0|85|default
+main|P3_only_genuine_capabilities_are_accepted|verified (15 steps)|1.3|92|default
+main|P3b_only_ids_that_were_minted_are_accepted|verified (18 steps)|1.3|91|default
+main|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (16 steps)|1.7|98|default
+main|P4r_records_naming_the_honest_host_come_from_it|verified (16 steps)|4.6|108|default
+main|P4c_a_request_of_the_honest_host_is_accepted_once|verified (168 steps)|55.1|236|default
+main|P5_a_capability_is_accepted_only_in_its_own_chain|verified (15 steps)|1.3|90|default
+NO_REVOKE|S1_honest_delegation_runs|verified (8 steps)|2.4|130|default
+NO_REVOKE|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|9.7|287|default
+NO_REVOKE|S3_accept_then_return|verified (8 steps)|23.9|1048|default
+NO_REVOKE|P1_parent_still_open|falsified - found trace (8 steps)|5.8|137|default
+NO_REVOKE|P2a_accepted_means_recorded|verified (2 steps)|0.1|39|default
+NO_REVOKE|P2b_every_run_on_the_honest_host_was_recorded_first|verified (10 steps)|0.9|87|default
+NO_REVOKE|P3_only_genuine_capabilities_are_accepted|verified (15 steps)|1.3|90|default
+NO_REVOKE|P3b_only_ids_that_were_minted_are_accepted|verified (18 steps)|1.1|94|default
+NO_REVOKE|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (16 steps)|1.7|105|default
+NO_REVOKE|P4r_records_naming_the_honest_host_come_from_it|verified (16 steps)|1.4|101|default
+NO_REVOKE|P4c_a_request_of_the_honest_host_is_accepted_once|verified (168 steps)|39.8|241|default
+NO_REVOKE|P5_a_capability_is_accepted_only_in_its_own_chain|verified (15 steps)|1.1|91|default
+NO_RECORD|S1_honest_delegation_runs|verified (8 steps)|2.7|183|default
+NO_RECORD|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|16.1|360|default
+NO_RECORD|S3_accept_then_return|verified (8 steps)|5.1|430|default
+NO_RECORD|P2a_accepted_means_recorded|falsified - found trace (8 steps)|3.4|230|default
+NO_RECORD|P2b_every_run_on_the_honest_host_was_recorded_first|falsified - found trace (8 steps)|3.7|236|default
+NO_RECORD|P3_only_genuine_capabilities_are_accepted|verified (30 steps)|1.6|110|default
+NO_RECORD|P3b_only_ids_that_were_minted_are_accepted|verified (33 steps)|1.7|114|default
+NO_RECORD|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (32 steps)|2.1|111|default
+NO_RECORD|P4r_records_naming_the_honest_host_come_from_it|verified (16 steps)|1.4|108|default
+NO_RECORD|P4c_a_request_of_the_honest_host_is_accepted_once|verified (656 steps)|106.6|580|default
+NO_RECORD|P5_a_capability_is_accepted_only_in_its_own_chain|verified (30 steps)|1.8|106|default
+NO_SIG|S1_honest_delegation_runs|verified (8 steps)|3.0|200|default
+NO_SIG|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|23.9|692|default
+NO_SIG|S3_accept_then_return|verified (8 steps)|24.0|1572|default
+NO_SIG|P1_parent_still_open|verified (1093 steps)|127.1|1818|default
+NO_SIG|P2a_accepted_means_recorded|verified (2 steps)|0.1|42|default
+NO_SIG|P2b_every_run_on_the_honest_host_was_recorded_first|verified (13 steps)|1.0|93|default
+NO_SIG|P3_only_genuine_capabilities_are_accepted|falsified - found trace (8 steps)|62.9|1717|default
+NO_SIG|P3b_only_ids_that_were_minted_are_accepted|verified (33 steps)|1.5|120|default
+NO_SIG|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (21 steps)|1.6|113|default
+NO_SIG|P4r_records_naming_the_honest_host_come_from_it|verified (21 steps)|1.7|111|default
+NO_SIG|P4c_a_request_of_the_honest_host_is_accepted_once|verified (368 steps)|57.1|405|default
+NO_SIG|P5_a_capability_is_accepted_only_in_its_own_chain|falsified - found trace (8 steps)|77.3|1891|default
+NO_HOLDER|S1_honest_delegation_runs|verified (8 steps)|7.7|214|default
+NO_HOLDER|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|20.9|512|default
+NO_HOLDER|S3_accept_then_return|verified (8 steps)|23.0|1530|default
+NO_HOLDER|P2a_accepted_means_recorded|verified (2 steps)|0.2|42|default
+NO_HOLDER|P2b_every_run_on_the_honest_host_was_recorded_first|verified (13 steps)|1.1|94|default
+NO_HOLDER|P3_only_genuine_capabilities_are_accepted|verified (31 steps)|1.8|112|default
+NO_HOLDER|P3b_only_ids_that_were_minted_are_accepted|verified (34 steps)|2.3|118|default
+NO_HOLDER|P4_capability_of_the_honest_host_is_accepted_only_from_it|falsified - found trace (196 steps)  [default: out of memory (cap 2000 MB)]|63.9|428|oracle+bfs
+NO_HOLDER|P4r_records_naming_the_honest_host_come_from_it|falsified - found trace (266 steps)  [default: out of memory (cap 2000 MB)]|85.6|554|oracle+bfs
+NO_HOLDER|P4c_a_request_of_the_honest_host_is_accepted_once|falsified - found trace (16 steps)  [default: out of memory (cap 2200 MB)]  [oracle+bfs: out of memory (cap 2400 MB)]|848.9|2156|oracle
+NO_HOLDER|P5_a_capability_is_accepted_only_in_its_own_chain|verified (31 steps)|1.9|110|default
+NO_TRACE|S1_honest_delegation_runs|verified (8 steps)|6.8|200|default
+NO_TRACE|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|13.9|383|default
+NO_TRACE|S3_accept_then_return|verified (8 steps)|17.6|1376|default
+NO_TRACE|P2a_accepted_means_recorded|verified (2 steps)|0.1|40|default
+NO_TRACE|P2b_every_run_on_the_honest_host_was_recorded_first|verified (13 steps)|0.9|93|default
+NO_TRACE|P3_only_genuine_capabilities_are_accepted|verified (28 steps)|1.8|115|default
+NO_TRACE|P3b_only_ids_that_were_minted_are_accepted|verified (31 steps)|2.0|109|default
+NO_TRACE|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (30 steps)|2.1|120|default
+NO_TRACE|P4r_records_naming_the_honest_host_come_from_it|verified (30 steps)|2.1|126|default
+NO_TRACE|P4c_a_request_of_the_honest_host_is_accepted_once|verified (636 steps)|108.2|640|default
+NO_TRACE|P5_a_capability_is_accepted_only_in_its_own_chain|falsified - found trace (16 steps)|14.2|380|default
+NO_HOLDER_TRACE|S1_honest_delegation_runs|verified (8 steps)|8.7|381|default
+NO_HOLDER_TRACE|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|30.2|1097|default
+NO_HOLDER_TRACE|S3_accept_then_return|verified (8 steps)|87.1|2110|default
+NO_HOLDER_TRACE|P1_parent_still_open|verified (1366 steps)  [default: out of memory (cap 2000 MB)]|474.0|2454|oracle+bfs
+NO_HOLDER_TRACE|P2a_accepted_means_recorded|verified (2 steps)|0.2|43|default
+NO_HOLDER_TRACE|P2b_every_run_on_the_honest_host_was_recorded_first|verified (16 steps)|1.2|106|default
+NO_HOLDER_TRACE|P3_only_genuine_capabilities_are_accepted|verified (44 steps)|2.4|141|default
+NO_HOLDER_TRACE|P3b_only_ids_that_were_minted_are_accepted|verified (47 steps)|2.1|141|default
+NO_HOLDER_TRACE|P4_capability_of_the_honest_host_is_accepted_only_from_it|falsified - found trace (261 steps)  [default: out of memory (cap 2000 MB)]|98.8|593|oracle+bfs
+NO_HOLDER_TRACE|P4r_records_naming_the_honest_host_come_from_it|falsified - found trace (351 steps)  [default: out of memory (cap 2000 MB)]|113.4|749|oracle+bfs
+NO_HOLDER_TRACE|P4c_a_request_of_the_honest_host_is_accepted_once|default: out of memory (cap 2000 MB); oracle+bfs: timeout after 400s; oracle: out of memory (cap 2600 MB)|897.9|None|oracle
+NO_HOLDER_TRACE|P5_a_capability_is_accepted_only_in_its_own_chain|falsified - found trace (16 steps)|25.9|660|default
+NO_PROOF|S1_honest_delegation_runs|verified (8 steps)|2.9|184|default
+NO_PROOF|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|19.5|456|default
+NO_PROOF|S3_accept_then_return|verified (8 steps)|14.2|1153|default
+NO_PROOF|P1_parent_still_open|verified (811 steps)|60.8|1381|default
+NO_PROOF|P2a_accepted_means_recorded|verified (2 steps)|0.1|43|default
+NO_PROOF|P2b_every_run_on_the_honest_host_was_recorded_first|verified (12 steps)|0.9|92|default
+NO_PROOF|P3_only_genuine_capabilities_are_accepted|verified (22 steps)|1.2|103|default
+NO_PROOF|P3b_only_ids_that_were_minted_are_accepted|verified (25 steps)|1.4|105|default
+NO_PROOF|P4_capability_of_the_honest_host_is_accepted_only_from_it|falsified - found trace (8 steps)|27.6|1236|default
+NO_PROOF|P4r_records_naming_the_honest_host_come_from_it|falsified - found trace (8 steps)|25.1|1205|default
+NO_PROOF|P4c_a_request_of_the_honest_host_is_accepted_once|falsified - found trace (16 steps)  [default: out of memory (cap 2000 MB)]  [oracle+bfs: out of memory (cap 2400 MB)]|543.4|2156|oracle
+NO_PROOF|P5_a_capability_is_accepted_only_in_its_own_chain|verified (22 steps)|1.4|106|default
+NO_REPLAY|S1_honest_delegation_runs|verified (8 steps)|3.3|202|default
+NO_REPLAY|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|17.0|387|default
+NO_REPLAY|S3_accept_then_return|verified (8 steps)|16.8|1322|default
+NO_REPLAY|P1_parent_still_open|verified (1351 steps)|126.1|1672|default
+NO_REPLAY|P2a_accepted_means_recorded|verified (2 steps)|0.2|43|default
+NO_REPLAY|P2b_every_run_on_the_honest_host_was_recorded_first|verified (13 steps)|1.1|100|default
+NO_REPLAY|P3_only_genuine_capabilities_are_accepted|verified (28 steps)|1.6|115|default
+NO_REPLAY|P3b_only_ids_that_were_minted_are_accepted|verified (31 steps)|1.7|114|default
+NO_REPLAY|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (30 steps)|2.1|133|default
+NO_REPLAY|P4r_records_naming_the_honest_host_come_from_it|verified (30 steps)|2.2|120|default
+NO_REPLAY|P4c_a_request_of_the_honest_host_is_accepted_once|falsified - found trace (16 steps)  [default: out of memory (cap 2000 MB)]  [oracle+bfs: out of memory (cap 2400 MB)]|398.1|2087|oracle
+NO_REPLAY|P5_a_capability_is_accepted_only_in_its_own_chain|verified (28 steps)|1.5|117|default
+NO_HOST_CHECK|S1_honest_delegation_runs|verified (8 steps)|1.9|113|default
+NO_HOST_CHECK|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|6.7|224|default
+NO_HOST_CHECK|S3_accept_then_return|verified (8 steps)|4.8|306|default
+NO_HOST_CHECK|S4_malicious_host_can_pick_its_chain|verified (32 steps)|185.5|1668|default
+NO_HOST_CHECK|P2a_accepted_means_recorded|verified (2 steps)|0.2|41|default
+NO_HOST_CHECK|P2b_every_run_on_the_honest_host_was_recorded_first|falsified - found trace (3 steps)|0.7|90|default
+NO_HOST_CHECK|P3_only_genuine_capabilities_are_accepted|verified (15 steps)|1.1|91|default
+NO_HOST_CHECK|P3b_only_ids_that_were_minted_are_accepted|verified (18 steps)|1.2|90|default
+NO_HOST_CHECK|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (16 steps)|1.4|98|default
+NO_HOST_CHECK|P4r_records_naming_the_honest_host_come_from_it|verified (16 steps)|1.4|101|default
+NO_HOST_CHECK|P5_a_capability_is_accepted_only_in_its_own_chain|verified (15 steps)|1.2|90|default
+PRIVATE|S1_honest_delegation_runs|verified (8 steps)|1.2|86|default
+PRIVATE|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|3.6|128|default
+PRIVATE|S3_accept_then_return|verified (8 steps)|2.7|172|default
+PRIVATE|S4_malicious_host_can_pick_its_chain|verified (32 steps)|81.0|1022|default
+PRIVATE|P1_parent_still_open|verified (104 steps)|5.1|140|default
+PRIVATE|P2a_accepted_means_recorded|verified (2 steps)|0.1|44|default
+PRIVATE|P2b_every_run_on_the_honest_host_was_recorded_first|verified (10 steps)|0.4|70|default
+PRIVATE|P3_only_genuine_capabilities_are_accepted|verified (12 steps)|0.6|72|default
+PRIVATE|P3b_only_ids_that_were_minted_are_accepted|verified (15 steps)|0.5|71|default
+PRIVATE|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (7 steps)|0.5|69|default
+PRIVATE|P4r_records_naming_the_honest_host_come_from_it|verified (7 steps)|0.5|70|default
+PRIVATE|P4c_a_request_of_the_honest_host_is_accepted_once|verified (26 steps)|1.1|82|default
+PRIVATE|P5_a_capability_is_accepted_only_in_its_own_chain|verified (12 steps)|0.5|72|default
+ISOLATED|S1_honest_delegation_runs|verified (8 steps)|2.2|130|default
+ISOLATED|S2_malicious_hosts_own_delegation_runs|verified (14 steps)|9.2|235|default
+ISOLATED|S3_accept_then_return|verified (8 steps)|4.2|263|default
+ISOLATED|S4_malicious_host_can_pick_its_chain|verified (32 steps)|191.7|1664|default
+ISOLATED|P1_parent_still_open|verified (344 steps)|38.5|500|default
+ISOLATED|P2a_accepted_means_recorded|verified (2 steps)|0.1|40|default
+ISOLATED|P2b_every_run_on_the_honest_host_was_recorded_first|verified (5 steps)|0.8|89|default
+ISOLATED|P3_only_genuine_capabilities_are_accepted|verified (15 steps)|4.3|90|default
+ISOLATED|P3b_only_ids_that_were_minted_are_accepted|verified (18 steps)|1.2|91|default
+ISOLATED|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (16 steps)|1.6|94|default
+ISOLATED|P4r_records_naming_the_honest_host_come_from_it|verified (16 steps)|1.4|98|default
+ISOLATED|P4c_a_request_of_the_honest_host_is_accepted_once|verified (168 steps)|22.1|237|default
+ISOLATED|P5_a_capability_is_accepted_only_in_its_own_chain|verified (15 steps)|1.2|91|default
+SHARED_SECRET|S1_honest_delegation_runs|verified (8 steps)|1.0|79|default
+SHARED_SECRET|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|3.9|147|default
+SHARED_SECRET|S3_accept_then_return|verified (8 steps)|2.5|197|default
+SHARED_SECRET|S4_malicious_host_can_pick_its_chain|verified (16 steps)|32.2|632|default
+SHARED_SECRET|P1_parent_still_open|verified (102 steps)|5.8|146|default
+SHARED_SECRET|P2a_accepted_means_recorded|verified (2 steps)|0.1|44|default
+SHARED_SECRET|P2b_every_run_on_the_honest_host_was_recorded_first|falsified - found trace (3 steps)|0.4|63|default
+SHARED_SECRET|P3_only_genuine_capabilities_are_accepted|verified (9 steps)|0.5|64|default
+SHARED_SECRET|P3b_only_ids_that_were_minted_are_accepted|verified (12 steps)|0.5|64|default
+SHARED_SECRET|P4_capability_of_the_honest_host_is_accepted_only_from_it|falsified - found trace (8 steps)|3.9|199|default
+SHARED_SECRET|P4r_records_naming_the_honest_host_come_from_it|falsified - found trace (8 steps)|3.8|196|default
+SHARED_SECRET|P4c_a_request_of_the_honest_host_is_accepted_once|falsified - found trace (16 steps)|55.7|1160|default
+SHARED_SECRET|P5_a_capability_is_accepted_only_in_its_own_chain|verified (9 steps)|0.5|62|default
+V1|S1_honest_delegation_runs|verified (8 steps)|0.7|68|default
+V1|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|2.9|105|default
+V1|S3_accept_then_return|verified (8 steps)|1.1|90|default
+V1|S4_malicious_host_can_pick_its_chain|verified (16 steps)|14.2|254|default
+V1|P1_parent_still_open|verified (44 steps)|1.6|75|default
+V1|P2a_accepted_means_recorded|verified (2 steps)|0.1|41|default
+V1|P2b_every_run_on_the_honest_host_was_recorded_first|verified (4 steps)|0.2|60|default
+V1|P3_only_genuine_capabilities_are_accepted|verified (7 steps)|0.3|59|default
+V1|P3b_only_ids_that_were_minted_are_accepted|verified (10 steps)|0.3|58|default
+V1|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (6 steps)|0.3|59|default
+V1|P4r_records_naming_the_honest_host_come_from_it|verified (6 steps)|0.4|59|default
+V1|P4c_a_request_of_the_honest_host_is_accepted_once|verified (22 steps)|0.9|64|default
+V1|P5_a_capability_is_accepted_only_in_its_own_chain|verified (7 steps)|0.3|60|default
+V1_PRIVATE_ONLY|S1_honest_delegation_runs|verified (8 steps)|1.3|72|default
+V1_PRIVATE_ONLY|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|4.8|93|default
+V1_PRIVATE_ONLY|S3_accept_then_return|verified (8 steps)|3.1|110|default
+V1_PRIVATE_ONLY|P1_parent_still_open|verified (44 steps)|1.6|81|default
+V1_PRIVATE_ONLY|P2a_accepted_means_recorded|verified (2 steps)|0.2|47|default
+V1_PRIVATE_ONLY|P2b_every_run_on_the_honest_host_was_recorded_first|falsified - found trace (3 steps)|0.4|61|default
+V1_PRIVATE_ONLY|P3_only_genuine_capabilities_are_accepted|verified (7 steps)|0.5|61|default
+V1_PRIVATE_ONLY|P3b_only_ids_that_were_minted_are_accepted|verified (10 steps)|0.6|63|default
+V1_PRIVATE_ONLY|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (6 steps)|0.5|63|default
+V1_PRIVATE_ONLY|P4r_records_naming_the_honest_host_come_from_it|verified (6 steps)|0.5|63|default
+V1_PRIVATE_ONLY|P4c_a_request_of_the_honest_host_is_accepted_once|verified (22 steps)|0.9|68|default
+V1_PRIVATE_ONLY|P5_a_capability_is_accepted_only_in_its_own_chain|verified (7 steps)|0.5|63|default
+V1_ISOLATED_ONLY|S1_honest_delegation_runs|verified (8 steps)|1.9|91|default
+V1_ISOLATED_ONLY|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|9.5|175|default
+V1_ISOLATED_ONLY|S3_accept_then_return|verified (8 steps)|4.1|175|default
+V1_ISOLATED_ONLY|P1_parent_still_open|verified (102 steps)|6.9|148|default
+V1_ISOLATED_ONLY|P2a_accepted_means_recorded|verified (2 steps)|0.2|45|default
+V1_ISOLATED_ONLY|P2b_every_run_on_the_honest_host_was_recorded_first|verified (4 steps)|0.7|65|default
+V1_ISOLATED_ONLY|P3_only_genuine_capabilities_are_accepted|verified (9 steps)|1.0|66|default
+V1_ISOLATED_ONLY|P3b_only_ids_that_were_minted_are_accepted|verified (12 steps)|0.8|66|default
+V1_ISOLATED_ONLY|P4_capability_of_the_honest_host_is_accepted_only_from_it|falsified - found trace (8 steps)|8.9|213|default
+V1_ISOLATED_ONLY|P4r_records_naming_the_honest_host_come_from_it|falsified - found trace (8 steps)|8.9|220|default
+V1_ISOLATED_ONLY|P4c_a_request_of_the_honest_host_is_accepted_once|falsified - found trace (16 steps)|61.8|1171|default
+V1_ISOLATED_ONLY|P5_a_capability_is_accepted_only_in_its_own_chain|verified (9 steps)|1.0|66|default
+V1_NO_REVOKE|S1_honest_delegation_runs|verified (8 steps)|0.8|83|default
+V1_NO_REVOKE|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|4.5|189|default
+V1_NO_REVOKE|S3_accept_then_return|verified (8 steps)|2.6|161|default
+V1_NO_REVOKE|S4_malicious_host_can_pick_its_chain|verified (16 steps)|35.8|999|default
+V1_NO_REVOKE|P1_parent_still_open|falsified - found trace (8 steps)|1.0|83|default
+V1_NO_REVOKE|P2a_accepted_means_recorded|verified (2 steps)|0.1|41|default
+V1_NO_REVOKE|P2b_every_run_on_the_honest_host_was_recorded_first|verified (4 steps)|0.2|59|default
+V1_NO_REVOKE|P3_only_genuine_capabilities_are_accepted|verified (7 steps)|0.3|58|default
+V1_NO_REVOKE|P3b_only_ids_that_were_minted_are_accepted|verified (10 steps)|0.3|60|default
+V1_NO_REVOKE|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (6 steps)|0.3|59|default
+V1_NO_REVOKE|P4r_records_naming_the_honest_host_come_from_it|verified (6 steps)|0.3|58|default
+V1_NO_REVOKE|P4c_a_request_of_the_honest_host_is_accepted_once|verified (22 steps)|0.6|67|default
+V1_NO_REVOKE|P5_a_capability_is_accepted_only_in_its_own_chain|verified (7 steps)|0.3|59|default
+V1_NO_RECORD|S1_honest_delegation_runs|verified (8 steps)|1.3|105|default
+V1_NO_RECORD|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|6.3|221|default
+V1_NO_RECORD|S3_accept_then_return|verified (8 steps)|1.3|132|default
+V1_NO_RECORD|S4_malicious_host_can_pick_its_chain|verified (16 steps)|66.7|1360|default
+V1_NO_RECORD|P2a_accepted_means_recorded|falsified - found trace (8 steps)|1.4|100|default
+V1_NO_RECORD|P2b_every_run_on_the_honest_host_was_recorded_first|falsified - found trace (4 steps)|0.7|75|default
+V1_NO_RECORD|P3_only_genuine_capabilities_are_accepted|verified (14 steps)|0.4|61|default
+V1_NO_RECORD|P3b_only_ids_that_were_minted_are_accepted|verified (17 steps)|0.4|61|default
+V1_NO_RECORD|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (12 steps)|0.4|63|default
+V1_NO_RECORD|P4r_records_naming_the_honest_host_come_from_it|verified (6 steps)|0.4|60|default
+V1_NO_RECORD|P5_a_capability_is_accepted_only_in_its_own_chain|verified (14 steps)|0.4|61|default
+V1_NO_SIG|S1_honest_delegation_runs|verified (8 steps)|1.5|110|default
+V1_NO_SIG|S2_malicious_hosts_own_delegation_runs|verified (8 steps)|4.2|199|default
+V1_NO_SIG|S3_accept_then_return|verified (8 steps)|4.8|293|default
+V1_NO_SIG|P1_parent_still_open|verified (125 steps)|2.7|156|default
+V1_NO_SIG|P2a_accepted_means_recorded|verified (2 steps)|0.1|41|default
+V1_NO_SIG|P2b_every_run_on_the_honest_host_was_recorded_first|verified (6 steps)|0.3|62|default
+V1_NO_SIG|P3_only_genuine_capabilities_are_accepted|falsified - found trace (8 steps)|5.7|236|default
+V1_NO_SIG|P3b_only_ids_that_were_minted_are_accepted|verified (18 steps)|0.6|66|default
+V1_NO_SIG|P4_capability_of_the_honest_host_is_accepted_only_from_it|falsified - found trace (8 steps)|8.6|222|default
+V1_NO_SIG|P4r_records_naming_the_honest_host_come_from_it|falsified - found trace (8 steps)|5.6|231|default
+V1_NO_SIG|P4c_a_request_of_the_honest_host_is_accepted_once|falsified - found trace (182 steps)  [default: out of memory (cap 2000 MB)]|438.3|186|oracle+bfs
+V1_NO_SIG|P5_a_capability_is_accepted_only_in_its_own_chain|falsified - found trace (8 steps)|6.1|239|default
+V1_NO_HOLDER|S1_honest_delegation_runs|verified (8 steps)|1.5|113|default
+V1_NO_HOLDER|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|7.4|258|default
+V1_NO_HOLDER|S3_accept_then_return|verified (8 steps)|4.1|291|default
+V1_NO_HOLDER|S4_malicious_host_can_pick_its_chain|verified (16 steps)|63.4|1438|default
+V1_NO_HOLDER|P2a_accepted_means_recorded|verified (2 steps)|0.1|42|default
+V1_NO_HOLDER|P2b_every_run_on_the_honest_host_was_recorded_first|verified (6 steps)|0.3|62|default
+V1_NO_HOLDER|P3_only_genuine_capabilities_are_accepted|verified (12 steps)|0.4|61|default
+V1_NO_HOLDER|P3b_only_ids_that_were_minted_are_accepted|verified (15 steps)|0.4|63|default
+V1_NO_HOLDER|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (10 steps)|0.4|64|default
+V1_NO_HOLDER|P4r_records_naming_the_honest_host_come_from_it|falsified - found trace (8 steps)|1.8|95|default
+V1_NO_HOLDER|P5_a_capability_is_accepted_only_in_its_own_chain|verified (12 steps)|0.4|61|default
+V1_NO_TRACE|S1_honest_delegation_runs|verified (8 steps)|1.5|110|default
+V1_NO_TRACE|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|7.8|262|default
+V1_NO_TRACE|S3_accept_then_return|verified (8 steps)|7.6|361|default
+V1_NO_TRACE|S4_malicious_host_can_pick_its_chain|verified (16 steps)|59.9|1429|default
+V1_NO_TRACE|P2a_accepted_means_recorded|verified (2 steps)|0.1|41|default
+V1_NO_TRACE|P2b_every_run_on_the_honest_host_was_recorded_first|verified (6 steps)|0.3|63|default
+V1_NO_TRACE|P3_only_genuine_capabilities_are_accepted|verified (12 steps)|0.3|63|default
+V1_NO_TRACE|P3b_only_ids_that_were_minted_are_accepted|verified (15 steps)|0.4|64|default
+V1_NO_TRACE|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (10 steps)|0.3|63|default
+V1_NO_TRACE|P4r_records_naming_the_honest_host_come_from_it|verified (10 steps)|0.4|64|default
+V1_NO_TRACE|P5_a_capability_is_accepted_only_in_its_own_chain|falsified - found trace (8 steps)|4.8|110|default
+V1_NO_HOLDER_TRACE|S1_honest_delegation_runs|verified (8 steps)|2.3|170|default
+V1_NO_HOLDER_TRACE|S2_malicious_hosts_own_delegation_runs|verified (15 steps)|16.0|615|default
+V1_NO_HOLDER_TRACE|S3_accept_then_return|verified (8 steps)|13.4|1132|default
+V1_NO_HOLDER_TRACE|P1_parent_still_open|verified (338 steps)|12.4|364|default
+V1_NO_HOLDER_TRACE|P2a_accepted_means_recorded|verified (2 steps)|0.1|41|default
+V1_NO_HOLDER_TRACE|P2b_every_run_on_the_honest_host_was_recorded_first|verified (8 steps)|0.3|65|default
+V1_NO_HOLDER_TRACE|P3_only_genuine_capabilities_are_accepted|verified (17 steps)|3.4|64|default
+V1_NO_HOLDER_TRACE|P3b_only_ids_that_were_minted_are_accepted|verified (20 steps)|0.5|67|default
+V1_NO_HOLDER_TRACE|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (14 steps)|0.5|63|default
+V1_NO_HOLDER_TRACE|P4r_records_naming_the_honest_host_come_from_it|falsified - found trace (8 steps)|3.5|153|default
+V1_NO_HOLDER_TRACE|P4c_a_request_of_the_honest_host_is_accepted_once|verified (130 steps)|2.9|128|default
+V1_NO_HOLDER_TRACE|P5_a_capability_is_accepted_only_in_its_own_chain|falsified - found trace (8 steps)|3.4|158|default
+GRANTS|S1_honest_delegation_runs|verified (8 steps)|3.4|160|default
+GRANTS|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|29.3|572|default
+GRANTS|S3_accept_then_return|verified (8 steps)|10.5|410|default
+GRANTS|P1_parent_still_open|verified (1083 steps)|169.5|1576|default
+GRANTS|P2a_accepted_means_recorded|verified (2 steps)|0.2|47|default
+GRANTS|P2b_every_run_on_the_honest_host_was_recorded_first|verified (13 steps)|2.6|149|default
+GRANTS|P3_only_genuine_capabilities_are_accepted|verified (15 steps)|3.3|145|default
+GRANTS|P3b_only_ids_that_were_minted_are_accepted|verified (18 steps)|2.8|148|default
+GRANTS|P4_capability_of_the_honest_host_is_accepted_only_from_it|verified (16 steps)|3.8|155|default
+GRANTS|P4r_records_naming_the_honest_host_come_from_it|verified (39 steps)|4.9|183|default
+GRANTS|P4c_a_request_of_the_honest_host_is_accepted_once|verified (168 steps)|28.5|288|default
+GRANTS|P5_a_capability_is_accepted_only_in_its_own_chain|verified (15 steps)|2.7|150|default
+GRANTS|S5_background_work_after_return_runs|verified (220 steps)|34.1|396|default
+GRANTS|G1a_a_grant_that_is_used_was_issued_to_its_holder|verified (7 steps)|1.9|143|default
+GRANTS|G1b_a_grant_is_issued_only_while_the_parent_is_open|verified (186 steps)|19.9|294|default
+GRANTS|G2_grant_is_used_at_most_once|verified (38 steps)|2.9|186|default
+GRANTS|G3_no_use_after_the_chain_is_torn_down|verified (491 steps)|99.9|1026|default
+GRANTS|G4_no_use_after_expiry|verified (8 steps)|2.0|150|default
+GRANTS|G5_grant_of_the_honest_host_is_used_only_by_it|verified (23 steps)|4.7|152|default
+GRANTS_NO_REVOKE|S1_honest_delegation_runs|verified (8 steps)|3.1|159|default
+GRANTS_NO_REVOKE|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|34.9|867|default
+GRANTS_NO_REVOKE|S3_accept_then_return|verified (8 steps)|35.1|1434|default
+GRANTS_NO_REVOKE|G1b_a_grant_is_issued_only_while_the_parent_is_open|falsified - found trace (16 steps)|25.6|966|default
+GRANTS_NO_TEARDOWN|S1_honest_delegation_runs|verified (8 steps)|6.3|167|default
+GRANTS_NO_TEARDOWN|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|33.1|601|default
+GRANTS_NO_TEARDOWN|S3_accept_then_return|verified (8 steps)|6.4|338|default
+GRANTS_NO_TEARDOWN|G3_no_use_after_the_chain_is_torn_down|falsified - found trace (8 steps)|18.2|496|default
+GRANTS_NO_SINGLE_USE|S1_honest_delegation_runs|verified (8 steps)|7.2|232|default
+GRANTS_NO_SINGLE_USE|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|29.9|630|default
+GRANTS_NO_SINGLE_USE|S3_accept_then_return|verified (8 steps)|8.3|415|default
+GRANTS_NO_SINGLE_USE|G2_grant_is_used_at_most_once|default: not decided by the default search within 400 s (the run was stopped before this was recorded); oracle+bfs: timeout after 400s; oracle: out of memory (cap 2600 MB)|1417.6|None|oracle
+GRANTS_NO_EXPIRY|S1_honest_delegation_runs|verified (8 steps)|3.4|164|default
+GRANTS_NO_EXPIRY|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|27.2|582|default
+GRANTS_NO_EXPIRY|S3_accept_then_return|verified (8 steps)|6.9|377|default
+GRANTS_NO_EXPIRY|G4_no_use_after_expiry|falsified - found trace (8 steps)|17.4|554|default
+GRANTS_NO_PROOF|S1_honest_delegation_runs|verified (8 steps)|3.5|200|default
+GRANTS_NO_PROOF|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|36.4|803|default
+GRANTS_NO_PROOF|S3_accept_then_return|verified (8 steps)|14.9|988|default
+GRANTS_NO_PROOF|G5_grant_of_the_honest_host_is_used_only_by_it|falsified - found trace (16 steps)  [default: timeout after 400s]  [oracle+bfs: timeout after 400s]|1014.1|2178|oracle
+GRANTS_NO_HOLDER|S1_honest_delegation_runs|verified (8 steps)|4.8|242|default
+GRANTS_NO_HOLDER|S2_malicious_hosts_own_delegation_runs|verified (16 steps)|51.2|814|default
+GRANTS_NO_HOLDER|S3_accept_then_return|verified (8 steps)|55.8|1676|default
+GRANTS_NO_HOLDER|G5_grant_of_the_honest_host_is_used_only_by_it|falsified - found trace (16 steps)  [default: timeout after 400s]  [oracle+bfs: timeout after 400s]|936.5|1903|oracle

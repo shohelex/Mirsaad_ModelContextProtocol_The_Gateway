@@ -1,0 +1,68 @@
+ProVerif results for answer_proofs.pv (Proverif 2.05. Cryptographic protocol verifier, by Bruno Blanchet, Vincent Cheval, and Marc Sylvestre)
+'.' the property holds, 'X' an attack was found. Sanity rows are the reverse: X means reachable (as it must be).
+
+variant        R1  R2  R3a  R3b  sanity  sanity
+main           .    .    .    .    X    X
+NO_CHECK       X    X    .    .    X    X
+NO_REQ_BIND    X    X    .    .    X    X
+NO_BODY_BIND   X    X    .    .    X    X
+
+===== main  Main(true, true, true)  0.0 s
+Query not event(honestResultAccepted(req_4,n_6,res_4)) is false.
+
+Query not event(honestReplyAccepted(req_4,n_6,res_4)) is false.
+
+Query event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> event(hostAnswers(h_4,req_4,n_6,res_4)) || h_4 = hostM is true.
+
+Query event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> event(gatewayAnswers(h_4,req_4,n_6,res_4)) is true.
+
+Query inj-event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> inj-event(gatewayCalls(h_4,req_4,n_6)) is true.
+
+Query inj-event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> inj-event(hostAsks(h_4,req_4,n_6)) is true.
+
+--------------------------------------------------------------
+
+===== NO_CHECK  Main(false, true, true)  0.0 s
+Query not event(honestResultAccepted(req_4,n_6,res_4)) is false.
+
+Query not event(honestReplyAccepted(req_4,n_6,res_4)) is false.
+
+Query event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> event(hostAnswers(h_4,req_4,n_6,res_4)) || h_4 = hostM is false.
+
+Query event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> event(gatewayAnswers(h_4,req_4,n_6,res_4)) is false.
+
+Query inj-event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> inj-event(gatewayCalls(h_4,req_4,n_6)) is true.
+
+Query inj-event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> inj-event(hostAsks(h_4,req_4,n_6)) is true.
+
+--------------------------------------------------------------
+
+===== NO_REQ_BIND  Main(true, false, true)  0.0 s
+Query not event(honestResultAccepted(req_4,n_6,res_4)) is false.
+
+Query not event(honestReplyAccepted(req_4,n_6,res_4)) is false.
+
+Query event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> event(hostAnswers(h_4,req_4,n_6,res_4)) || h_4 = hostM is false.
+
+Query event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> event(gatewayAnswers(h_4,req_4,n_6,res_4)) is false.
+
+Query inj-event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> inj-event(gatewayCalls(h_4,req_4,n_6)) is true.
+
+Query inj-event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> inj-event(hostAsks(h_4,req_4,n_6)) is true.
+
+--------------------------------------------------------------
+
+===== NO_BODY_BIND  Main(true, true, false)  0.0 s
+Query not event(honestResultAccepted(req_4,n_6,res_4)) is false.
+
+Query not event(honestReplyAccepted(req_4,n_6,res_4)) is false.
+
+Query event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> event(hostAnswers(h_4,req_4,n_6,res_4)) || h_4 = hostM is false.
+
+Query event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> event(gatewayAnswers(h_4,req_4,n_6,res_4)) is false.
+
+Query inj-event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> inj-event(gatewayCalls(h_4,req_4,n_6)) is true.
+
+Query inj-event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> inj-event(hostAsks(h_4,req_4,n_6)) is true.
+
+--------------------------------------------------------------

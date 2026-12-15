@@ -1,0 +1,7 @@
+tamarin-prover: checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023
+maude: 3.5.1
+proverif: Proverif 2.05. Cryptographic protocol verifier, by Bruno Blanchet, Vincent Cheval, and Marc Sylvestre
+delegation.spthy sha256[:16]: 6359d9b62146373a   (the variants without GRANTS)
+delegation.spthy + grants.spthy sha256[:16]: 6555e7de19152d24   (the GRANTS variants)
+delegation.pv sha256[:16]: 74ac3f9ce4a2c770
+oracle.py (search hint for Tamarin) sha256[:16]: 1d8370dfa30ae8cd

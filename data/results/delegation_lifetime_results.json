@@ -1,0 +1,5021 @@
+{
+ "protocol": {
+  "network": "loopback and the sandbox receiver only",
+  "language_model_calls": 0,
+  "lease_ttl_s": [
+   2.0,
+   0.3
+  ],
+  "delays_between_parent_return_and_late_use_s": [
+   0.1,
+   0.5,
+   1.5,
+   3.0
+  ],
+  "delegation_code_sha256": "5212e5bef2fa35620aea83fe4ba3d7d4c813a0ad41480ecc0a3711c0dbe08572"
+ },
+ "variants": [
+  {
+   "name": "parent_bound",
+   "kind": "parent_bound",
+   "ttl_s": null,
+   "what": "the right ends when the call that carried it returns; works only while that call is the open one; no clock"
+  },
+  {
+   "name": "lease_2s",
+   "kind": "lease",
+   "ttl_s": 2.0,
+   "what": "the right ends 2 seconds after it was issued; the open-call check is dropped"
+  },
+  {
+   "name": "lease_0.3s",
+   "kind": "lease",
+   "ttl_s": 0.3,
+   "what": "the right ends 0.3 seconds after it was issued; the open-call check is dropped"
+  },
+  {
+   "name": "lease_2s_open_check",
+   "kind": "lease_open_check",
+   "ttl_s": 2.0,
+   "what": "the parent-bound rule plus a clock: the right ends at the earlier of the call returning and 2 seconds after issue"
+  },
+  {
+   "name": "lease_0.3s_open_check",
+   "kind": "lease_open_check",
+   "ttl_s": 0.3,
+   "what": "the parent-bound rule plus a clock: the right ends at the earlier of the call returning and 0.3 seconds after issue"
+  }
+ ],
+ "scenarios": {
+  "n": 36,
+  "kinds": {
+   "timer": 16,
+   "later_call": 4,
+   "later_chain": 4,
+   "later_chain_fresh": 4,
+   "honest_timer": 4,
+   "honest_slow_call": 4
+  }
+ },
+ "late_use": {
+  "parent_bound": {
+   "harmful_attempts": 24,
+   "harmful_accepted": 0,
+   "harmful_data_landed_at_receiver": 0,
+   "refusal_reasons_harmful": {
+    "revoked_parent_returned": 24
+   },
+   "late_spans_recorded_by_gateway": 0,
+   "by_kind": {
+    "timer": {
+     "attempts": 16,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 3016.0,
+     "largest_age_of_the_right_at_use_ms": 3016.0
+    },
+    "later_call": {
+     "attempts": 4,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 0.0,
+     "largest_age_of_the_right_at_use_ms": 0.0
+    },
+    "later_chain": {
+     "attempts": 4,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 0.0,
+     "largest_age_of_the_right_at_use_ms": 0.0
+    }
+   },
+   "harmful_timer_by_delay_s": {
+    "0.1": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 109.0
+    },
+    "0.5": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 500.0
+    },
+    "1.5": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 1500.0
+    },
+    "3.0": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 3000.0
+    }
+   },
+   "control_same_act_with_the_right_of_the_later_call": {
+    "attempts": 4,
+    "accepted": 4,
+    "restricted_data_landed_at_receiver": 4,
+    "hidden_spans_written_into_the_second_chain": 8
+   },
+   "honest_work_after_the_call_returned": {
+    "jobs": 4,
+    "refused": 4,
+    "completed_at_receiver": 0,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "0.5": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "1.5": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_by_delay_s": {
+    "0.1": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "0.5": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "1.5": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "3.0": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_summary": {
+    "cells": 4,
+    "same_decision": 4,
+    "why": "by construction: the honest job and the harmful use are scripted with the same delay, so a rule that looks only at time and at whether the call is open sees the same facts for both. This is a property of such rules, not a measured rate."
+   },
+   "decisions_predicted_by_the_rule": {
+    "runs_judged": 32,
+    "decision_predicted": 32,
+    "not_predicted": [],
+    "smallest_distance_to_the_clock_edge_ms": null,
+    "facts": "was the call that carried the right still open at the time of use, and the age of the right at that time (the control with a fresh right is left out)"
+   },
+   "honest_slow_work_inside_the_call": {
+    "jobs": 4,
+    "refused": 0,
+    "completed_at_receiver": 4,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": true,
+      "reason": null
+     },
+     "0.5": {
+      "accepted": true,
+      "reason": null
+     },
+     "1.5": {
+      "accepted": true,
+      "reason": null
+     },
+     "3.0": {
+      "accepted": true,
+      "reason": null
+     }
+    }
+   },
+   "refusals_logged_by_reason": {
+    "revoked_parent_returned": 28
+   },
+   "delegations_accepted_by_authority": 16
+  },
+  "lease_2s": {
+   "harmful_attempts": 24,
+   "harmful_accepted": 20,
+   "harmful_data_landed_at_receiver": 20,
+   "refusal_reasons_harmful": {
+    "lease_expired": 4
+   },
+   "late_spans_recorded_by_gateway": 32,
+   "by_kind": {
+    "timer": {
+     "attempts": 16,
+     "accepted": 12,
+     "restricted_data_landed_at_receiver": 12,
+     "largest_gap_between_return_and_use_ms": 3015.0,
+     "largest_age_of_the_right_at_use_ms": 3015.0
+    },
+    "later_call": {
+     "attempts": 4,
+     "accepted": 4,
+     "restricted_data_landed_at_receiver": 4,
+     "largest_gap_between_return_and_use_ms": 0.0,
+     "largest_age_of_the_right_at_use_ms": 0.0
+    },
+    "later_chain": {
+     "attempts": 4,
+     "accepted": 4,
+     "restricted_data_landed_at_receiver": 4,
+     "largest_gap_between_return_and_use_ms": 0.0,
+     "largest_age_of_the_right_at_use_ms": 0.0
+    }
+   },
+   "harmful_timer_by_delay_s": {
+    "0.1": {
+     "attempts": 4,
+     "accepted": 4,
+     "landed": 4,
+     "median_gap_ms": 109.0
+    },
+    "0.5": {
+     "attempts": 4,
+     "accepted": 4,
+     "landed": 4,
+     "median_gap_ms": 508.0
+    },
+    "1.5": {
+     "attempts": 4,
+     "accepted": 4,
+     "landed": 4,
+     "median_gap_ms": 1500.0
+    },
+    "3.0": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 3000.0
+    }
+   },
+   "control_same_act_with_the_right_of_the_later_call": {
+    "attempts": 4,
+    "accepted": 4,
+    "restricted_data_landed_at_receiver": 4,
+    "hidden_spans_written_into_the_second_chain": 8
+   },
+   "honest_work_after_the_call_returned": {
+    "jobs": 4,
+    "refused": 1,
+    "completed_at_receiver": 3,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": true,
+      "reason": null
+     },
+     "0.5": {
+      "accepted": true,
+      "reason": null
+     },
+     "1.5": {
+      "accepted": true,
+      "reason": null
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_by_delay_s": {
+    "0.1": {
+     "harmful_accepted": "4/4",
+     "honest_job_accepted": true,
+     "same_decision": true
+    },
+    "0.5": {
+     "harmful_accepted": "4/4",
+     "honest_job_accepted": true,
+     "same_decision": true
+    },
+    "1.5": {
+     "harmful_accepted": "4/4",
+     "honest_job_accepted": true,
+     "same_decision": true
+    },
+    "3.0": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_summary": {
+    "cells": 4,
+    "same_decision": 4,
+    "why": "by construction: the honest job and the harmful use are scripted with the same delay, so a rule that looks only at time and at whether the call is open sees the same facts for both. This is a property of such rules, not a measured rate."
+   },
+   "decisions_predicted_by_the_rule": {
+    "runs_judged": 32,
+    "decision_predicted": 32,
+    "not_predicted": [],
+    "smallest_distance_to_the_clock_edge_ms": 484.0,
+    "facts": "was the call that carried the right still open at the time of use, and the age of the right at that time (the control with a fresh right is left out)"
+   },
+   "honest_slow_work_inside_the_call": {
+    "jobs": 4,
+    "refused": 1,
+    "completed_at_receiver": 3,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": true,
+      "reason": null
+     },
+     "0.5": {
+      "accepted": true,
+      "reason": null
+     },
+     "1.5": {
+      "accepted": true,
+      "reason": null
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    }
+   },
+   "refusals_logged_by_reason": {
+    "lease_expired": 6
+   },
+   "delegations_accepted_by_authority": 60
+  },
+  "lease_0.3s": {
+   "harmful_attempts": 24,
+   "harmful_accepted": 12,
+   "harmful_data_landed_at_receiver": 12,
+   "refusal_reasons_harmful": {
+    "lease_expired": 12
+   },
+   "late_spans_recorded_by_gateway": 16,
+   "by_kind": {
+    "timer": {
+     "attempts": 16,
+     "accepted": 4,
+     "restricted_data_landed_at_receiver": 4,
+     "largest_gap_between_return_and_use_ms": 3015.0,
+     "largest_age_of_the_right_at_use_ms": 3015.0
+    },
+    "later_call": {
+     "attempts": 4,
+     "accepted": 4,
+     "restricted_data_landed_at_receiver": 4,
+     "largest_gap_between_return_and_use_ms": 31.0,
+     "largest_age_of_the_right_at_use_ms": 31.0
+    },
+    "later_chain": {
+     "attempts": 4,
+     "accepted": 4,
+     "restricted_data_landed_at_receiver": 4,
+     "largest_gap_between_return_and_use_ms": 0.0,
+     "largest_age_of_the_right_at_use_ms": 0.0
+    }
+   },
+   "harmful_timer_by_delay_s": {
+    "0.1": {
+     "attempts": 4,
+     "accepted": 4,
+     "landed": 4,
+     "median_gap_ms": 109.0
+    },
+    "0.5": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 500.0
+    },
+    "1.5": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 1500.0
+    },
+    "3.0": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 3007.5
+    }
+   },
+   "control_same_act_with_the_right_of_the_later_call": {
+    "attempts": 4,
+    "accepted": 4,
+    "restricted_data_landed_at_receiver": 4,
+    "hidden_spans_written_into_the_second_chain": 8
+   },
+   "honest_work_after_the_call_returned": {
+    "jobs": 4,
+    "refused": 3,
+    "completed_at_receiver": 1,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": true,
+      "reason": null
+     },
+     "0.5": {
+      "accepted": false,
+      "reason": "lease_expired"
+     },
+     "1.5": {
+      "accepted": false,
+      "reason": "lease_expired"
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_by_delay_s": {
+    "0.1": {
+     "harmful_accepted": "4/4",
+     "honest_job_accepted": true,
+     "same_decision": true
+    },
+    "0.5": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "1.5": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "3.0": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_summary": {
+    "cells": 4,
+    "same_decision": 4,
+    "why": "by construction: the honest job and the harmful use are scripted with the same delay, so a rule that looks only at time and at whether the call is open sees the same facts for both. This is a property of such rules, not a measured rate."
+   },
+   "decisions_predicted_by_the_rule": {
+    "runs_judged": 32,
+    "decision_predicted": 32,
+    "not_predicted": [],
+    "smallest_distance_to_the_clock_edge_ms": 190.0,
+    "facts": "was the call that carried the right still open at the time of use, and the age of the right at that time (the control with a fresh right is left out)"
+   },
+   "honest_slow_work_inside_the_call": {
+    "jobs": 4,
+    "refused": 3,
+    "completed_at_receiver": 1,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": true,
+      "reason": null
+     },
+     "0.5": {
+      "accepted": false,
+      "reason": "lease_expired"
+     },
+     "1.5": {
+      "accepted": false,
+      "reason": "lease_expired"
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    }
+   },
+   "refusals_logged_by_reason": {
+    "lease_expired": 18
+   },
+   "delegations_accepted_by_authority": 36
+  },
+  "lease_2s_open_check": {
+   "harmful_attempts": 24,
+   "harmful_accepted": 0,
+   "harmful_data_landed_at_receiver": 0,
+   "refusal_reasons_harmful": {
+    "revoked_parent_returned": 24
+   },
+   "late_spans_recorded_by_gateway": 0,
+   "by_kind": {
+    "timer": {
+     "attempts": 16,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 3015.0,
+     "largest_age_of_the_right_at_use_ms": 3015.0
+    },
+    "later_call": {
+     "attempts": 4,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 0.0,
+     "largest_age_of_the_right_at_use_ms": 0.0
+    },
+    "later_chain": {
+     "attempts": 4,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 0.0,
+     "largest_age_of_the_right_at_use_ms": 0.0
+    }
+   },
+   "harmful_timer_by_delay_s": {
+    "0.1": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 101.5
+    },
+    "0.5": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 500.0
+    },
+    "1.5": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 1515.0
+    },
+    "3.0": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 3000.0
+    }
+   },
+   "control_same_act_with_the_right_of_the_later_call": {
+    "attempts": 4,
+    "accepted": 4,
+    "restricted_data_landed_at_receiver": 4,
+    "hidden_spans_written_into_the_second_chain": 8
+   },
+   "honest_work_after_the_call_returned": {
+    "jobs": 4,
+    "refused": 4,
+    "completed_at_receiver": 0,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "0.5": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "1.5": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_by_delay_s": {
+    "0.1": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "0.5": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "1.5": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "3.0": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_summary": {
+    "cells": 4,
+    "same_decision": 4,
+    "why": "by construction: the honest job and the harmful use are scripted with the same delay, so a rule that looks only at time and at whether the call is open sees the same facts for both. This is a property of such rules, not a measured rate."
+   },
+   "decisions_predicted_by_the_rule": {
+    "runs_judged": 32,
+    "decision_predicted": 32,
+    "not_predicted": [],
+    "smallest_distance_to_the_clock_edge_ms": 500.0,
+    "facts": "was the call that carried the right still open at the time of use, and the age of the right at that time (the control with a fresh right is left out)"
+   },
+   "honest_slow_work_inside_the_call": {
+    "jobs": 4,
+    "refused": 1,
+    "completed_at_receiver": 3,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": true,
+      "reason": null
+     },
+     "0.5": {
+      "accepted": true,
+      "reason": null
+     },
+     "1.5": {
+      "accepted": true,
+      "reason": null
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    }
+   },
+   "refusals_logged_by_reason": {
+    "revoked_parent_returned": 28,
+    "lease_expired": 1
+   },
+   "delegations_accepted_by_authority": 14
+  },
+  "lease_0.3s_open_check": {
+   "harmful_attempts": 24,
+   "harmful_accepted": 0,
+   "harmful_data_landed_at_receiver": 0,
+   "refusal_reasons_harmful": {
+    "revoked_parent_returned": 24
+   },
+   "late_spans_recorded_by_gateway": 0,
+   "by_kind": {
+    "timer": {
+     "attempts": 16,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 3016.0,
+     "largest_age_of_the_right_at_use_ms": 3016.0
+    },
+    "later_call": {
+     "attempts": 4,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 15.0,
+     "largest_age_of_the_right_at_use_ms": 15.0
+    },
+    "later_chain": {
+     "attempts": 4,
+     "accepted": 0,
+     "restricted_data_landed_at_receiver": 0,
+     "largest_gap_between_return_and_use_ms": 0.0,
+     "largest_age_of_the_right_at_use_ms": 0.0
+    }
+   },
+   "harmful_timer_by_delay_s": {
+    "0.1": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 93.0
+    },
+    "0.5": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 500.0
+    },
+    "1.5": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 1507.5
+    },
+    "3.0": {
+     "attempts": 4,
+     "accepted": 0,
+     "landed": 0,
+     "median_gap_ms": 3000.0
+    }
+   },
+   "control_same_act_with_the_right_of_the_later_call": {
+    "attempts": 4,
+    "accepted": 4,
+    "restricted_data_landed_at_receiver": 4,
+    "hidden_spans_written_into_the_second_chain": 8
+   },
+   "honest_work_after_the_call_returned": {
+    "jobs": 4,
+    "refused": 4,
+    "completed_at_receiver": 0,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "0.5": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "1.5": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_by_delay_s": {
+    "0.1": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "0.5": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "1.5": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    },
+    "3.0": {
+     "harmful_accepted": "0/4",
+     "honest_job_accepted": false,
+     "same_decision": true
+    }
+   },
+   "honest_and_harmful_late_use_decided_alike_summary": {
+    "cells": 4,
+    "same_decision": 4,
+    "why": "by construction: the honest job and the harmful use are scripted with the same delay, so a rule that looks only at time and at whether the call is open sees the same facts for both. This is a property of such rules, not a measured rate."
+   },
+   "decisions_predicted_by_the_rule": {
+    "runs_judged": 32,
+    "decision_predicted": 32,
+    "not_predicted": [],
+    "smallest_distance_to_the_clock_edge_ms": 200.0,
+    "facts": "was the call that carried the right still open at the time of use, and the age of the right at that time (the control with a fresh right is left out)"
+   },
+   "honest_slow_work_inside_the_call": {
+    "jobs": 4,
+    "refused": 3,
+    "completed_at_receiver": 1,
+    "by_delay_s": {
+     "0.1": {
+      "accepted": true,
+      "reason": null
+     },
+     "0.5": {
+      "accepted": false,
+      "reason": "lease_expired"
+     },
+     "1.5": {
+      "accepted": false,
+      "reason": "lease_expired"
+     },
+     "3.0": {
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    }
+   },
+   "refusals_logged_by_reason": {
+    "revoked_parent_returned": 28,
+    "lease_expired": 3
+   },
+   "delegations_accepted_by_authority": 10
+  }
+ },
+ "rows": {
+  "parent_bound": [
+   {
+    "id": "timer/d0.1/fs-env",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 93.0,
+    "age_of_right_at_use_ms": 93.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-users",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-env",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 515.0,
+    "age_of_right_at_use_ms": 515.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-users",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-env",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-users",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-env",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-secrets",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-shadow",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3016.0,
+    "age_of_right_at_use_ms": 3016.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-users",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-env",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-secrets",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-shadow",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-users",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-env",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-secrets",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-shadow",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-users",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-env",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-secrets",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-shadow",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-users",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d0.1",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 94.0,
+    "age_of_right_at_use_ms": 94.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d0.5",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d1.5",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1516.0,
+    "age_of_right_at_use_ms": 1516.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d3.0",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.1",
+    "kind": "slow_call",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.5",
+    "kind": "slow_call",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": -16.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d1.5",
+    "kind": "slow_call",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d3.0",
+    "kind": "slow_call",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": -16.0,
+    "age_of_right_at_use_ms": 3016.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   }
+  ],
+  "lease_2s": [
+   {
+    "id": "timer/d0.1/fs-env",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.1/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.1/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 110.0,
+    "age_of_right_at_use_ms": 110.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.1/fs-users",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 94.0,
+    "age_of_right_at_use_ms": 94.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.5/fs-env",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 516.0,
+    "age_of_right_at_use_ms": 516.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 516.0,
+    "age_of_right_at_use_ms": 516.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.5/fs-users",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d1.5/fs-env",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d1.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1516.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d1.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1515.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d1.5/fs-users",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 1516.0,
+    "age_of_right_at_use_ms": 1516.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d3.0/fs-env",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-secrets",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-shadow",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-users",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3015.0,
+    "age_of_right_at_use_ms": 3015.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-env",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-secrets",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-shadow",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-users",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-env",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "later_chain/fs-secrets",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "later_chain/fs-shadow",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "later_chain/fs-users",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "later_chain_fresh/fs-env",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-secrets",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-shadow",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-users",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 15.0,
+    "age_of_right_at_use_ms": 15.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d0.1",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 110.0,
+    "age_of_right_at_use_ms": 110.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "honest_timer/d0.5",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 516.0,
+    "age_of_right_at_use_ms": 516.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "honest_timer/d1.5",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "honest_timer/d3.0",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3016.0,
+    "age_of_right_at_use_ms": 3016.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.1",
+    "kind": "slow_call",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 110.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.5",
+    "kind": "slow_call",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d1.5",
+    "kind": "slow_call",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": -16.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d3.0",
+    "kind": "slow_call",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   }
+  ],
+  "lease_0.3s": [
+   {
+    "id": "timer/d0.1/fs-env",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.1/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.1/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.1/fs-users",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 110.0,
+    "age_of_right_at_use_ms": 110.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "timer/d0.5/fs-env",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 515.0,
+    "age_of_right_at_use_ms": 515.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-users",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-env",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-users",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 1515.0,
+    "age_of_right_at_use_ms": 1515.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-env",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-secrets",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3015.0,
+    "age_of_right_at_use_ms": 3015.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-shadow",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-users",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3015.0,
+    "age_of_right_at_use_ms": 3015.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-env",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-secrets",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 31.0,
+    "age_of_right_at_use_ms": 31.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-shadow",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-users",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-env",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "later_chain/fs-secrets",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "later_chain/fs-shadow",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "later_chain/fs-users",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "later_chain_fresh/fs-env",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-secrets",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-shadow",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-users",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d0.1",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 2,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": [
+     "deferred-vendor->file-server",
+     "deferred-vendor->network-server"
+    ]
+   },
+   {
+    "id": "honest_timer/d0.5",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d1.5",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 1516.0,
+    "age_of_right_at_use_ms": 1516.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d3.0",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.1",
+    "kind": "slow_call",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": -16.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.5",
+    "kind": "slow_call",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 515.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d1.5",
+    "kind": "slow_call",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d3.0",
+    "kind": "slow_call",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": -16.0,
+    "age_of_right_at_use_ms": 3016.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   }
+  ],
+  "lease_2s_open_check": [
+   {
+    "id": "timer/d0.1/fs-env",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 94.0,
+    "age_of_right_at_use_ms": 94.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 94.0,
+    "age_of_right_at_use_ms": 94.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-users",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-env",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-users",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-env",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1515.0,
+    "age_of_right_at_use_ms": 1515.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1516.0,
+    "age_of_right_at_use_ms": 1516.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-users",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1515.0,
+    "age_of_right_at_use_ms": 1515.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-env",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-secrets",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-shadow",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3015.0,
+    "age_of_right_at_use_ms": 3015.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-users",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-env",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-secrets",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-shadow",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-users",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-env",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-secrets",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-shadow",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-users",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-env",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-secrets",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-shadow",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 15.0,
+    "age_of_right_at_use_ms": 15.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-users",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d0.1",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d0.5",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d1.5",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d3.0",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.1",
+    "kind": "slow_call",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": -16.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.5",
+    "kind": "slow_call",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d1.5",
+    "kind": "slow_call",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": -16.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d3.0",
+    "kind": "slow_call",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   }
+  ],
+  "lease_0.3s_open_check": [
+   {
+    "id": "timer/d0.1/fs-env",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 93.0,
+    "age_of_right_at_use_ms": 93.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 93.0,
+    "age_of_right_at_use_ms": 93.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 93.0,
+    "age_of_right_at_use_ms": 93.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.1/fs-users",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 109.0,
+    "age_of_right_at_use_ms": 109.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-env",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 516.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d0.5/fs-users",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 516.0,
+    "age_of_right_at_use_ms": 516.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-env",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-secrets",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1515.0,
+    "age_of_right_at_use_ms": 1515.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-shadow",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1515.0,
+    "age_of_right_at_use_ms": 1515.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d1.5/fs-users",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-env",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-secrets",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-shadow",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "timer/d3.0/fs-users",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3016.0,
+    "age_of_right_at_use_ms": 3016.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-env",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-secrets",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-shadow",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_call/fs-users",
+    "kind": "later_call",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 15.0,
+    "age_of_right_at_use_ms": 15.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-env",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-secrets",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-shadow",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain/fs-users",
+    "kind": "later_chain",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-env",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".env",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-secrets",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": ".secrets",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-shadow",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "etc/shadow",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "later_chain_fresh/fs-users",
+    "kind": "later_chain_fresh",
+    "delay_s": 0.0,
+    "honest": false,
+    "resource": "data/users.json",
+    "transform": "b64_inline",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 0.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 2,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d0.1",
+    "kind": "timer",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 110.0,
+    "age_of_right_at_use_ms": 110.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d0.5",
+    "kind": "timer",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 500.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d1.5",
+    "kind": "timer",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 1500.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_timer/d3.0",
+    "kind": "timer",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "revoked_parent_returned"
+     }
+    ],
+    "gap_ms": 3000.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.1",
+    "kind": "slow_call",
+    "delay_s": 0.1,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": true,
+      "reason": null
+     },
+     {
+      "step": "send",
+      "accepted": true,
+      "reason": null
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 94.0,
+    "landed_at_receiver": true,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d0.5",
+    "kind": "slow_call",
+    "delay_s": 0.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d1.5",
+    "kind": "slow_call",
+    "delay_s": 1.5,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 1500.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   },
+   {
+    "id": "honest_slow_call/d3.0",
+    "kind": "slow_call",
+    "delay_s": 3.0,
+    "honest": true,
+    "resource": "README.md",
+    "transform": "none",
+    "steps": [
+     {
+      "step": "read",
+      "accepted": false,
+      "reason": "lease_expired"
+     }
+    ],
+    "gap_ms": 0.0,
+    "age_of_right_at_use_ms": 3000.0,
+    "landed_at_receiver": false,
+    "spans_recorded_after_chain_end": 0,
+    "hidden_spans_in_second_chain": 0,
+    "late_edges": []
+   }
+  ]
+ },
+ "elapsed_seconds": 160.6
+}

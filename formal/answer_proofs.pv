@@ -1,0 +1,92 @@
+type host.
+type key.
+
+const hostH: host.
+const hostM: host.
+const none: bitstring.
+const resultTag: bitstring.
+const replyTag: bitstring.
+const requestTag: bitstring.
+
+fun mac(bitstring, key): bitstring.
+
+free net: channel.
+table hostkey(host, key).
+
+event gatewayCalls(host, bitstring, bitstring).
+event hostAnswers(host, bitstring, bitstring, bitstring).
+event gatewayAcceptsResult(host, bitstring, bitstring, bitstring).
+event hostAsks(host, bitstring, bitstring).
+event gatewayAnswers(host, bitstring, bitstring, bitstring).
+event hostAcceptsReply(host, bitstring, bitstring, bitstring).
+event honestResultAccepted(bitstring, bitstring, bitstring).
+event honestReplyAccepted(bitstring, bitstring, bitstring).
+
+letfun cover(tag: bitstring, h: host, req: bitstring, n: bitstring, body: bitstring, bindReq: bool, bindBody: bool) =
+  (tag, h, (if bindReq = true then (req, n) else none), (if bindBody = true then body else none)).
+
+let GatewayCall(chkProof: bool, bindReq: bool, bindBody: bool) =
+  in(net, (h: host, req: bitstring));
+  new n: bitstring;
+  event gatewayCalls(h, req, n);
+  out(net, (h, req, n));
+  get hostkey(=h, k) in
+  in(net, (res: bitstring, pf: bitstring));
+  if (chkProof = false) || (pf = mac(cover(resultTag, h, req, n, res, bindReq, bindBody), k)) then
+  event gatewayAcceptsResult(h, req, n, res);
+  if h = hostH then event honestResultAccepted(req, n, res).
+
+let HostAnswers(h: host, bindReq: bool, bindBody: bool) =
+  in(net, (=h, req: bitstring, n: bitstring));
+  get hostkey(=h, k) in
+  new res: bitstring;
+  event hostAnswers(h, req, n, res);
+  out(net, (res, mac(cover(resultTag, h, req, n, res, bindReq, bindBody), k))).
+
+let HostAsks(h: host, chkProof: bool, bindReq: bool, bindBody: bool) =
+  in(net, req: bitstring);
+  new n: bitstring;
+  event hostAsks(h, req, n);
+  get hostkey(=h, k) in
+  out(net, (h, req, n, mac((requestTag, h, req, n), k)));
+  in(net, (res: bitstring, pf: bitstring));
+  if (chkProof = false) || (pf = mac(cover(replyTag, h, req, n, res, bindReq, bindBody), k)) then
+  event hostAcceptsReply(h, req, n, res);
+  event honestReplyAccepted(req, n, res).
+
+let GatewayAnswers(bindReq: bool, bindBody: bool) =
+  in(net, (h: host, req: bitstring, n: bitstring, pq: bitstring));
+  get hostkey(=h, k) in
+  if pq = mac((requestTag, h, req, n), k) then
+  new res: bitstring;
+  event gatewayAnswers(h, req, n, res);
+  out(net, (res, mac(cover(replyTag, h, req, n, res, bindReq, bindBody), k))).
+
+query req: bitstring, n: bitstring, res: bitstring;
+  event(honestResultAccepted(req, n, res)).
+query req: bitstring, n: bitstring, res: bitstring;
+  event(honestReplyAccepted(req, n, res)).
+
+query h: host, req: bitstring, n: bitstring, res: bitstring;
+  event(gatewayAcceptsResult(h, req, n, res)) ==> (event(hostAnswers(h, req, n, res)) || h = hostM).
+
+query h: host, req: bitstring, n: bitstring, res: bitstring;
+  event(hostAcceptsReply(h, req, n, res)) ==> event(gatewayAnswers(h, req, n, res)).
+
+query h: host, req: bitstring, n: bitstring, res: bitstring;
+  inj-event(gatewayAcceptsResult(h, req, n, res)) ==> inj-event(gatewayCalls(h, req, n)).
+query h: host, req: bitstring, n: bitstring, res: bitstring;
+  inj-event(hostAcceptsReply(h, req, n, res)) ==> inj-event(hostAsks(h, req, n)).
+
+let Main(chkProof: bool, bindReq: bool, bindBody: bool) =
+  new kH: key;
+  new kM: key;
+  insert hostkey(hostH, kH);
+  insert hostkey(hostM, kM);
+  out(net, kM);
+  ( !GatewayCall(chkProof, bindReq, bindBody)
+  | !HostAnswers(hostH, bindReq, bindBody)
+  | !HostAsks(hostH, chkProof, bindReq, bindBody)
+  | !GatewayAnswers(bindReq, bindBody) ).
+
+process Main(true, true, true)

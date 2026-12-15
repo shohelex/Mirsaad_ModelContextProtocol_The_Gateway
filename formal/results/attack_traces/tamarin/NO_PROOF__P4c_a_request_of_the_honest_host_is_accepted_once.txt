@@ -1,0 +1,77 @@
+Attack trace found by Tamarin: variant NO_PROOF, lemma P4c_a_request_of_the_honest_host_is_accepted_once
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  3  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  4  NewChain: a user request starts a chain
+step  5  Hosts: the two hosts exist
+step  6  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'H', $lim )
+step  7  HonestHostAsks: the honest host asks for a delegation, with a proof made with its own key
+           reads   In( <callee, tool, args> )
+           event   HostAsked( 'H', ~cid, callee, tool, args )
+step  8  RequestFromHonest: the honest host's request reaches the gateway (and the wire)
+           reads   FromHonest( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H', ~n, mac(<'delegate', 'H', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee, tool, args, 'H', ~n>, mac(<'host-key', 'H'>, ~master)) >)
+step  9  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H', ~n, mac(<'delegate', 'H', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee, tool, args, 'H', ~n>, mac(<'host-key', 'H'>, ~master)) >)
+           event   ProofNumberUsed( 'H', ~n )
+step 10  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H')
+step 11  Hosts: the two hosts exist
+step 12  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid.1, ~chain, ~span.1, 'H', $lim.1 )
+step 13  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, said, n.1, pf>)
+step 14  AuthenticateWithoutProof: gateway step 0 WITHOUT checking the proof
+           reads   Req( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, said, n.1, pf>)
+step 15  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, said)
+step 16  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step 17  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step 18  HonestHostAsks: the honest host asks for a delegation, with a proof made with its own key
+           reads   In( <callee.1, tool.1, args.1> )
+           event   HostAsked( 'H', ~cid, callee.1, tool.1, args.1 )
+step 19  RequestFromHonest: the honest host's request reaches the gateway (and the wire)
+           reads   FromHonest( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee.1, tool.1, args.1, 'H', ~n.2, mac(<'delegate', 'H', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee.1, tool.1, args.1, 'H', ~n.2>, mac(<'host-key', 'H'>, ~master)) >)
+step 20  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee.1, tool.1, args.1, 'H', ~n.2, mac(<'delegate', 'H', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee.1, tool.1, args.1, 'H', ~n.2>, mac(<'host-key', 'H'>, ~master)) >)
+           event   ProofNumberUsed( 'H', ~n.2 )
+step 21  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee.1, tool.1, args.1, 'H')
+step 22  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step 23  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step 24  HonestHostAsks: the honest host asks for a delegation, with a proof made with its own key
+           reads   In( <callee.2, tool.2, args.2> )
+           event   HostAsked( 'H', ~cid, callee.2, tool.2, args.2 )
+step 25  RequestFromHonest: the honest host's request reaches the gateway (and the wire)
+           reads   FromHonest( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee.2, tool.2, args.2, 'H', ~n.3, mac(<'delegate', 'H', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee.2, tool.2, args.2, 'H', ~n.3>, mac(<'host-key', 'H'>, ~master)) >)
+step 26  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee.2, tool.2, args.2, 'H', ~n.3, mac(<'delegate', 'H', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee.2, tool.2, args.2, 'H', ~n.3>, mac(<'host-key', 'H'>, ~master)) >)
+           event   ProofNumberUsed( 'H', ~n.3 )
+step 27  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee.2, tool.2, args.2, 'H')
+step 28  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'H', $lim, 'H', ~chain, callee.2, tool.2, args.2)
+           event   Accepted( ~call.3, ~cid, ~chain, ~span, 'H', $lim, callee.2, tool.2, args.2)
+           event   ChainNamed( ~cid, ~chain )
+           event   Recorded( ~call.3, 'H', ~chain, ~span, callee.2, tool.2, args.2 )
+step 29  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'H', $lim, 'H', ~chain, callee.1, tool.1, args.1)
+           event   Accepted( ~call.2, ~cid, ~chain, ~span, 'H', $lim, callee.1, tool.1, args.1)
+           event   ChainNamed( ~cid, ~chain )
+           event   Recorded( ~call.2, 'H', ~chain, ~span, callee.1, tool.1, args.1 )
+step 30  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'H', $lim, 'H', ~chain, callee, tool, args)
+           event   Accepted( ~call, ~cid, ~chain, ~span, 'H', $lim, callee, tool, args)
+           event   ChainNamed( ~cid, ~chain )
+           event   Recorded( ~call, 'H', ~chain, ~span, callee, tool, args )
+step 31  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'H', $lim, 'H', ~chain, callee, tool, args)
+           event   Accepted( ~call.1, ~cid, ~chain, ~span, 'H', $lim, callee, tool, args)
+           event   ChainNamed( ~cid, ~chain )
+           event   Recorded( ~call.1, 'H', ~chain, ~span, callee, tool, args )

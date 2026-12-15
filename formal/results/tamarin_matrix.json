@@ -1,0 +1,2226 @@
+{
+ "columns": [
+  "S1_honest_delegation_runs",
+  "S2_malicious_hosts_own_delegation_runs",
+  "S3_accept_then_return",
+  "S4_malicious_host_can_pick_its_chain",
+  "P1_parent_still_open",
+  "P2a_accepted_means_recorded",
+  "P2b_every_run_on_the_honest_host_was_recorded_first",
+  "P3_only_genuine_capabilities_are_accepted",
+  "P3b_only_ids_that_were_minted_are_accepted",
+  "P4_capability_of_the_honest_host_is_accepted_only_from_it",
+  "P4r_records_naming_the_honest_host_come_from_it",
+  "P4c_a_request_of_the_honest_host_is_accepted_once",
+  "P5_a_capability_is_accepted_only_in_its_own_chain",
+  "S5_background_work_after_return_runs",
+  "G1a_a_grant_that_is_used_was_issued_to_its_holder",
+  "G1b_a_grant_is_issued_only_while_the_parent_is_open",
+  "G2_grant_is_used_at_most_once",
+  "G3_no_use_after_the_chain_is_torn_down",
+  "G4_no_use_after_expiry",
+  "G5_grant_of_the_honest_host_is_used_only_by_it"
+ ],
+ "results": {
+  "main": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.9,
+    "mem_mb": 116,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 7.0,
+    "mem_mb": 222,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 4.7,
+    "mem_mb": 287,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (32 steps)",
+    "seconds": 203.1,
+    "mem_mb": 1695,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (344 steps)",
+    "seconds": 91.9,
+    "mem_mb": 507,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.2,
+    "mem_mb": 41,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 1.0,
+    "mem_mb": 85,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 1.3,
+    "mem_mb": 92,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (18 steps)",
+    "seconds": 1.3,
+    "mem_mb": 91,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.7,
+    "mem_mb": 98,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 4.6,
+    "mem_mb": 108,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (168 steps)",
+    "seconds": 55.1,
+    "mem_mb": 236,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 1.3,
+    "mem_mb": 90,
+    "heuristic": "default"
+   }
+  },
+  "NO_REVOKE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.4,
+    "mem_mb": 130,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 9.7,
+    "mem_mb": 287,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 23.9,
+    "mem_mb": 1048,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 5.8,
+    "mem_mb": 137,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 39,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 0.9,
+    "mem_mb": 87,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 1.3,
+    "mem_mb": 90,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (18 steps)",
+    "seconds": 1.1,
+    "mem_mb": 94,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.7,
+    "mem_mb": 105,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.4,
+    "mem_mb": 101,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (168 steps)",
+    "seconds": 39.8,
+    "mem_mb": 241,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 1.1,
+    "mem_mb": 91,
+    "heuristic": "default"
+   }
+  },
+  "NO_RECORD": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.7,
+    "mem_mb": 183,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 16.1,
+    "mem_mb": 360,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 5.1,
+    "mem_mb": 430,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 3.4,
+    "mem_mb": 230,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 3.7,
+    "mem_mb": 236,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (30 steps)",
+    "seconds": 1.6,
+    "mem_mb": 110,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (33 steps)",
+    "seconds": 1.7,
+    "mem_mb": 114,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (32 steps)",
+    "seconds": 2.1,
+    "mem_mb": 111,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.4,
+    "mem_mb": 108,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (656 steps)",
+    "seconds": 106.6,
+    "mem_mb": 580,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (30 steps)",
+    "seconds": 1.8,
+    "mem_mb": 106,
+    "heuristic": "default"
+   }
+  },
+  "NO_SIG": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 3.0,
+    "mem_mb": 200,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 23.9,
+    "mem_mb": 692,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 24.0,
+    "mem_mb": 1572,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (1093 steps)",
+    "seconds": 127.1,
+    "mem_mb": 1818,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 42,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (13 steps)",
+    "seconds": 1.0,
+    "mem_mb": 93,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 62.9,
+    "mem_mb": 1717,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (33 steps)",
+    "seconds": 1.5,
+    "mem_mb": 120,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (21 steps)",
+    "seconds": 1.6,
+    "mem_mb": 113,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (21 steps)",
+    "seconds": 1.7,
+    "mem_mb": 111,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (368 steps)",
+    "seconds": 57.1,
+    "mem_mb": 405,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 77.3,
+    "mem_mb": 1891,
+    "heuristic": "default"
+   }
+  },
+  "NO_HOLDER": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 7.7,
+    "mem_mb": 214,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 20.9,
+    "mem_mb": 512,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 23.0,
+    "mem_mb": 1530,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.2,
+    "mem_mb": 42,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (13 steps)",
+    "seconds": 1.1,
+    "mem_mb": 94,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (31 steps)",
+    "seconds": 1.8,
+    "mem_mb": 112,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (34 steps)",
+    "seconds": 2.3,
+    "mem_mb": 118,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (196 steps)  [default: out of memory (cap 2000 MB)]",
+    "seconds": 63.9,
+    "mem_mb": 428,
+    "heuristic": "oracle+bfs"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (266 steps)  [default: out of memory (cap 2000 MB)]",
+    "seconds": 85.6,
+    "mem_mb": 554,
+    "heuristic": "oracle+bfs"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)  [default: out of memory (cap 2200 MB)]  [oracle+bfs: out of memory (cap 2400 MB)]",
+    "seconds": 848.9,
+    "mem_mb": 2156,
+    "heuristic": "oracle"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (31 steps)",
+    "seconds": 1.9,
+    "mem_mb": 110,
+    "heuristic": "default"
+   }
+  },
+  "NO_TRACE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 6.8,
+    "mem_mb": 200,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 13.9,
+    "mem_mb": 383,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 17.6,
+    "mem_mb": 1376,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 40,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (13 steps)",
+    "seconds": 0.9,
+    "mem_mb": 93,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (28 steps)",
+    "seconds": 1.8,
+    "mem_mb": 115,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (31 steps)",
+    "seconds": 2.0,
+    "mem_mb": 109,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (30 steps)",
+    "seconds": 2.1,
+    "mem_mb": 120,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (30 steps)",
+    "seconds": 2.1,
+    "mem_mb": 126,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (636 steps)",
+    "seconds": 108.2,
+    "mem_mb": 640,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)",
+    "seconds": 14.2,
+    "mem_mb": 380,
+    "heuristic": "default"
+   }
+  },
+  "NO_HOLDER_TRACE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 8.7,
+    "mem_mb": 381,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 30.2,
+    "mem_mb": 1097,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 87.1,
+    "mem_mb": 2110,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (1366 steps)  [default: out of memory (cap 2000 MB)]",
+    "seconds": 474.0,
+    "mem_mb": 2454,
+    "heuristic": "oracle+bfs"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.2,
+    "mem_mb": 43,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.2,
+    "mem_mb": 106,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (44 steps)",
+    "seconds": 2.4,
+    "mem_mb": 141,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (47 steps)",
+    "seconds": 2.1,
+    "mem_mb": 141,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (261 steps)  [default: out of memory (cap 2000 MB)]",
+    "seconds": 98.8,
+    "mem_mb": 593,
+    "heuristic": "oracle+bfs"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (351 steps)  [default: out of memory (cap 2000 MB)]",
+    "seconds": 113.4,
+    "mem_mb": 749,
+    "heuristic": "oracle+bfs"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "default: out of memory (cap 2000 MB); oracle+bfs: timeout after 400s; oracle: out of memory (cap 2600 MB)",
+    "seconds": 897.9,
+    "mem_mb": null,
+    "heuristic": "oracle"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)",
+    "seconds": 25.9,
+    "mem_mb": 660,
+    "heuristic": "default"
+   }
+  },
+  "NO_PROOF": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.9,
+    "mem_mb": 184,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 19.5,
+    "mem_mb": 456,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 14.2,
+    "mem_mb": 1153,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (811 steps)",
+    "seconds": 60.8,
+    "mem_mb": 1381,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 43,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.9,
+    "mem_mb": 92,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (22 steps)",
+    "seconds": 1.2,
+    "mem_mb": 103,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (25 steps)",
+    "seconds": 1.4,
+    "mem_mb": 105,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 27.6,
+    "mem_mb": 1236,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 25.1,
+    "mem_mb": 1205,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)  [default: out of memory (cap 2000 MB)]  [oracle+bfs: out of memory (cap 2400 MB)]",
+    "seconds": 543.4,
+    "mem_mb": 2156,
+    "heuristic": "oracle"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (22 steps)",
+    "seconds": 1.4,
+    "mem_mb": 106,
+    "heuristic": "default"
+   }
+  },
+  "NO_REPLAY": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 3.3,
+    "mem_mb": 202,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 17.0,
+    "mem_mb": 387,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 16.8,
+    "mem_mb": 1322,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (1351 steps)",
+    "seconds": 126.1,
+    "mem_mb": 1672,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.2,
+    "mem_mb": 43,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (13 steps)",
+    "seconds": 1.1,
+    "mem_mb": 100,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (28 steps)",
+    "seconds": 1.6,
+    "mem_mb": 115,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (31 steps)",
+    "seconds": 1.7,
+    "mem_mb": 114,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (30 steps)",
+    "seconds": 2.1,
+    "mem_mb": 133,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (30 steps)",
+    "seconds": 2.2,
+    "mem_mb": 120,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)  [default: out of memory (cap 2000 MB)]  [oracle+bfs: out of memory (cap 2400 MB)]",
+    "seconds": 398.1,
+    "mem_mb": 2087,
+    "heuristic": "oracle"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (28 steps)",
+    "seconds": 1.5,
+    "mem_mb": 117,
+    "heuristic": "default"
+   }
+  },
+  "NO_HOST_CHECK": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.9,
+    "mem_mb": 113,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 6.7,
+    "mem_mb": 224,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 4.8,
+    "mem_mb": 306,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (32 steps)",
+    "seconds": 185.5,
+    "mem_mb": 1668,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.2,
+    "mem_mb": 41,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (3 steps)",
+    "seconds": 0.7,
+    "mem_mb": 90,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 1.1,
+    "mem_mb": 91,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (18 steps)",
+    "seconds": 1.2,
+    "mem_mb": 90,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.4,
+    "mem_mb": 98,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.4,
+    "mem_mb": 101,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 1.2,
+    "mem_mb": 90,
+    "heuristic": "default"
+   }
+  },
+  "PRIVATE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.2,
+    "mem_mb": 86,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 3.6,
+    "mem_mb": 128,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.7,
+    "mem_mb": 172,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (32 steps)",
+    "seconds": 81.0,
+    "mem_mb": 1022,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (104 steps)",
+    "seconds": 5.1,
+    "mem_mb": 140,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 44,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 0.4,
+    "mem_mb": 70,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.6,
+    "mem_mb": 72,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 0.5,
+    "mem_mb": 71,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 0.5,
+    "mem_mb": 69,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 0.5,
+    "mem_mb": 70,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (26 steps)",
+    "seconds": 1.1,
+    "mem_mb": 82,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.5,
+    "mem_mb": 72,
+    "heuristic": "default"
+   }
+  },
+  "ISOLATED": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.2,
+    "mem_mb": 130,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (14 steps)",
+    "seconds": 9.2,
+    "mem_mb": 235,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 4.2,
+    "mem_mb": 263,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (32 steps)",
+    "seconds": 191.7,
+    "mem_mb": 1664,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (344 steps)",
+    "seconds": 38.5,
+    "mem_mb": 500,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 40,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (5 steps)",
+    "seconds": 0.8,
+    "mem_mb": 89,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 4.3,
+    "mem_mb": 90,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (18 steps)",
+    "seconds": 1.2,
+    "mem_mb": 91,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.6,
+    "mem_mb": 94,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 1.4,
+    "mem_mb": 98,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (168 steps)",
+    "seconds": 22.1,
+    "mem_mb": 237,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 1.2,
+    "mem_mb": 91,
+    "heuristic": "default"
+   }
+  },
+  "SHARED_SECRET": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.0,
+    "mem_mb": 79,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 3.9,
+    "mem_mb": 147,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.5,
+    "mem_mb": 197,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 32.2,
+    "mem_mb": 632,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (102 steps)",
+    "seconds": 5.8,
+    "mem_mb": 146,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 44,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (3 steps)",
+    "seconds": 0.4,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (9 steps)",
+    "seconds": 0.5,
+    "mem_mb": 64,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.5,
+    "mem_mb": 64,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 3.9,
+    "mem_mb": 199,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 3.8,
+    "mem_mb": 196,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)",
+    "seconds": 55.7,
+    "mem_mb": 1160,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (9 steps)",
+    "seconds": 0.5,
+    "mem_mb": 62,
+    "heuristic": "default"
+   }
+  },
+  "V1": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 0.7,
+    "mem_mb": 68,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 2.9,
+    "mem_mb": 105,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.1,
+    "mem_mb": 90,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 14.2,
+    "mem_mb": 254,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (44 steps)",
+    "seconds": 1.6,
+    "mem_mb": 75,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 41,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (4 steps)",
+    "seconds": 0.2,
+    "mem_mb": 60,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 0.3,
+    "mem_mb": 59,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 0.3,
+    "mem_mb": 58,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.3,
+    "mem_mb": 59,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.4,
+    "mem_mb": 59,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (22 steps)",
+    "seconds": 0.9,
+    "mem_mb": 64,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 0.3,
+    "mem_mb": 60,
+    "heuristic": "default"
+   }
+  },
+  "V1_PRIVATE_ONLY": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.3,
+    "mem_mb": 72,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 4.8,
+    "mem_mb": 93,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 3.1,
+    "mem_mb": 110,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (44 steps)",
+    "seconds": 1.6,
+    "mem_mb": 81,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.2,
+    "mem_mb": 47,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (3 steps)",
+    "seconds": 0.4,
+    "mem_mb": 61,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 0.5,
+    "mem_mb": 61,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 0.6,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.5,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.5,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (22 steps)",
+    "seconds": 0.9,
+    "mem_mb": 68,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 0.5,
+    "mem_mb": 63,
+    "heuristic": "default"
+   }
+  },
+  "V1_ISOLATED_ONLY": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.9,
+    "mem_mb": 91,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 9.5,
+    "mem_mb": 175,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 4.1,
+    "mem_mb": 175,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (102 steps)",
+    "seconds": 6.9,
+    "mem_mb": 148,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.2,
+    "mem_mb": 45,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (4 steps)",
+    "seconds": 0.7,
+    "mem_mb": 65,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (9 steps)",
+    "seconds": 1.0,
+    "mem_mb": 66,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.8,
+    "mem_mb": 66,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 8.9,
+    "mem_mb": 213,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 8.9,
+    "mem_mb": 220,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)",
+    "seconds": 61.8,
+    "mem_mb": 1171,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (9 steps)",
+    "seconds": 1.0,
+    "mem_mb": 66,
+    "heuristic": "default"
+   }
+  },
+  "V1_NO_REVOKE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 0.8,
+    "mem_mb": 83,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 4.5,
+    "mem_mb": 189,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.6,
+    "mem_mb": 161,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 35.8,
+    "mem_mb": 999,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 1.0,
+    "mem_mb": 83,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 41,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (4 steps)",
+    "seconds": 0.2,
+    "mem_mb": 59,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 0.3,
+    "mem_mb": 58,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 0.3,
+    "mem_mb": 60,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.3,
+    "mem_mb": 59,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.3,
+    "mem_mb": 58,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (22 steps)",
+    "seconds": 0.6,
+    "mem_mb": 67,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 0.3,
+    "mem_mb": 59,
+    "heuristic": "default"
+   }
+  },
+  "V1_NO_RECORD": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.3,
+    "mem_mb": 105,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 6.3,
+    "mem_mb": 221,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.3,
+    "mem_mb": 132,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 66.7,
+    "mem_mb": 1360,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 1.4,
+    "mem_mb": 100,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (4 steps)",
+    "seconds": 0.7,
+    "mem_mb": 75,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (14 steps)",
+    "seconds": 0.4,
+    "mem_mb": 61,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (17 steps)",
+    "seconds": 0.4,
+    "mem_mb": 61,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.4,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.4,
+    "mem_mb": 60,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (14 steps)",
+    "seconds": 0.4,
+    "mem_mb": 61,
+    "heuristic": "default"
+   }
+  },
+  "V1_NO_SIG": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.5,
+    "mem_mb": 110,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 4.2,
+    "mem_mb": 199,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 4.8,
+    "mem_mb": 293,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (125 steps)",
+    "seconds": 2.7,
+    "mem_mb": 156,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 41,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.3,
+    "mem_mb": 62,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 5.7,
+    "mem_mb": 236,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (18 steps)",
+    "seconds": 0.6,
+    "mem_mb": 66,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 8.6,
+    "mem_mb": 222,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 5.6,
+    "mem_mb": 231,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (182 steps)  [default: out of memory (cap 2000 MB)]",
+    "seconds": 438.3,
+    "mem_mb": 186,
+    "heuristic": "oracle+bfs"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 6.1,
+    "mem_mb": 239,
+    "heuristic": "default"
+   }
+  },
+  "V1_NO_HOLDER": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.5,
+    "mem_mb": 113,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 7.4,
+    "mem_mb": 258,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 4.1,
+    "mem_mb": 291,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 63.4,
+    "mem_mb": 1438,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 42,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.3,
+    "mem_mb": 62,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.4,
+    "mem_mb": 61,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 0.4,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 0.4,
+    "mem_mb": 64,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 1.8,
+    "mem_mb": 95,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.4,
+    "mem_mb": 61,
+    "heuristic": "default"
+   }
+  },
+  "V1_NO_TRACE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 1.5,
+    "mem_mb": 110,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 7.8,
+    "mem_mb": 262,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 7.6,
+    "mem_mb": 361,
+    "heuristic": "default"
+   },
+   "S4_malicious_host_can_pick_its_chain": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 59.9,
+    "mem_mb": 1429,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 41,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (6 steps)",
+    "seconds": 0.3,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (12 steps)",
+    "seconds": 0.3,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 0.4,
+    "mem_mb": 64,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 0.3,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (10 steps)",
+    "seconds": 0.4,
+    "mem_mb": 64,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 4.8,
+    "mem_mb": 110,
+    "heuristic": "default"
+   }
+  },
+  "V1_NO_HOLDER_TRACE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.3,
+    "mem_mb": 170,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (15 steps)",
+    "seconds": 16.0,
+    "mem_mb": 615,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 13.4,
+    "mem_mb": 1132,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (338 steps)",
+    "seconds": 12.4,
+    "mem_mb": 364,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.1,
+    "mem_mb": 41,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (8 steps)",
+    "seconds": 0.3,
+    "mem_mb": 65,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (17 steps)",
+    "seconds": 3.4,
+    "mem_mb": 64,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (20 steps)",
+    "seconds": 0.5,
+    "mem_mb": 67,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (14 steps)",
+    "seconds": 0.5,
+    "mem_mb": 63,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 3.5,
+    "mem_mb": 153,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (130 steps)",
+    "seconds": 2.9,
+    "mem_mb": 128,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 3.4,
+    "mem_mb": 158,
+    "heuristic": "default"
+   }
+  },
+  "GRANTS": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 3.4,
+    "mem_mb": 160,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 29.3,
+    "mem_mb": 572,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 10.5,
+    "mem_mb": 410,
+    "heuristic": "default"
+   },
+   "P1_parent_still_open": {
+    "kind": "all-traces",
+    "verdict": "verified (1083 steps)",
+    "seconds": 169.5,
+    "mem_mb": 1576,
+    "heuristic": "default"
+   },
+   "P2a_accepted_means_recorded": {
+    "kind": "all-traces",
+    "verdict": "verified (2 steps)",
+    "seconds": 0.2,
+    "mem_mb": 47,
+    "heuristic": "default"
+   },
+   "P2b_every_run_on_the_honest_host_was_recorded_first": {
+    "kind": "all-traces",
+    "verdict": "verified (13 steps)",
+    "seconds": 2.6,
+    "mem_mb": 149,
+    "heuristic": "default"
+   },
+   "P3_only_genuine_capabilities_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 3.3,
+    "mem_mb": 145,
+    "heuristic": "default"
+   },
+   "P3b_only_ids_that_were_minted_are_accepted": {
+    "kind": "all-traces",
+    "verdict": "verified (18 steps)",
+    "seconds": 2.8,
+    "mem_mb": 148,
+    "heuristic": "default"
+   },
+   "P4_capability_of_the_honest_host_is_accepted_only_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (16 steps)",
+    "seconds": 3.8,
+    "mem_mb": 155,
+    "heuristic": "default"
+   },
+   "P4r_records_naming_the_honest_host_come_from_it": {
+    "kind": "all-traces",
+    "verdict": "verified (39 steps)",
+    "seconds": 4.9,
+    "mem_mb": 183,
+    "heuristic": "default"
+   },
+   "P4c_a_request_of_the_honest_host_is_accepted_once": {
+    "kind": "all-traces",
+    "verdict": "verified (168 steps)",
+    "seconds": 28.5,
+    "mem_mb": 288,
+    "heuristic": "default"
+   },
+   "P5_a_capability_is_accepted_only_in_its_own_chain": {
+    "kind": "all-traces",
+    "verdict": "verified (15 steps)",
+    "seconds": 2.7,
+    "mem_mb": 150,
+    "heuristic": "default"
+   },
+   "S5_background_work_after_return_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (220 steps)",
+    "seconds": 34.1,
+    "mem_mb": 396,
+    "heuristic": "default"
+   },
+   "G1a_a_grant_that_is_used_was_issued_to_its_holder": {
+    "kind": "all-traces",
+    "verdict": "verified (7 steps)",
+    "seconds": 1.9,
+    "mem_mb": 143,
+    "heuristic": "default"
+   },
+   "G1b_a_grant_is_issued_only_while_the_parent_is_open": {
+    "kind": "all-traces",
+    "verdict": "verified (186 steps)",
+    "seconds": 19.9,
+    "mem_mb": 294,
+    "heuristic": "default"
+   },
+   "G2_grant_is_used_at_most_once": {
+    "kind": "all-traces",
+    "verdict": "verified (38 steps)",
+    "seconds": 2.9,
+    "mem_mb": 186,
+    "heuristic": "default"
+   },
+   "G3_no_use_after_the_chain_is_torn_down": {
+    "kind": "all-traces",
+    "verdict": "verified (491 steps)",
+    "seconds": 99.9,
+    "mem_mb": 1026,
+    "heuristic": "default"
+   },
+   "G4_no_use_after_expiry": {
+    "kind": "all-traces",
+    "verdict": "verified (8 steps)",
+    "seconds": 2.0,
+    "mem_mb": 150,
+    "heuristic": "default"
+   },
+   "G5_grant_of_the_honest_host_is_used_only_by_it": {
+    "kind": "all-traces",
+    "verdict": "verified (23 steps)",
+    "seconds": 4.7,
+    "mem_mb": 152,
+    "heuristic": "default"
+   }
+  },
+  "GRANTS_NO_REVOKE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 3.1,
+    "mem_mb": 159,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 34.9,
+    "mem_mb": 867,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 35.1,
+    "mem_mb": 1434,
+    "heuristic": "default"
+   },
+   "G1b_a_grant_is_issued_only_while_the_parent_is_open": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)",
+    "seconds": 25.6,
+    "mem_mb": 966,
+    "heuristic": "default"
+   }
+  },
+  "GRANTS_NO_TEARDOWN": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 6.3,
+    "mem_mb": 167,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 33.1,
+    "mem_mb": 601,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 6.4,
+    "mem_mb": 338,
+    "heuristic": "default"
+   },
+   "G3_no_use_after_the_chain_is_torn_down": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 18.2,
+    "mem_mb": 496,
+    "heuristic": "default"
+   }
+  },
+  "GRANTS_NO_SINGLE_USE": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 7.2,
+    "mem_mb": 232,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 29.9,
+    "mem_mb": 630,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 8.3,
+    "mem_mb": 415,
+    "heuristic": "default"
+   },
+   "G2_grant_is_used_at_most_once": {
+    "kind": "all-traces",
+    "verdict": "default: not decided by the default search within 400 s (the run was stopped before this was recorded); oracle+bfs: timeout after 400s; oracle: out of memory (cap 2600 MB)",
+    "seconds": 1417.6,
+    "mem_mb": null,
+    "heuristic": "oracle"
+   }
+  },
+  "GRANTS_NO_EXPIRY": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 3.4,
+    "mem_mb": 164,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 27.2,
+    "mem_mb": 582,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 6.9,
+    "mem_mb": 377,
+    "heuristic": "default"
+   },
+   "G4_no_use_after_expiry": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (8 steps)",
+    "seconds": 17.4,
+    "mem_mb": 554,
+    "heuristic": "default"
+   }
+  },
+  "GRANTS_NO_PROOF": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 3.5,
+    "mem_mb": 200,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 36.4,
+    "mem_mb": 803,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 14.9,
+    "mem_mb": 988,
+    "heuristic": "default"
+   },
+   "G5_grant_of_the_honest_host_is_used_only_by_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)  [default: timeout after 400s]  [oracle+bfs: timeout after 400s]",
+    "seconds": 1014.1,
+    "mem_mb": 2178,
+    "heuristic": "oracle"
+   }
+  },
+  "GRANTS_NO_HOLDER": {
+   "S1_honest_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 4.8,
+    "mem_mb": 242,
+    "heuristic": "default"
+   },
+   "S2_malicious_hosts_own_delegation_runs": {
+    "kind": "exists-trace",
+    "verdict": "verified (16 steps)",
+    "seconds": 51.2,
+    "mem_mb": 814,
+    "heuristic": "default"
+   },
+   "S3_accept_then_return": {
+    "kind": "exists-trace",
+    "verdict": "verified (8 steps)",
+    "seconds": 55.8,
+    "mem_mb": 1676,
+    "heuristic": "default"
+   },
+   "G5_grant_of_the_honest_host_is_used_only_by_it": {
+    "kind": "all-traces",
+    "verdict": "falsified - found trace (16 steps)  [default: timeout after 400s]  [oracle+bfs: timeout after 400s]",
+    "seconds": 936.5,
+    "mem_mb": 1903,
+    "heuristic": "oracle"
+   }
+  }
+ }
+}

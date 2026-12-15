@@ -1,0 +1,115 @@
+ProVerif, variant NO_RECORD, query P2a_accepted_means_recorded
+Starting query event(accepted(call_13,cid_7,chain_8,span_7,h_6,l_5,callee_4,tool_4,args_4)) ==> event(recorded(call_13,caller,chain0_4,span0,callee_4,tool_4,args_4))
+goal reachable: attacker(callee_4) && attacker(tool_4) && attacker(args_4) -> event(accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4))
+Abbreviations:
+chain_8 = chain[!1 = @sid]
+cid_7 = cid[!2 = @sid_1,!1 = @sid]
+span_7 = span[!2 = @sid_1,!1 = @sid]
+n_4 = n[args = args_4,tool = tool_4,callee = callee_4,cap_2 = ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),!1 = @sid_2]
+call_13 = call_6[chain0_2 = chain_8,hk_2 = hkH[],pf_1 = mac((delegate,hostH,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,hostH,n_4),hkH[]),n_2 = n_4,said_1 = hostH,args_2 = args_4,tool_2 = tool_4,callee_2 = callee_4,named_1 = chain_8,presenter_1 = hostH,cap_4 = ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),!1 = @sid_3]
+
+Derivation:
+Abbreviations:
+chain_8 = chain[!1 = @sid]
+cid_7 = cid[!2 = @sid_1,!1 = @sid]
+span_7 = span[!2 = @sid_1,!1 = @sid]
+n_4 = n[args = args_4,tool = tool_4,callee = callee_4,cap_2 = ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),!1 = @sid_2]
+call_13 = call_6[chain0_2 = chain_8,hk_2 = hkH[],pf_1 = mac((delegate,hostH,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,hostH,n_4),hkH[]),n_2 = n_4,said_1 = hostH,args_2 = args_4,tool_2 = tool_4,callee_2 = callee_4,named_1 = chain_8,presenter_1 = hostH,cap_4 = ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),!1 = @sid_3]
+
+1. The message ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])) may be sent on channel privcap[] at output {30}.
+mess(privcap[],((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[]))).
+
+2. We assume as hypothesis that
+attacker(args_4).
+
+3. We assume as hypothesis that
+attacker(tool_4).
+
+4. We assume as hypothesis that
+attacker(callee_4).
+
+5. By 4, the attacker may know callee_4.
+By 3, the attacker may know tool_4.
+By 2, the attacker may know args_4.
+Using the function 3-tuple the attacker may obtain (callee_4,tool_4,args_4).
+attacker((callee_4,tool_4,args_4)).
+
+6. The entry hostkey(hostH,hkH[]) may be inserted in a table at insert {13}.
+table(hostkey(hostH,hkH[])).
+
+7. The message ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])) that may be sent on channel privcap[] by 1 may be received at input {47}.
+The message (callee_4,tool_4,args_4) that the attacker may have by 5 may be received at input {49}.
+The entry hostkey(hostH,hkH[]) that may be in a table by 6 may be read at get {61}.
+So the message (((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),hostH,chain_8,callee_4,tool_4,args_4,hostH,n_4,mac((delegate,hostH,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,hostH,n_4),hkH[])) may be sent on channel privreq[] at output {54}.
+mess(privreq[],(((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),hostH,chain_8,callee_4,tool_4,args_4,hostH,n_4,mac((delegate,hostH,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,hostH,n_4),hkH[]))).
+
+8. The entry live(cid_7,chain_8,span_7) may be inserted in a table at insert {28}.
+table(live(cid_7,chain_8,span_7)).
+
+9. The message (((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),hostH,chain_8,callee_4,tool_4,args_4,hostH,n_4,mac((delegate,hostH,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,hostH,n_4),hkH[])) that may be sent on channel privreq[] by 7 may be received at input {122}.
+The entry hostkey(hostH,hkH[]) that may be in a table by 6 may be read at get {150}.
+The entry live(cid_7,chain_8,span_7) that may be in a table by 8 may be read at get {149}.
+So event accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4) may be executed at {137}.
+event(accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4)).
+
+10. By 9, event(accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4)).
+The goal is reached, represented in the following fact:
+event(accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k: key creating k_4 at {10}
+
+new hkH: key creating hkH_2 at {11}
+
+new hkM: key creating hkM_2 at {12}
+
+insert hostkey(hostH,hkH_2) at {13}
+
+insert hostkey(hostM,hkM_2) at {14}
+
+out(net, ~M) with ~M = hkM_2 at {15}
+
+new chain: id creating chain_9 at {18} in copy a
+
+out(net, ~M_1) with ~M_1 = chain_9 at {19} in copy a
+
+new cid: id creating cid_8 at {23} in copy a, a_1
+
+new span: id creating span_8 at {24} in copy a, a_1
+
+event minted(cid_8,chain_9,span_8,hostH,lim) at {27} in copy a, a_1
+
+insert live(cid_8,chain_9,span_8) at {28} in copy a, a_1
+
+out(net, ((~M_2,~M_3,~M_4,~M_5,~M_6),~M_7)) with ~M_2 = cid_8, ~M_3 = chain_9, ~M_4 = span_8, ~M_5 = hostH, ~M_6 = lim, ~M_7 = mac((cid_8,chain_9,span_8,hostH,lim),k_4) at {32} in copy a, a_1
+
+out(net, ~M_8) with ~M_8 = span_8 at {29} in copy a, a_1
+
+out(privcap, ((cid_8,chain_9,span_8,hostH,lim),mac((cid_8,chain_9,span_8,hostH,lim),k_4))) at {30} in copy a, a_1 received at {47} in copy a_2
+
+in(net, (a_3,a_4,a_5)) at {49} in copy a_2
+
+new n: bitstring creating n_5 at {50} in copy a_2
+
+get hostkey(hostH,hkH_2) at {61} in copy a_2
+
+event hostasked(hostH,cid_8,a_3,a_4,a_5) at {51} in copy a_2
+
+out(net, (((~M_9,~M_10,~M_11,~M_12,~M_13),~M_14),~M_15,~M_16,~M_17,~M_18,~M_19,~M_20,~M_21,~M_22)) with ~M_9 = cid_8, ~M_10 = chain_9, ~M_11 = span_8, ~M_12 = hostH, ~M_13 = lim, ~M_14 = mac((cid_8,chain_9,span_8,hostH,lim),k_4), ~M_15 = hostH, ~M_16 = chain_9, ~M_17 = a_3, ~M_18 = a_4, ~M_19 = a_5, ~M_20 = hostH, ~M_21 = n_5, ~M_22 = mac((delegate,hostH,((cid_8,chain_9,span_8,hostH,lim),mac((cid_8,chain_9,span_8,hostH,lim),k_4)),chain_9,a_3,a_4,a_5,hostH,n_5),hkH_2) at {56} in copy a_2
+
+out(privreq, (((cid_8,chain_9,span_8,hostH,lim),mac((cid_8,chain_9,span_8,hostH,lim),k_4)),hostH,chain_9,a_3,a_4,a_5,hostH,n_5,mac((delegate,hostH,((cid_8,chain_9,span_8,hostH,lim),mac((cid_8,chain_9,span_8,hostH,lim),k_4)),chain_9,a_3,a_4,a_5,hostH,n_5),hkH_2))) at {54} in copy a_2 received at {122} in copy a_6
+
+get hostkey(hostH,hkH_2) at {150} in copy a_6
+
+get live(cid_8,chain_9,span_8) at {149} in copy a_6
+
+new call_6: id creating call_14 at {129} in copy a_6
+
+event accepted(call_14,cid_8,chain_9,span_8,hostH,lim,a_3,a_4,a_5) at {137} in copy a_6 (goal)
+
+The event accepted(call_14,cid_8,chain_9,span_8,hostH,lim,a_3,a_4,a_5) is executed at {137} in copy a_6.
+A trace has been found.
+RESULT event(accepted(call_13,cid_7,chain_8,span_7,h_6,l_5,callee_4,tool_4,args_4)) ==> event(recorded(call_13,caller,chain0_4,span0,callee_4,tool_4,args_4)) is false.

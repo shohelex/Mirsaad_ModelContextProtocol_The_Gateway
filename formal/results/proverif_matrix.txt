@@ -1,0 +1,24 @@
+proverif: '.' property holds (or, for the S lemmas, an example run exists)   'X' attack found   '!' the sanity example does NOT exist (model is broken)   '?' no answer   '-' not run
+
+variant               S1   S2   S3  P2a  P2b   P3  P3b   P4  P4r   P5   what is different
+main                   .    .    .    .    .    .    .    .    .    .   the model as coded
+NO_RECORD              .    .    .    X    X    .    .    .    .    .   gateway may accept without writing the record
+NO_SIG                 .    .    .    .    .    X    .    .    .    X   gateway may skip the signature check
+NO_HOLDER              .    .    .    .    .    .    .    X    X    .   gateway may skip 'presenter = holder'; caller taken from the body
+NO_TRACE               .    .    .    .    .    .    .    .    .    X   gateway may skip 'chain in request = chain in token'
+NO_HOLDER_TRACE        .    .    .    .    .    .    .    X    X    X   both of the two above (the code's one holder_binding switch)
+NO_PROOF               .    .    .    .    .    .    .    X    X    .   gateway may skip the check of the host's proof
+NO_HOST_CHECK          .    .    .    .    X    .    .    .    .    .   a host runs a call without checking who sent it
+PRIVATE                .    .    .    .    .    .    .    .    .    .   channel between gateway and honest host is private
+ISOLATED               .    .    .    .    .    .    .    .    .    .   hosts cannot reach each other's tool endpoints
+SHARED_SECRET          .    .    .    .    X    .    .    X    X    .   one secret for all hosts, readable network, hosts can reach each other
+V1                     .    .    .    .    .    .    .    .    .    .   first round as intended: private channel, isolated hosts
+V1_PRIVATE_ONLY        .    .    .    .    X    .    .    .    .    .   first round, private channel only (hosts can reach each other)
+V1_ISOLATED_ONLY       .    .    .    .    .    .    .    X    X    .   first round, isolated hosts only (readable network)
+V1_NO_RECORD           .    .    .    X    X    .    .    .    .    .   ... and no record
+V1_NO_SIG              .    .    .    .    .    X    .    X    X    X   ... and no signature check
+V1_NO_HOLDER           .    .    .    .    .    .    .    .    X    .   ... and no presenter/holder check
+V1_NO_TRACE            .    .    .    .    .    .    .    .    .    X   ... and no chain check
+V1_NO_HOLDER_TRACE     .    .    .    .    .    .    .    .    X    X   ... and neither (the code's one holder_binding switch)
+
+column key: S1 = S1_honest_delegation_runs  S2 = S2_malicious_hosts_own_delegation_runs  S3 = S3_a_call_runs  P2a = P2a_accepted_means_recorded  P2b = P2b_every_run_on_the_honest_host_was_recorded_first  P3 = P3_only_genuine_capabilities_are_accepted  P3b = P3b_only_ids_that_were_minted_are_accepted  P4 = P4_capability_of_the_honest_host_is_accepted_only_from_it  P4r = P4r_records_naming_the_honest_host_come_from_it  P5 = P5_a_capability_is_accepted_only_in_its_own_chain

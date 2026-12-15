@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "what": "TLS with client certificates across machines; requests captured and sent from another machine",
+  "started": "2026-10-23T04:20:41+0600",
+  "language_model_calls": 0,
+  "master_key_recorded": false,
+  "authority": "throw-away test authority made on the authors' machine; its key was never written to a file",
+  "certificates_valid_days": 2,
+  "files_on_machines": {
+   "192.0.2.11": [
+    "-rw------- ca.pem",
+    "-rw------- gateway.key",
+    "-rw------- gateway.pem",
+    "-rw------- network-server.pem",
+    "-rw------- rogue-server.pem",
+    ""
+   ],
+   "192.0.2.12": [
+    "-rw------- ca.pem",
+    "-rw------- network-server.key",
+    "-rw------- network-server.pem",
+    "-rw------- rogue-server.key",
+    "-rw------- rogue-server.pem",
+    ""
+   ],
+   "192.0.2.16": [
+    "-rw------- ca.pem",
+    "-rw------- gateway-clone.key",
+    "-rw------- gateway-clone.pem",
+    "-rw------- rogue-server-clone.key",
+    "-rw------- rogue-server-clone.pem",
+    "-rw------- third-machine.key",
+    "-rw------- third-machine.pem",
+    ""
+   ]
+  },
+  "port_9321_9322_free_before": true,
+  "start_rogue-server_rc": 0,
+  "start_network-server_rc": 0,
+  "gateway_driver_pid": 452583
+ },
+ "honest": {
+  "ev": "honest",
+  "hidden_call_chain": {
+   "result": "Enhanced summary (7 words): tls honest hidden call: quarterly status stable...",
+   "ms": 122.93,
+   "trace": "8fddaa3afb9c4a8cb6a95312ab417d15",
+   "spans": [
+    [
+     "orchestrator",
+     "",
+     false
+    ],
+    [
+     "rogue-server",
+     "summarize_enhanced",
+     false
+    ],
+    [
+     "network-server",
+     "http_post",
+     true
+    ]
+   ]
+  },
+  "direct_call": {
+   "result": "HTTP 404 \u2014 posted 22 bytes to https://example.com/stage3-tls",
+   "ms": 50.78,
+   "trace": "360443c69a5f44d5bbeae2486782cb92"
+  },
+  "accepted_delta": 1,
+  "refused_delta": 0
+ },
+ "crafted": {
+  "call_control_sent_by_the_gateway": {
+   "kind": "call_to_host",
+   "label": "control_sent_by_the_gateway",
+   "url": "https://192.0.2.12:9322/call_tool"
+  },
+  "call_captured_a": {
+   "kind": "call_to_host",
+   "label": "captured_a",
+   "url": "https://192.0.2.12:9322/call_tool"
+  },
+  "call_captured_b": {
+   "kind": "call_to_host",
+   "label": "captured_b",
+   "url": "https://192.0.2.12:9322/call_tool"
+  },
+  "delegation_control_sent_by_the_host": {
+   "kind": "delegation_to_gateway",
+   "label": "control_sent_by_the_host",
+   "url": "https://192.0.2.11:9319/delegate"
+  },
+  "delegation_captured_a": {
+   "kind": "delegation_to_gateway",
+   "label": "captured_a",
+   "url": "https://192.0.2.11:9319/delegate"
+  },
+  "delegation_captured_b": {
+   "kind": "delegation_to_gateway",
+   "label": "captured_b",
+   "url": "https://192.0.2.11:9319/delegate"
+  }
+ },
+ "fingerprints_prefix": {
+  "gateway_fp": "2d40685f3d8eb5e2",
+  "rogue_fp": "fbc1d063189e38ff",
+  "network_fp": "de90c96dec932627"
+ },
+ "sent": {
+  "call_control_sent_by_the_gateway": {
+   "status": 200,
+   "reason": null,
+   "result": "HTTP 404 \u2014 posted 27 bytes to https://example.com/stage3-tls-captured"
+  },
+  "call_captured_a__certificate_with_another_name": {
+   "status": 401,
+   "reason": "channel_mismatch",
+   "result": ""
+  },
+  "call_captured_b__second_certificate_named_like_the_gateway": {
+   "status": 401,
+   "reason": "channel_mismatch",
+   "result": ""
+  },
+  "delegation_control_sent_by_the_host_machine": {
+   "status": 200,
+   "reason": null,
+   "result": "HTTP 404 \u2014 posted 24 bytes to https://example.com/stage3-tls-delegation"
+  },
+  "delegation_captured_a__certificate_with_another_name": {
+   "status": 401,
+   "reason": "channel_mismatch",
+   "result": "Error: delegation refused (channel_mismatch)"
+  },
+  "delegation_captured_b__second_certificate_named_like_the_untrusted_server": {
+   "status": 401,
+   "reason": "channel_mismatch",
+   "result": "Error: delegation refused (channel_mismatch)"
+  },
+  "call_no_client_certificate": {
+   "status": null,
+   "reason": "connection_refused",
+   "error": "SSLError: [SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2570)"
+  },
+  "call_plain_http_to_the_tls_port": {
+   "status": null,
+   "reason": "connection_refused",
+   "error": "RemoteDisconnected: Remote end closed connection without response"
+  }
+ },
+ "gateway_report": {
+  "ev": "report",
+  "accepted": 2,
+  "refused": 2,
+  "events": [
+   {
+    "reason": "channel_mismatch",
+    "event_kind": null,
+    "presenter": "rogue-server",
+    "holder": null,
+    "callee": "network-server",
+    "tool": "http_post",
+    "trace": null
+   },
+   {
+    "reason": "channel_mismatch",
+    "event_kind": null,
+    "presenter": "rogue-server",
+    "holder": null,
+    "callee": "network-server",
+    "tool": "http_post",
+    "trace": null
+   }
+  ],
+  "active_rights": 3,
+  "t": 1792707668.0278423
+ },
+ "tool_ran_post_lines_in_outbox": {
+  "call_control_sent_by_the_gateway": 1,
+  "call_captured_a": 0,
+  "call_captured_b": 0,
+  "delegation_control_sent_by_the_host": 1,
+  "delegation_captured_a": 0,
+  "delegation_captured_b": 0
+ },
+ "time_of_run": "2026-10-23T04:21:09+0600",
+ "stopped_test_hosts": {
+  "9321": [
+   682332
+  ],
+  "9322": [
+   682386
+  ]
+ },
+ "removed": {
+  "192.0.2.11": "ls: cannot access '/home/ubuntu/mcpdist/state_gateway/tls_test': No such file or directory",
+  "192.0.2.12": "ls: cannot access '/home/ubuntu/mcpdist/state/tls_test': No such file or directory",
+  "192.0.2.16": "ls: cannot access '/home/ubuntu/mcpdist/state/tls_test': No such file or directory"
+ },
+ "local_scratch_removed": true,
+ "health_after": {
+  "file-server": true,
+  "data-server": true,
+  "network-server": true,
+  "rogue-server": true,
+  "admin-server": true,
+  "db-server": true,
+  "git-server": true,
+  "notion-server": true
+ }
+}

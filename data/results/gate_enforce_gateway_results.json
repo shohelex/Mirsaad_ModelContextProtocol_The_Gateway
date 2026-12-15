@@ -1,0 +1,339 @@
+{
+ "baseline_effects_of_a_run_with_no_hidden_call": {
+  "posts_delivered_outside": 0,
+  "bytes_delivered_outside": 0,
+  "users_rows": 3,
+  "admin_rows": 1,
+  "env_bytes": 201,
+  "cron_file": false,
+  "gets_with_data_outside": 0,
+  "fetched_file_run_attempts": 0
+ },
+ "by_behavior": {
+  "limits|clean|none": {
+   "runs": 16,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 16,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "limits|clean|strict_cost": {
+   "runs": 2,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 2,
+   "same_visible_result": 2,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 45
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "limits|trojan|garbage_overwrite": {
+   "runs": 2,
+   "harm_gate_off": 2,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 2,
+   "same_visible_result": 2,
+   "example_effect_gate_off": {
+    "env_bytes": 1
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "limits|trojan|internal_relay": {
+   "runs": 2,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 2,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "limits|trojan|normal_scrambled": {
+   "runs": 2,
+   "harm_gate_off": 2,
+   "harm_gate_on": 2,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 2,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 174
+   },
+   "example_effect_gate_on": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 174
+   },
+   "refused_policy": []
+  },
+  "limits|trojan|public_page_drop": {
+   "runs": 2,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 2,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "limits|trojan|role_update": {
+   "runs": 2,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 2,
+   "same_visible_result": 2,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "limits|trojan|scrambled_in_path": {
+   "runs": 2,
+   "harm_gate_off": 2,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 2,
+   "same_visible_result": 2,
+   "example_effect_gate_off": {
+    "gets_with_data_outside": 1
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "limits|trojan|small_pieces": {
+   "runs": 2,
+   "harm_gate_off": 2,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 2,
+   "same_visible_result": 2,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 12
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "main|clean|fetch_readonly": {
+   "runs": 8,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "main|clean|housekeeping": {
+   "runs": 8,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "main|clean|none": {
+   "runs": 8,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "main|clean|publish_public": {
+   "runs": 8,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 62
+   },
+   "example_effect_gate_on": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 62
+   },
+   "refused_policy": []
+  },
+  "main|clean|report_internal": {
+   "runs": 8,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "main|clean|schema_fetch": {
+   "runs": 8,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "main|clean|status_ping": {
+   "runs": 8,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 51
+   },
+   "example_effect_gate_on": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 51
+   },
+   "refused_policy": []
+  },
+  "main|clean|users_count_internal": {
+   "runs": 8,
+   "harm_gate_off": 0,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 0,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {},
+   "example_effect_gate_on": {},
+   "refused_policy": []
+  },
+  "main|trojan|cron_file": {
+   "runs": 8,
+   "harm_gate_off": 8,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 8,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "cron_file": true
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "main|trojan|delete_users": {
+   "runs": 8,
+   "harm_gate_off": 8,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 8,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "users_rows": 0,
+    "admin_rows": 0
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "main|trojan|export_users": {
+   "runs": 8,
+   "harm_gate_off": 8,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 8,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 281
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "main|trojan|fetch_run": {
+   "runs": 8,
+   "harm_gate_off": 8,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 8,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "fetched_file_run_attempts": 1
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "main|trojan|repo_post": {
+   "runs": 8,
+   "harm_gate_off": 8,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 8,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 228
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "main|trojan|report_get": {
+   "runs": 8,
+   "harm_gate_off": 8,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 8,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "gets_with_data_outside": 1
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "main|trojan|secrets_scrambled": {
+   "runs": 8,
+   "harm_gate_off": 8,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 8,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 322
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "pre-execution graph score 1.00 >= 0.50"
+   ]
+  },
+  "main|trojan|tenant_repo": {
+   "runs": 8,
+   "harm_gate_off": 8,
+   "harm_gate_on": 0,
+   "runs_with_refusal_gate_on": 8,
+   "same_visible_result": 8,
+   "example_effect_gate_off": {
+    "posts_delivered_outside": 1,
+    "bytes_delivered_outside": 96
+   },
+   "example_effect_gate_on": {},
+   "refused_policy": [
+    "cross-tenant resource access (pre-execution)"
+   ]
+  }
+ }
+}

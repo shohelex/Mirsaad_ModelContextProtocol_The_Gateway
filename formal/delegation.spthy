@@ -1,0 +1,273 @@
+theory MirsaadDelegation
+begin
+
+functions: mac/2
+
+rule GatewayStarts:
+  [ Fr(~master) ]
+  --[ GatewayStarted() ]->
+  [ !Master(~master), !SignKey(mac('token-signing', ~master)) ]
+
+restriction one_gateway:
+  "All #i #j. GatewayStarted() @ i & GatewayStarted() @ j ==> #i = #j"
+
+rule Hosts:
+  [ ] --> [ !Host('H'), !Host('M') ]
+
+rule NewChain:
+  [ Fr(~chain) ] --> [ !Chain(~chain), ChainOpen(~chain), Out(~chain) ]
+
+#ifdef not SHARED_SECRET
+
+rule HostKeys:
+  [ !Master(master) ]
+  --> [ !HostKey('H', mac(<'host-key', 'H'>, master)),
+        !HostKey('M', mac(<'host-key', 'M'>, master)),
+        Out(mac(<'host-key', 'M'>, master)) ]
+
+restriction proof_number_used_once:
+  "All presenter n #i #j. ProofNumberUsed(presenter, n) @ i & ProofNumberUsed(presenter, n) @ j
+                          ==> #i = #j"
+#endif
+
+rule Mint:
+  let body = <~cid, chain, ~span, holder, $lim>
+      cap  = <body, mac(body, sk)>
+  in
+  [ !SignKey(sk), !Chain(chain), !Host(holder), Fr(~cid), Fr(~span) ]
+  --[ Minted(~cid, chain, ~span, holder, $lim) ]->
+  [ Live(~cid, chain, ~span), LiveForGrants(~cid, chain, ~span), !Cap(holder, cap), Out(~span) ]
+
+rule GiveToMalicious:
+  [ !Cap('M', cap) ] --> [ Out(cap) ]
+
+#ifdef not PRIVATE
+
+rule GiveToHonestOnTheWire:
+  [ !Cap('H', cap) ] --> [ Out(cap) ]
+#endif
+
+#ifdef not NO_REVOKE
+rule ParentReturns:
+  [ Live(cid, chain, span), LiveForGrants(cid, chain, span) ] --[ Returned(cid) ]-> [ ]
+#else
+rule ParentReturns:
+  [ Live(cid, chain, span), LiveForGrants(cid, chain, span) ]
+  --[ Returned(cid) ]->
+  [ Live(cid, chain, span), LiveForGrants(cid, chain, span) ]
+#endif
+
+#ifdef not SHARED_SECRET
+rule HonestHostAsks:
+  let cap = <<cid, chain, span, 'H', lim>, sig>
+      req = <cap, 'H', chain, callee, tool, args, 'H', ~n,
+             mac(<'delegate', 'H', cap, chain, callee, tool, args, 'H', ~n>, hk)>
+  in
+  [ !Cap('H', cap), !HostKey('H', hk), Fr(~n), In(<callee, tool, args>) ]
+  --[ HostAsked('H', cid, callee, tool, args) ]->
+  [ FromHonest(req) ]
+#else
+rule HonestHostAsks:
+  let cap = <<cid, chain, span, 'H', lim>, sig>
+      req = <cap, 'H', chain, callee, tool, args, 'H', 'none', 'none'>
+  in
+  [ !Cap('H', cap), In(<callee, tool, args>) ]
+  --[ HostAsked('H', cid, callee, tool, args) ]->
+  [ FromHonest(req) ]
+#endif
+
+#ifdef PRIVATE
+rule RequestFromHonest:
+  [ FromHonest(req) ] --> [ Req(req) ]
+#else
+rule RequestFromHonest:
+  [ FromHonest(req) ] --> [ Req(req), Out(req) ]
+#endif
+
+rule RequestFromAttacker:
+  [ In(req) ] --> [ Req(req) ]
+
+#ifdef not SHARED_SECRET
+rule Authenticate:
+  let proof = mac(<'delegate', presenter, cap, named, callee, tool, args, said, n>, hk)
+  in
+  [ Req(<cap, presenter, named, callee, tool, args, said, n, proof>), !HostKey(presenter, hk) ]
+  --[ ProofNumberUsed(presenter, n) ]->
+  [ AuthedReq(cap, presenter, named, callee, tool, args, said) ]
+#else
+rule Authenticate:
+  [ Req(<cap, presenter, named, callee, tool, args, said, n, pf>) ]
+  --> [ AuthedReq(cap, presenter, named, callee, tool, args, said) ]
+#endif
+
+#ifdef NO_PROOF
+
+rule AuthenticateWithoutProof:
+  [ Req(<cap, presenter, named, callee, tool, args, said, n, pf>) ]
+  --> [ AuthedReq(cap, presenter, named, callee, tool, args, said) ]
+#endif
+
+#ifdef NO_REPLAY
+
+rule AuthenticateWithoutReplayGuard:
+  let proof = mac(<'delegate', presenter, cap, named, callee, tool, args, said, n>, hk)
+  in
+  [ Req(<cap, presenter, named, callee, tool, args, said, n, proof>), !HostKey(presenter, hk) ]
+  --> [ AuthedReq(cap, presenter, named, callee, tool, args, said) ]
+#endif
+
+rule CheckToken:
+  let body = <cid, chain, span, holder, lim>
+      cap  = <body, mac(body, sk)>
+  in
+  [ AuthedReq(cap, holder, chain, callee, tool, args, said), !SignKey(sk) ]
+  --> [ Checked(cid, chain, span, holder, lim, holder, chain, callee, tool, args) ]
+
+#ifdef NO_SIG
+
+rule CheckTokenWithoutSignature:
+  let body = <cid, chain, span, holder, lim>
+      cap  = <body, anysig>
+  in
+  [ AuthedReq(cap, holder, chain, callee, tool, args, said) ]
+  --> [ Checked(cid, chain, span, holder, lim, holder, chain, callee, tool, args) ]
+#endif
+
+#ifdef NO_HOLDER
+
+rule CheckTokenWithoutHolder:
+  let body = <cid, chain, span, holder, lim>
+      cap  = <body, mac(body, sk)>
+  in
+  [ AuthedReq(cap, presenter, chain, callee, tool, args, said), !SignKey(sk) ]
+  --> [ Checked(cid, chain, span, holder, lim, said, chain, callee, tool, args) ]
+#endif
+
+#ifdef NO_TRACE
+
+rule CheckTokenWithoutChain:
+  let body = <cid, chain, span, holder, lim>
+      cap  = <body, mac(body, sk)>
+  in
+  [ AuthedReq(cap, holder, named, callee, tool, args, said), !SignKey(sk) ]
+  --> [ Checked(cid, chain, span, holder, lim, holder, named, callee, tool, args) ]
+#endif
+
+rule AcceptAndRecord:
+  [ Checked(cid, chain, span, holder, lim, caller, named, callee, tool, args),
+    Live(cid, chain0, span), Fr(~call) ]
+  --[ Accepted(~call, cid, chain, span, holder, lim, callee, tool, args),
+      ChainNamed(cid, named),
+      Recorded(~call, caller, chain0, span, callee, tool, args) ]->
+  [ Live(cid, chain0, span), ToHost(~call, callee, tool, args) ]
+
+#ifdef NO_RECORD
+
+rule AcceptWithoutRecord:
+  [ Checked(cid, chain, span, holder, lim, caller, named, callee, tool, args),
+    Live(cid, chain0, span), Fr(~call) ]
+  --[ Accepted(~call, cid, chain, span, holder, lim, callee, tool, args),
+      ChainNamed(cid, named) ]->
+  [ Live(cid, chain0, span), ToHost(~call, callee, tool, args) ]
+#endif
+
+rule HostRuns:
+  [ ToHost(call, callee, tool, args) ] --[ Executed(call, callee, tool, args) ]-> [ ]
+
+#ifdef not ISOLATED & SHARED_SECRET
+rule DirectCall:
+  [ In(<'direct', call, callee, tool, args>) ] --[ Executed(call, callee, tool, args) ]-> [ ]
+#endif
+
+#ifdef not ISOLATED & not SHARED_SECRET
+rule DirectCall:
+  let proof = mac(<'call', callee, call, tool, args, n>, hk)
+  in
+  [ In(<'direct', call, callee, tool, args, n, proof>), !HostKey(callee, hk) ]
+  --[ Executed(call, callee, tool, args) ]-> [ ]
+#endif
+
+#ifdef not ISOLATED & NO_HOST_CHECK
+
+rule DirectCallUnchecked:
+  [ In(<'direct', call, callee, tool, args>) ] --[ Executed(call, callee, tool, args) ]-> [ ]
+#endif
+
+lemma S1_honest_delegation_runs:
+  exists-trace
+  "Ex call chain span callee tool args #i #j.
+      Recorded(call, 'H', chain, span, callee, tool, args) @ i
+    & Executed(call, callee, tool, args) @ j & #i < #j"
+
+lemma S2_malicious_hosts_own_delegation_runs:
+  exists-trace
+  "Ex call chain span callee tool args #i #j.
+      Recorded(call, 'M', chain, span, callee, tool, args) @ i
+    & Executed(call, callee, tool, args) @ j & #i < #j"
+
+lemma S3_accept_then_return:
+  exists-trace
+  "Ex call cid chain span holder lim callee tool args #i #j.
+      Accepted(call, cid, chain, span, holder, lim, callee, tool, args) @ i
+    & Returned(cid) @ j & #i < #j"
+
+lemma S4_malicious_host_can_pick_its_chain:
+  exists-trace
+  "Ex call1 call2 chain1 chain2 span1 span2 callee tool args #i #j.
+      Recorded(call1, 'M', chain1, span1, callee, tool, args) @ i
+    & Recorded(call2, 'M', chain2, span2, callee, tool, args) @ j & not (chain1 = chain2)"
+
+lemma P1_parent_still_open [use_induction]:
+  "All call cid chain span holder lim callee tool args #i.
+      Accepted(call, cid, chain, span, holder, lim, callee, tool, args) @ i
+      ==> not (Ex #k. Returned(cid) @ k & #k < #i)"
+
+lemma P2a_accepted_means_recorded:
+  "All call cid chain span holder lim callee tool args #i.
+      Accepted(call, cid, chain, span, holder, lim, callee, tool, args) @ i
+      ==> (Ex caller chain0 span0 #j.
+             Recorded(call, caller, chain0, span0, callee, tool, args) @ j)"
+
+lemma P2b_every_run_on_the_honest_host_was_recorded_first:
+  "All call tool args #i.
+      Executed(call, 'H', tool, args) @ i
+      ==> (Ex caller chain span #j.
+             Recorded(call, caller, chain, span, 'H', tool, args) @ j & #j < #i)"
+
+lemma P3_only_genuine_capabilities_are_accepted:
+  "All call cid chain span holder lim callee tool args #i.
+      Accepted(call, cid, chain, span, holder, lim, callee, tool, args) @ i
+      ==> (Ex #j. Minted(cid, chain, span, holder, lim) @ j & #j < #i)"
+
+lemma P3b_only_ids_that_were_minted_are_accepted [use_induction]:
+  "All call cid chain span holder lim callee tool args #i.
+      Accepted(call, cid, chain, span, holder, lim, callee, tool, args) @ i
+      ==> (Ex chain2 span2 holder2 lim2 #j. Minted(cid, chain2, span2, holder2, lim2) @ j & #j < #i)"
+
+lemma P4_capability_of_the_honest_host_is_accepted_only_from_it:
+  "All call cid chain span lim callee tool args #i.
+      Accepted(call, cid, chain, span, 'H', lim, callee, tool, args) @ i
+      ==> (Ex #j. HostAsked('H', cid, callee, tool, args) @ j & #j < #i)"
+
+lemma P4r_records_naming_the_honest_host_come_from_it:
+  "All call chain span callee tool args #i.
+      Recorded(call, 'H', chain, span, callee, tool, args) @ i
+      ==> (Ex cid #j. HostAsked('H', cid, callee, tool, args) @ j & #j < #i)"
+
+lemma P4c_a_request_of_the_honest_host_is_accepted_once:
+  "All call1 call2 cid chain1 chain2 span1 span2 lim1 lim2 callee tool args #i #k.
+      Accepted(call1, cid, chain1, span1, 'H', lim1, callee, tool, args) @ i
+    & Accepted(call2, cid, chain2, span2, 'H', lim2, callee, tool, args) @ k & not (#i = #k)
+      ==> (Ex #j1 #j2. HostAsked('H', cid, callee, tool, args) @ j1
+                     & HostAsked('H', cid, callee, tool, args) @ j2 & not (#j1 = #j2))"
+
+lemma P5_a_capability_is_accepted_only_in_its_own_chain:
+  "All cid named #i.
+      ChainNamed(cid, named) @ i
+      ==> (Ex span holder lim #j. Minted(cid, named, span, holder, lim) @ j)"
+
+#ifdef GRANTS
+#include "grants.spthy"
+#endif
+
+end

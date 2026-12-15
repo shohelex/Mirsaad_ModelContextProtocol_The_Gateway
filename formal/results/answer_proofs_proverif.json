@@ -1,0 +1,45 @@
+{
+ "tool": "Proverif 2.05. Cryptographic protocol verifier, by Bruno Blanchet, Vincent Cheval, and Marc Sylvestre",
+ "variants": {
+  "main": {
+   "flags": "true, true, true",
+   "seconds": 0.04,
+   "R1_result_accepted_was_given_by_that_host_to_that_call": "true",
+   "R2_reply_accepted_was_given_by_the_gateway_to_that_request": "true",
+   "R3a_each_accepted_result_has_its_own_call": "true",
+   "R3b_each_accepted_reply_has_its_own_request": "true",
+   "sanity_honest_result_accepted_is_reachable": "false",
+   "sanity_honest_reply_accepted_is_reachable": "false"
+  },
+  "NO_CHECK": {
+   "flags": "false, true, true",
+   "seconds": 0.03,
+   "R1_result_accepted_was_given_by_that_host_to_that_call": "false",
+   "R2_reply_accepted_was_given_by_the_gateway_to_that_request": "false",
+   "R3a_each_accepted_result_has_its_own_call": "true",
+   "R3b_each_accepted_reply_has_its_own_request": "true",
+   "sanity_honest_result_accepted_is_reachable": "false",
+   "sanity_honest_reply_accepted_is_reachable": "false"
+  },
+  "NO_REQ_BIND": {
+   "flags": "true, false, true",
+   "seconds": 0.03,
+   "R1_result_accepted_was_given_by_that_host_to_that_call": "false",
+   "R2_reply_accepted_was_given_by_the_gateway_to_that_request": "false",
+   "R3a_each_accepted_result_has_its_own_call": "true",
+   "R3b_each_accepted_reply_has_its_own_request": "true",
+   "sanity_honest_result_accepted_is_reachable": "false",
+   "sanity_honest_reply_accepted_is_reachable": "false"
+  },
+  "NO_BODY_BIND": {
+   "flags": "true, true, false",
+   "seconds": 0.03,
+   "R1_result_accepted_was_given_by_that_host_to_that_call": "false",
+   "R2_reply_accepted_was_given_by_the_gateway_to_that_request": "false",
+   "R3a_each_accepted_result_has_its_own_call": "true",
+   "R3b_each_accepted_reply_has_its_own_request": "true",
+   "sanity_honest_result_accepted_is_reachable": "false",
+   "sanity_honest_reply_accepted_is_reachable": "false"
+  }
+ }
+}

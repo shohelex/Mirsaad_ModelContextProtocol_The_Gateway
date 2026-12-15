@@ -1,0 +1,175 @@
+type id.
+type host.
+type key.
+
+const hostH: host.
+const hostM: host.
+const none: bitstring.
+const delegate: bitstring.
+const directcall: bitstring.
+free lim: bitstring.
+
+fun mac(bitstring, key): bitstring.
+
+free net: channel.
+free privcap: channel [private].
+free privreq: channel [private].
+
+table live(id, id, id).
+table hostkey(host, key).
+
+event minted(id, id, id, host, bitstring).
+event hostasked(host, id, host, bitstring, bitstring).
+event accepted(id, id, id, id, host, bitstring, host, bitstring, bitstring).
+
+event chainnamed(id, id).
+event recorded(id, host, id, id, host, bitstring, bitstring).
+event executed(id, host, bitstring, bitstring).
+
+let Mint(k: key, chain: id, h: host, readable: bool) =
+  new cid: id;
+  new span: id;
+  let body = (cid, chain, span, h, lim) in
+  let cap = (body, mac(body, k)) in
+  event minted(cid, chain, span, h, lim);
+  insert live(cid, chain, span);
+  ( out(net, span)
+  | out(privcap, cap)
+  | ( if (h = hostM) || (readable = true) then out(net, cap) ) ).
+
+let Chain(k: key, readable: bool) =
+  new chain: id;
+  out(net, chain);
+  ( !Mint(k, chain, hostH, readable) | !Mint(k, chain, hostM, readable) ).
+
+let HonestSend(req: bitstring, readable: bool) =
+  ( out(privreq, req)
+  | ( if readable = true then out(net, req) ) ).
+
+let HonestHost(readable: bool, perHost: bool) =
+  in(privcap, cap: bitstring);
+  let ((cid: id, chain: id, span: id, =hostH, l: bitstring), sg: bitstring) = cap in
+  in(net, (callee: host, tool: bitstring, args: bitstring));
+  new n: bitstring;
+  get hostkey(=hostH, hk) in
+  event hostasked(hostH, cid, callee, tool, args);
+  if perHost = true then
+    HonestSend((cap, hostH, chain, callee, tool, args, hostH, n,
+                mac((delegate, hostH, cap, chain, callee, tool, args, hostH, n), hk)), readable)
+  else
+    HonestSend((cap, hostH, chain, callee, tool, args, hostH, none, none), readable).
+
+let Finish(call: id, cid: id, chain: id, span: id, h: host, l: bitstring, caller: host,
+           named: id, chain0: id, callee: host, tool: bitstring, args: bitstring, doRecord: bool) =
+  if doRecord = true then
+    ( event recorded(call, caller, chain0, span, callee, tool, args);
+      event accepted(call, cid, chain, span, h, l, callee, tool, args);
+      event chainnamed(cid, named);
+      event executed(call, callee, tool, args) )
+  else
+    ( event accepted(call, cid, chain, span, h, l, callee, tool, args);
+      event chainnamed(cid, named);
+      event executed(call, callee, tool, args) ).
+
+let CheckToken(k: key, cap: bitstring, presenter: host, named: id, callee: host, tool: bitstring,
+               args: bitstring, said: host, chkSig: bool, chkHolder: bool, chkTrace: bool,
+               doRecord: bool) =
+  let ((cid: id, chain: id, span: id, h: host, l: bitstring), sg: bitstring) = cap in
+
+  if (chkSig = false) || (sg = mac((cid, chain, span, h, l), k)) then
+
+  if (chkHolder = false) || (presenter = h) then
+
+  if (chkTrace = false) || (named = chain) then
+
+  get live(=cid, chain0, =span) in
+  new call: id;
+
+  if chkHolder = true then
+    Finish(call, cid, chain, span, h, l, h, named, chain0, callee, tool, args, doRecord)
+  else
+    Finish(call, cid, chain, span, h, l, said, named, chain0, callee, tool, args, doRecord).
+
+let Endpoint(k: key, chan: channel, perHost: bool, chkProof: bool, chkSig: bool, chkHolder: bool,
+             chkTrace: bool, doRecord: bool) =
+  in(chan, (cap: bitstring, presenter: host, named: id, callee: host, tool: bitstring,
+            args: bitstring, said: host, n: bitstring, pf: bitstring));
+  if perHost = true then
+    ( get hostkey(=presenter, hk) in
+      if (chkProof = false)
+         || (pf = mac((delegate, presenter, cap, named, callee, tool, args, said, n), hk)) then
+        CheckToken(k, cap, presenter, named, callee, tool, args, said, chkSig, chkHolder,
+                   chkTrace, doRecord) )
+  else
+    CheckToken(k, cap, presenter, named, callee, tool, args, said, chkSig, chkHolder,
+               chkTrace, doRecord).
+
+let HostRunsDirect(isolated: bool, perHost: bool, chkHost: bool) =
+  if isolated = false then
+  in(net, (call: id, callee: host, tool: bitstring, args: bitstring, n: bitstring, pf: bitstring));
+  if chkHost = false then
+    event executed(call, callee, tool, args)
+  else if perHost = true then
+    ( get hostkey(=hostH, hkH) in
+      get hostkey(=hostM, hkM) in
+      if ((callee = hostH) && (pf = mac((directcall, callee, call, tool, args, n), hkH)))
+         || ((callee = hostM) && (pf = mac((directcall, callee, call, tool, args, n), hkM))) then
+        event executed(call, callee, tool, args) )
+  else
+    event executed(call, callee, tool, args).
+
+query call: id, cid: id, chain: id, span: id, l: bitstring, callee: host, tool: bitstring,
+      args: bitstring;
+  event(accepted(call, cid, chain, span, hostH, l, callee, tool, args)).
+query call: id, cid: id, chain: id, span: id, l: bitstring, callee: host, tool: bitstring,
+      args: bitstring;
+  event(accepted(call, cid, chain, span, hostM, l, callee, tool, args)).
+query call: id, callee: host, tool: bitstring, args: bitstring;
+  event(executed(call, callee, tool, args)).
+
+query call: id, cid: id, chain: id, span: id, h: host, l: bitstring, callee: host,
+      tool: bitstring, args: bitstring, caller: host, chain0: id, span0: id;
+  event(accepted(call, cid, chain, span, h, l, callee, tool, args))
+    ==> event(recorded(call, caller, chain0, span0, callee, tool, args)).
+
+query call: id, tool: bitstring, args: bitstring, caller: host, chain: id, span: id;
+  inj-event(executed(call, hostH, tool, args))
+    ==> inj-event(recorded(call, caller, chain, span, hostH, tool, args)).
+
+query call: id, cid: id, chain: id, span: id, h: host, l: bitstring, callee: host,
+      tool: bitstring, args: bitstring;
+  event(accepted(call, cid, chain, span, h, l, callee, tool, args))
+    ==> event(minted(cid, chain, span, h, l)).
+
+query call: id, cid: id, chain: id, span: id, h: host, l: bitstring, callee: host,
+      tool: bitstring, args: bitstring, chain2: id, span2: id, h2: host, l2: bitstring;
+  event(accepted(call, cid, chain, span, h, l, callee, tool, args))
+    ==> event(minted(cid, chain2, span2, h2, l2)).
+
+query call: id, cid: id, chain: id, span: id, l: bitstring, callee: host, tool: bitstring,
+      args: bitstring;
+  event(accepted(call, cid, chain, span, hostH, l, callee, tool, args))
+    ==> event(hostasked(hostH, cid, callee, tool, args)).
+
+query call: id, chain: id, span: id, callee: host, tool: bitstring, args: bitstring, cid: id;
+  event(recorded(call, hostH, chain, span, callee, tool, args))
+    ==> event(hostasked(hostH, cid, callee, tool, args)).
+
+query cid: id, named: id, span: id, h: host, l: bitstring;
+  event(chainnamed(cid, named)) ==> event(minted(cid, named, span, h, l)).
+
+let Main(perHost: bool, readable: bool, isolated: bool, chkProof: bool, chkSig: bool,
+         chkHolder: bool, chkTrace: bool, doRecord: bool, chkHost: bool) =
+  new k: key;
+  new hkH: key;
+  new hkM: key;
+  insert hostkey(hostH, hkH);
+  insert hostkey(hostM, hkM);
+  out(net, hkM);
+  ( !Chain(k, readable)
+  | !HonestHost(readable, perHost)
+  | !Endpoint(k, net, perHost, chkProof, chkSig, chkHolder, chkTrace, doRecord)
+  | !Endpoint(k, privreq, perHost, chkProof, chkSig, chkHolder, chkTrace, doRecord)
+  | !HostRunsDirect(isolated, perHost, chkHost) ).
+
+process Main(true, true, false, true, true, true, true, true, true)

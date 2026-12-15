@@ -1,0 +1,17 @@
+Per property: the model as coded, and the weakened model in which the matching check is removed
+(Tamarin; the property named is the one the weakening is meant to break)
+
+property  model as coded   weakening        result in weakened model   lemma
+P1        holds            NO_REVOKE        ATTACK FOUND               P1_parent_still_open
+P2a       holds            NO_RECORD        ATTACK FOUND               P2a_accepted_means_recorded
+P2b       holds            NO_HOST_CHECK    ATTACK FOUND               P2b_every_run_on_the_honest_host_was_recorded_first
+P3        holds            NO_SIG           ATTACK FOUND               P3_only_genuine_capabilities_are_accepted
+P4        holds            NO_HOLDER        ATTACK FOUND               P4_capability_of_the_honest_host_is_accepted_only_from_it
+P4        holds            NO_PROOF         ATTACK FOUND               P4_capability_of_the_honest_host_is_accepted_only_from_it
+P4c       holds            NO_REPLAY        ATTACK FOUND               P4c_a_request_of_the_honest_host_is_accepted_once
+P5        holds            NO_TRACE         ATTACK FOUND               P5_a_capability_is_accepted_only_in_its_own_chain
+G1        holds            GRANTS_NO_REVOKE ATTACK FOUND               G1b_a_grant_is_issued_only_while_the_parent_is_open
+G2        holds            GRANTS_NO_SINGLE_USE default: not decided by the default search within 400 s (the run was stopped before this was recorded); oracle+bfs: timeout after 400s; oracle: out of memory (cap 2600 MB) G2_grant_is_used_at_most_once
+G3        holds            GRANTS_NO_TEARDOWN ATTACK FOUND               G3_no_use_after_the_chain_is_torn_down
+G4        holds            GRANTS_NO_EXPIRY ATTACK FOUND               G4_no_use_after_expiry
+G5        holds            GRANTS_NO_HOLDER ATTACK FOUND               G5_grant_of_the_honest_host_is_used_only_by_it

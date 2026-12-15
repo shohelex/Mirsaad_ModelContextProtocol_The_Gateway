@@ -1,0 +1,29 @@
+Attack trace found by Tamarin: variant NO_HOLDER_TRACE, lemma P4_capability_of_the_honest_host_is_accepted_only_from_it
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  3  NewChain: a user request starts a chain
+step  4  Hosts: the two hosts exist
+step  5  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'H', $lim )
+step  6  HostKeys: the gateway derives one key per host; the attacker gets the key of 'M'
+step  7  Hosts: the two hosts exist
+step  8  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid.1, ~chain, ~span.1, 'H', $lim.1 )
+step  9  RequestFromAttacker: the attacker sends a request that it built
+           reads   In( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee, tool, args, caller, n, mac(<'delegate', 'M', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee, tool, args, caller, n>, mac(<'host-key', 'M'>, ~master)) >)
+step 10  Authenticate: gateway step 0: who is calling (proof or shared secret)
+           reads   Req( < <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee, tool, args, caller, n, mac(<'delegate', 'M', <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, ~chain, callee, tool, args, caller, n>, mac(<'host-key', 'M'>, ~master)) >)
+           event   ProofNumberUsed( 'M', n )
+step 11  CheckTokenWithoutHolder: gateway step 1 WITHOUT 'presenter = holder' (caller taken from the body)
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'M', ~chain, callee, tool, args, caller)
+step 12  AcceptAndRecord: gateway step 2: capability is live -> ACCEPT, write the record, forward the call
+           reads   Checked( ~cid, ~chain, ~span, 'H', $lim, caller, ~chain, callee, tool, args)
+           event   Accepted( ~call, ~cid, ~chain, ~span, 'H', $lim, callee, tool, args)
+           event   ChainNamed( ~cid, ~chain )
+           event   Recorded( ~call, caller, ~chain, ~span, callee, tool, args )

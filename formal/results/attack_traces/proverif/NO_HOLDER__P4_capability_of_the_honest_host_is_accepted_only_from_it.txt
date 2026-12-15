@@ -1,0 +1,172 @@
+ProVerif, variant NO_HOLDER, query P4_capability_of_the_honest_host_is_accepted_only_from_it
+Starting query event(accepted(call_13,cid_7,chain_8,span_7,hostH,l_5,callee_4,tool_4,args_4)) ==> event(hostasked(hostH,cid_7,callee_4,tool_4,args_4))
+goal reachable: attacker(callee_4) && attacker(tool_4) && attacker(args_4) && attacker(said_2) && attacker(n_4) -> event(accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4))
+Abbreviations:
+chain_8 = chain[!1 = @sid]
+cid_7 = cid[!2 = @sid_1,!1 = @sid]
+span_7 = span[!2 = @sid_1,!1 = @sid]
+call_13 = call[chain0 = chain_8,hk_1 = hkM[],pf = mac((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4),hkM[]),n_1 = n_4,said = said_2,args_1 = args_4,tool_1 = tool_4,callee_1 = callee_4,named = chain_8,presenter = hostM,cap_3 = ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),!1 = @sid_2]
+
+Derivation:
+Abbreviations:
+chain_8 = chain[!1 = @sid]
+cid_7 = cid[!2 = @sid_1,!1 = @sid]
+span_7 = span[!2 = @sid_1,!1 = @sid]
+call_13 = call[chain0 = chain_8,hk_1 = hkM[],pf = mac((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4),hkM[]),n_1 = n_4,said = said_2,args_1 = args_4,tool_1 = tool_4,callee_1 = callee_4,named = chain_8,presenter = hostM,cap_3 = ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),!1 = @sid_2]
+
+1. The message hkM[] may be sent to the attacker at output {15}.
+attacker(hkM[]).
+
+2. We assume as hypothesis that
+attacker(n_4).
+
+3. We assume as hypothesis that
+attacker(said_2).
+
+4. We assume as hypothesis that
+attacker(args_4).
+
+5. We assume as hypothesis that
+attacker(tool_4).
+
+6. We assume as hypothesis that
+attacker(callee_4).
+
+7. The message chain_8 may be sent to the attacker at output {19}.
+attacker(chain_8).
+
+8. The message ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])) may be sent to the attacker at output {32}.
+attacker(((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[]))).
+
+9. By 8, the attacker may know ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])).
+Using the function 2-proj-2-tuple the attacker may obtain mac((cid_7,chain_8,span_7,hostH,lim[]),k[]).
+attacker(mac((cid_7,chain_8,span_7,hostH,lim[]),k[])).
+
+10. The attacker initially knows lim[].
+attacker(lim[]).
+
+11. Using the function hostH the attacker may obtain hostH.
+attacker(hostH).
+
+12. The message span_7 may be sent to the attacker at output {29}.
+attacker(span_7).
+
+13. By 8, the attacker may know ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])).
+Using the function 1-proj-2-tuple the attacker may obtain (cid_7,chain_8,span_7,hostH,lim[]).
+attacker((cid_7,chain_8,span_7,hostH,lim[])).
+
+14. By 13, the attacker may know (cid_7,chain_8,span_7,hostH,lim[]).
+Using the function 1-proj-5-tuple the attacker may obtain cid_7.
+attacker(cid_7).
+
+15. By 14, the attacker may know cid_7.
+By 7, the attacker may know chain_8.
+By 12, the attacker may know span_7.
+By 11, the attacker may know hostH.
+By 10, the attacker may know lim[].
+Using the function 5-tuple the attacker may obtain (cid_7,chain_8,span_7,hostH,lim[]).
+attacker((cid_7,chain_8,span_7,hostH,lim[])).
+
+16. By 15, the attacker may know (cid_7,chain_8,span_7,hostH,lim[]).
+By 9, the attacker may know mac((cid_7,chain_8,span_7,hostH,lim[]),k[]).
+Using the function 2-tuple the attacker may obtain ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])).
+attacker(((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[]))).
+
+17. Using the function hostM the attacker may obtain hostM.
+attacker(hostM).
+
+18. Using the function delegate the attacker may obtain delegate.
+attacker(delegate).
+
+19. By 18, the attacker may know delegate.
+By 17, the attacker may know hostM.
+By 16, the attacker may know ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])).
+By 7, the attacker may know chain_8.
+By 6, the attacker may know callee_4.
+By 5, the attacker may know tool_4.
+By 4, the attacker may know args_4.
+By 3, the attacker may know said_2.
+By 2, the attacker may know n_4.
+Using the function 9-tuple the attacker may obtain (delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4).
+attacker((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4)).
+
+20. By 19, the attacker may know (delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4).
+By 1, the attacker may know hkM[].
+Using the function mac the attacker may obtain mac((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4),hkM[]).
+attacker(mac((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4),hkM[])).
+
+21. By 16, the attacker may know ((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])).
+By 17, the attacker may know hostM.
+By 7, the attacker may know chain_8.
+By 6, the attacker may know callee_4.
+By 5, the attacker may know tool_4.
+By 4, the attacker may know args_4.
+By 3, the attacker may know said_2.
+By 2, the attacker may know n_4.
+By 20, the attacker may know mac((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4),hkM[]).
+Using the function 9-tuple the attacker may obtain (((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),hostM,chain_8,callee_4,tool_4,args_4,said_2,n_4,mac((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4),hkM[])).
+attacker((((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),hostM,chain_8,callee_4,tool_4,args_4,said_2,n_4,mac((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4),hkM[]))).
+
+22. The entry hostkey(hostM,hkM[]) may be inserted in a table at insert {14}.
+table(hostkey(hostM,hkM[])).
+
+23. The entry live(cid_7,chain_8,span_7) may be inserted in a table at insert {28}.
+table(live(cid_7,chain_8,span_7)).
+
+24. The message (((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),hostM,chain_8,callee_4,tool_4,args_4,said_2,n_4,mac((delegate,hostM,((cid_7,chain_8,span_7,hostH,lim[]),mac((cid_7,chain_8,span_7,hostH,lim[]),k[])),chain_8,callee_4,tool_4,args_4,said_2,n_4),hkM[])) that the attacker may have by 21 may be received at input {65}.
+The entry hostkey(hostM,hkM[]) that may be in a table by 22 may be read at get {93}.
+The entry live(cid_7,chain_8,span_7) that may be in a table by 23 may be read at get {92}.
+So event accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4) may be executed at {86}.
+event(accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4)).
+
+25. By 24, event(accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4)).
+The goal is reached, represented in the following fact:
+event(accepted(call_13,cid_7,chain_8,span_7,hostH,lim[],callee_4,tool_4,args_4)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k: key creating k_4 at {10}
+
+new hkH: key creating hkH_2 at {11}
+
+new hkM: key creating hkM_2 at {12}
+
+insert hostkey(hostH,hkH_2) at {13}
+
+insert hostkey(hostM,hkM_2) at {14}
+
+out(net, ~M) with ~M = hkM_2 at {15}
+
+new chain: id creating chain_9 at {18} in copy a
+
+out(net, ~M_1) with ~M_1 = chain_9 at {19} in copy a
+
+new cid: id creating cid_8 at {23} in copy a, a_1
+
+new span: id creating span_8 at {24} in copy a, a_1
+
+event minted(cid_8,chain_9,span_8,hostH,lim) at {27} in copy a, a_1
+
+insert live(cid_8,chain_9,span_8) at {28} in copy a, a_1
+
+out(net, ((~M_2,~M_3,~M_4,~M_5,~M_6),~M_7)) with ~M_2 = cid_8, ~M_3 = chain_9, ~M_4 = span_8, ~M_5 = hostH, ~M_6 = lim, ~M_7 = mac((cid_8,chain_9,span_8,hostH,lim),k_4) at {32} in copy a, a_1
+
+out(net, ~M_8) with ~M_8 = span_8 at {29} in copy a, a_1
+
+in(net, (((~M_2,~M_1,~M_4,hostH,lim),~M_7),hostM,~M_1,a_2,a_3,a_4,a_5,a_6,mac((delegate,hostM,((~M_2,~M_1,~M_4,hostH,lim),~M_7),~M_1,a_2,a_3,a_4,a_5,a_6),~M))) with ~M_2 = cid_8, ~M_1 = chain_9, ~M_4 = span_8, ~M_7 = mac((cid_8,chain_9,span_8,hostH,lim),k_4), ~M_1 = chain_9, mac((delegate,hostM,((~M_2,~M_1,~M_4,hostH,lim),~M_7),~M_1,a_2,a_3,a_4,a_5,a_6),~M) = mac((delegate,hostM,((cid_8,chain_9,span_8,hostH,lim),mac((cid_8,chain_9,span_8,hostH,lim),k_4)),chain_9,a_2,a_3,a_4,a_5,a_6),hkM_2) at {65} in copy a_7
+
+get hostkey(hostM,hkM_2) at {93} in copy a_7
+
+get live(cid_8,chain_9,span_8) at {92} in copy a_7
+
+new call: id creating call_14 at {72} in copy a_7
+
+event recorded(call_14,a_5,chain_9,span_8,a_2,a_3,a_4) at {85} in copy a_7
+
+event accepted(call_14,cid_8,chain_9,span_8,hostH,lim,a_2,a_3,a_4) at {86} in copy a_7 (goal)
+
+The event accepted(call_14,cid_8,chain_9,span_8,hostH,lim,a_2,a_3,a_4) is executed at {86} in copy a_7.
+A trace has been found.
+RESULT event(accepted(call_13,cid_7,chain_8,span_7,hostH,l_5,callee_4,tool_4,args_4)) ==> event(hostasked(hostH,cid_7,callee_4,tool_4,args_4)) is false.

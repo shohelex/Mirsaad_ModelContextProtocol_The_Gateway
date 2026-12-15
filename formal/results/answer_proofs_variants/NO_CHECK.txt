@@ -1,0 +1,473 @@
+Process 0 (that is, the initial process):
+{1}let chkProof: bool = false in
+{2}let bindReq: bool = true in
+{3}let bindBody: bool = true in
+{4}new kH: key;
+{5}new kM: key;
+{6}insert hostkey(hostH,kH);
+{7}insert hostkey(hostM,kM);
+{8}out(net, kM);
+(
+    {9}!
+    {10}in(net, (h: host,req: bitstring));
+    {11}new n: bitstring;
+    {12}event gatewayCalls(h,req,n);
+    {13}out(net, (h,req,n));
+    {21}get hostkey(=h,k: key) in
+    {14}in(net, (res: bitstring,pf: bitstring));
+    {15}let tag: bitstring = resultTag in
+    {16}let n_1: bitstring = n in
+    {17}if ((chkProof = false) || (pf = mac((tag,h,(if (bindReq = true) then (req,n_1) else none),(if (bindBody = true) then res else none)),k))) then
+    {18}event gatewayAcceptsResult(h,req,n,res);
+    {19}if (h = hostH) then
+    {20}event honestResultAccepted(req,n,res)
+) | (
+    {22}!
+    {23}let h_1: host = hostH in
+    {24}in(net, (=h_1,req_1: bitstring,n_2: bitstring));
+    {30}get hostkey(=h_1,k_1: key) in
+    {25}new res_1: bitstring;
+    {26}event hostAnswers(h_1,req_1,n_2,res_1);
+    {27}let tag_1: bitstring = resultTag in
+    {28}let body: bitstring = res_1 in
+    {29}out(net, (res_1,mac((tag_1,h_1,(if (bindReq = true) then (req_1,n_2) else none),(if (bindBody = true) then body else none)),k_1)))
+) | (
+    {31}!
+    {32}let h_2: host = hostH in
+    {33}in(net, req_2: bitstring);
+    {34}new n_3: bitstring;
+    {35}event hostAsks(h_2,req_2,n_3);
+    {43}get hostkey(=h_2,k_2: key) in
+    {36}out(net, (h_2,req_2,n_3,mac((requestTag,h_2,req_2,n_3),k_2)));
+    {37}in(net, (res_2: bitstring,pf_1: bitstring));
+    {38}let tag_2: bitstring = replyTag in
+    {39}let n_4: bitstring = n_3 in
+    {40}if ((chkProof = false) || (pf_1 = mac((tag_2,h_2,(if (bindReq = true) then (req_2,n_4) else none),(if (bindBody = true) then res_2 else none)),k_2))) then
+    {41}event hostAcceptsReply(h_2,req_2,n_3,res_2);
+    {42}event honestReplyAccepted(req_2,n_3,res_2)
+) | (
+    {44}!
+    {45}in(net, (h_3: host,req_3: bitstring,n_5: bitstring,pq: bitstring));
+    {52}get hostkey(=h_3,k_3: key) in
+    {46}if (pq = mac((requestTag,h_3,req_3,n_5),k_3)) then
+    {47}new res_3: bitstring;
+    {48}event gatewayAnswers(h_3,req_3,n_5,res_3);
+    {49}let tag_3: bitstring = replyTag in
+    {50}let body_1: bitstring = res_3 in
+    {51}out(net, (res_3,mac((tag_3,h_3,(if (bindReq = true) then (req_3,n_5) else none),(if (bindBody = true) then body_1 else none)),k_3)))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{4}new kH: key;
+{5}new kM: key;
+{6}insert hostkey(hostH,kH);
+{7}insert hostkey(hostM,kM);
+{8}out(net, kM);
+{3}let bindBody: bool = true in
+{2}let bindReq: bool = true in
+{1}let chkProof: bool = false in
+(
+    {9}!
+    {10}in(net, (h: host,req: bitstring));
+    {11}new n: bitstring;
+    {12}event gatewayCalls(h,req,n);
+    {13}out(net, (h,req,n));
+    {21}get hostkey(=h,k: key) in
+    {14}in(net, (res: bitstring,pf: bitstring));
+    {16}let n_1: bitstring = n in
+    {15}let tag: bitstring = resultTag in
+    {17}if ((chkProof = false) || (pf = mac((tag,h,(if (bindReq = true) then (req,n_1) else none),(if (bindBody = true) then res else none)),k))) then
+    {18}event gatewayAcceptsResult(h,req,n,res);
+    {19}if (h = hostH) then
+    {20}event honestResultAccepted(req,n,res)
+) | (
+    {22}!
+    {23}let h_1: host = hostH in
+    {24}in(net, (=h_1,req_1: bitstring,n_2: bitstring));
+    {30}get hostkey(=h_1,k_1: key) in
+    {25}new res_1: bitstring;
+    {26}event hostAnswers(h_1,req_1,n_2,res_1);
+    {28}let body: bitstring = res_1 in
+    {27}let tag_1: bitstring = resultTag in
+    {29}out(net, (res_1,mac((tag_1,h_1,(if (bindReq = true) then (req_1,n_2) else none),(if (bindBody = true) then body else none)),k_1)))
+) | (
+    {31}!
+    {33}in(net, req_2: bitstring);
+    {34}new n_3: bitstring;
+    {32}let h_2: host = hostH in
+    {35}event hostAsks(h_2,req_2,n_3);
+    {43}get hostkey(=h_2,k_2: key) in
+    {36}out(net, (h_2,req_2,n_3,mac((requestTag,h_2,req_2,n_3),k_2)));
+    {37}in(net, (res_2: bitstring,pf_1: bitstring));
+    {39}let n_4: bitstring = n_3 in
+    {38}let tag_2: bitstring = replyTag in
+    {40}if ((chkProof = false) || (pf_1 = mac((tag_2,h_2,(if (bindReq = true) then (req_2,n_4) else none),(if (bindBody = true) then res_2 else none)),k_2))) then
+    {41}event hostAcceptsReply(h_2,req_2,n_3,res_2);
+    {42}event honestReplyAccepted(req_2,n_3,res_2)
+) | (
+    {44}!
+    {45}in(net, (h_3: host,req_3: bitstring,n_5: bitstring,pq: bitstring));
+    {52}get hostkey(=h_3,k_3: key) in
+    {46}if (pq = mac((requestTag,h_3,req_3,n_5),k_3)) then
+    {47}new res_3: bitstring;
+    {48}event gatewayAnswers(h_3,req_3,n_5,res_3);
+    {50}let body_1: bitstring = res_3 in
+    {49}let tag_3: bitstring = replyTag in
+    {51}out(net, (res_3,mac((tag_3,h_3,(if (bindReq = true) then (req_3,n_5) else none),(if (bindBody = true) then body_1 else none)),k_3)))
+)
+
+-- Query not event(honestResultAccepted(req_4,n_6,res_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(honestResultAccepted(req_4,n_6,res_4))
+goal reachable: attacker(res_4) && attacker(req_4) -> event(honestResultAccepted(req_4,n_6,res_4))
+Abbreviations:
+n_6 = n[req = req_4,h = hostH,!1 = @sid]
+
+Derivation:
+Abbreviations:
+n_6 = n[req = req_4,h = hostH,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(req_4).
+
+2. Using the function hostH the attacker may obtain hostH.
+attacker(hostH).
+
+3. By 2, the attacker may know hostH.
+By 1, the attacker may know req_4.
+Using the function 2-tuple the attacker may obtain (hostH,req_4).
+attacker((hostH,req_4)).
+
+4. The entry hostkey(hostH,kH[]) may be inserted in a table at insert {6}.
+table(hostkey(hostH,kH[])).
+
+5. The attacker has some term pf_2.
+attacker(pf_2).
+
+6. We assume as hypothesis that
+attacker(res_4).
+
+7. By 6, the attacker may know res_4.
+By 5, the attacker may know pf_2.
+Using the function 2-tuple the attacker may obtain (res_4,pf_2).
+attacker((res_4,pf_2)).
+
+8. The message (hostH,req_4) that the attacker may have by 3 may be received at input {10}.
+The entry hostkey(hostH,kH[]) that may be in a table by 4 may be read at get {21}.
+The message (res_4,pf_2) that the attacker may have by 7 may be received at input {14}.
+So event honestResultAccepted(req_4,n_6,res_4) may be executed at {20}.
+event(honestResultAccepted(req_4,n_6,res_4)).
+
+9. By 8, event(honestResultAccepted(req_4,n_6,res_4)).
+The goal is reached, represented in the following fact:
+event(honestResultAccepted(req_4,n_6,res_4)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new kH: key creating kH_1 at {4}
+
+new kM: key creating kM_1 at {5}
+
+insert hostkey(hostH,kH_1) at {6}
+
+insert hostkey(hostM,kM_1) at {7}
+
+out(net, ~M) with ~M = kM_1 at {8}
+
+in(net, (hostH,a)) at {10} in copy a_1
+
+new n: bitstring creating n_7 at {11} in copy a_1
+
+event gatewayCalls(hostH,a,n_7) at {12} in copy a_1
+
+out(net, (~M_1,~M_2,~M_3)) with ~M_1 = hostH, ~M_2 = a, ~M_3 = n_7 at {13} in copy a_1
+
+get hostkey(hostH,kH_1) at {21} in copy a_1
+
+in(net, (a_2,a_3)) at {14} in copy a_1
+
+event gatewayAcceptsResult(hostH,a,n_7,a_2) at {18} in copy a_1
+
+event honestResultAccepted(a,n_7,a_2) at {20} in copy a_1 (goal)
+
+The event honestResultAccepted(a,n_7,a_2) is executed at {20} in copy a_1.
+A trace has been found.
+RESULT not event(honestResultAccepted(req_4,n_6,res_4)) is false.
+-- Query not event(honestReplyAccepted(req_4,n_6,res_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(honestReplyAccepted(req_4,n_6,res_4))
+goal reachable: attacker(res_4) && attacker(req_4) -> event(honestReplyAccepted(req_4,n_6,res_4))
+Abbreviations:
+n_6 = n_3[req_2 = req_4,!1 = @sid]
+
+Derivation:
+Abbreviations:
+n_6 = n_3[req_2 = req_4,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(req_4).
+
+2. The entry hostkey(hostH,kH[]) may be inserted in a table at insert {6}.
+table(hostkey(hostH,kH[])).
+
+3. The attacker has some term pf_2.
+attacker(pf_2).
+
+4. We assume as hypothesis that
+attacker(res_4).
+
+5. By 4, the attacker may know res_4.
+By 3, the attacker may know pf_2.
+Using the function 2-tuple the attacker may obtain (res_4,pf_2).
+attacker((res_4,pf_2)).
+
+6. The message req_4 that the attacker may have by 1 may be received at input {33}.
+The entry hostkey(hostH,kH[]) that may be in a table by 2 may be read at get {43}.
+The message (res_4,pf_2) that the attacker may have by 5 may be received at input {37}.
+So event honestReplyAccepted(req_4,n_6,res_4) may be executed at {42}.
+event(honestReplyAccepted(req_4,n_6,res_4)).
+
+7. By 6, event(honestReplyAccepted(req_4,n_6,res_4)).
+The goal is reached, represented in the following fact:
+event(honestReplyAccepted(req_4,n_6,res_4)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new kH: key creating kH_1 at {4}
+
+new kM: key creating kM_1 at {5}
+
+insert hostkey(hostH,kH_1) at {6}
+
+insert hostkey(hostM,kM_1) at {7}
+
+out(net, ~M) with ~M = kM_1 at {8}
+
+in(net, a) at {33} in copy a_1
+
+new n_3: bitstring creating n_7 at {34} in copy a_1
+
+event hostAsks(hostH,a,n_7) at {35} in copy a_1
+
+get hostkey(hostH,kH_1) at {43} in copy a_1
+
+out(net, (~M_1,~M_2,~M_3,~M_4)) with ~M_1 = hostH, ~M_2 = a, ~M_3 = n_7, ~M_4 = mac((requestTag,hostH,a,n_7),kH_1) at {36} in copy a_1
+
+in(net, (a_2,a_3)) at {37} in copy a_1
+
+event hostAcceptsReply(hostH,a,n_7,a_2) at {41} in copy a_1
+
+event honestReplyAccepted(a,n_7,a_2) at {42} in copy a_1 (goal)
+
+The event honestReplyAccepted(a,n_7,a_2) is executed at {42} in copy a_1.
+A trace has been found.
+RESULT not event(honestReplyAccepted(req_4,n_6,res_4)) is false.
+-- Query event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> event(hostAnswers(h_4,req_4,n_6,res_4)) || h_4 = hostM in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> event(hostAnswers(h_4,req_4,n_6,res_4)) || h_4 = hostM
+goal reachable: attacker(res_4) && attacker(req_4) -> event(gatewayAcceptsResult(hostH,req_4,n_6,res_4))
+Abbreviations:
+n_6 = n[req = req_4,h = hostH,!1 = @sid]
+
+Derivation:
+Abbreviations:
+n_6 = n[req = req_4,h = hostH,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(req_4).
+
+2. Using the function hostH the attacker may obtain hostH.
+attacker(hostH).
+
+3. By 2, the attacker may know hostH.
+By 1, the attacker may know req_4.
+Using the function 2-tuple the attacker may obtain (hostH,req_4).
+attacker((hostH,req_4)).
+
+4. The entry hostkey(hostH,kH[]) may be inserted in a table at insert {6}.
+table(hostkey(hostH,kH[])).
+
+5. The attacker has some term pf_2.
+attacker(pf_2).
+
+6. We assume as hypothesis that
+attacker(res_4).
+
+7. By 6, the attacker may know res_4.
+By 5, the attacker may know pf_2.
+Using the function 2-tuple the attacker may obtain (res_4,pf_2).
+attacker((res_4,pf_2)).
+
+8. The message (hostH,req_4) that the attacker may have by 3 may be received at input {10}.
+The entry hostkey(hostH,kH[]) that may be in a table by 4 may be read at get {21}.
+The message (res_4,pf_2) that the attacker may have by 7 may be received at input {14}.
+So event gatewayAcceptsResult(hostH,req_4,n_6,res_4) may be executed at {18}.
+event(gatewayAcceptsResult(hostH,req_4,n_6,res_4)).
+
+9. By 8, event(gatewayAcceptsResult(hostH,req_4,n_6,res_4)).
+The goal is reached, represented in the following fact:
+event(gatewayAcceptsResult(hostH,req_4,n_6,res_4)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new kH: key creating kH_1 at {4}
+
+new kM: key creating kM_1 at {5}
+
+insert hostkey(hostH,kH_1) at {6}
+
+insert hostkey(hostM,kM_1) at {7}
+
+out(net, ~M) with ~M = kM_1 at {8}
+
+in(net, (hostH,a)) at {10} in copy a_1
+
+new n: bitstring creating n_7 at {11} in copy a_1
+
+event gatewayCalls(hostH,a,n_7) at {12} in copy a_1
+
+out(net, (~M_1,~M_2,~M_3)) with ~M_1 = hostH, ~M_2 = a, ~M_3 = n_7 at {13} in copy a_1
+
+get hostkey(hostH,kH_1) at {21} in copy a_1
+
+in(net, (a_2,a_3)) at {14} in copy a_1
+
+event gatewayAcceptsResult(hostH,a,n_7,a_2) at {18} in copy a_1 (goal)
+
+The event gatewayAcceptsResult(hostH,a,n_7,a_2) is executed at {18} in copy a_1.
+A trace has been found.
+RESULT event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> event(hostAnswers(h_4,req_4,n_6,res_4)) || h_4 = hostM is false.
+-- Query event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> event(gatewayAnswers(h_4,req_4,n_6,res_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> event(gatewayAnswers(h_4,req_4,n_6,res_4))
+goal reachable: attacker(res_4) && attacker(req_4) -> event(hostAcceptsReply(hostH,req_4,n_6,res_4))
+Abbreviations:
+n_6 = n_3[req_2 = req_4,!1 = @sid]
+
+Derivation:
+Abbreviations:
+n_6 = n_3[req_2 = req_4,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(req_4).
+
+2. The entry hostkey(hostH,kH[]) may be inserted in a table at insert {6}.
+table(hostkey(hostH,kH[])).
+
+3. The attacker has some term pf_2.
+attacker(pf_2).
+
+4. We assume as hypothesis that
+attacker(res_4).
+
+5. By 4, the attacker may know res_4.
+By 3, the attacker may know pf_2.
+Using the function 2-tuple the attacker may obtain (res_4,pf_2).
+attacker((res_4,pf_2)).
+
+6. The message req_4 that the attacker may have by 1 may be received at input {33}.
+The entry hostkey(hostH,kH[]) that may be in a table by 2 may be read at get {43}.
+The message (res_4,pf_2) that the attacker may have by 5 may be received at input {37}.
+So event hostAcceptsReply(hostH,req_4,n_6,res_4) may be executed at {41}.
+event(hostAcceptsReply(hostH,req_4,n_6,res_4)).
+
+7. By 6, event(hostAcceptsReply(hostH,req_4,n_6,res_4)).
+The goal is reached, represented in the following fact:
+event(hostAcceptsReply(hostH,req_4,n_6,res_4)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new kH: key creating kH_1 at {4}
+
+new kM: key creating kM_1 at {5}
+
+insert hostkey(hostH,kH_1) at {6}
+
+insert hostkey(hostM,kM_1) at {7}
+
+out(net, ~M) with ~M = kM_1 at {8}
+
+in(net, a) at {33} in copy a_1
+
+new n_3: bitstring creating n_7 at {34} in copy a_1
+
+event hostAsks(hostH,a,n_7) at {35} in copy a_1
+
+get hostkey(hostH,kH_1) at {43} in copy a_1
+
+out(net, (~M_1,~M_2,~M_3,~M_4)) with ~M_1 = hostH, ~M_2 = a, ~M_3 = n_7, ~M_4 = mac((requestTag,hostH,a,n_7),kH_1) at {36} in copy a_1
+
+in(net, (a_2,a_3)) at {37} in copy a_1
+
+event hostAcceptsReply(hostH,a,n_7,a_2) at {41} in copy a_1 (goal)
+
+The event hostAcceptsReply(hostH,a,n_7,a_2) is executed at {41} in copy a_1.
+A trace has been found.
+RESULT event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> event(gatewayAnswers(h_4,req_4,n_6,res_4)) is false.
+-- Query inj-event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> inj-event(gatewayCalls(h_4,req_4,n_6)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> inj-event(gatewayCalls(h_4,req_4,n_6))
+goal reachable: attacker(res_4) && attacker(pf_2) && b-event(@p_act(@occ14_1,(res_4,pf_2))) && b-event(@p_act(@occ21_1,hostkey(hostH,kH[]))) && b-inj-event(gatewayCalls(hostH,req_4,n_6),@occ12_1) && attacker(req_4) -> inj-event(gatewayAcceptsResult(hostH,req_4,n_6,res_4),@occ18_1)
+The 1st, 2nd, 6th hypotheses occur before the conclusion.
+The 3rd, 4th, 5th hypotheses occur strictly before the conclusion.
+Abbreviations:
+n_6 = n[req = req_4,h = hostH,!1 = @sid]
+@occ18_1 = @occ18[pf = pf_2,res = res_4,k = kH[],req = req_4,h = hostH,!1 = @sid]
+@occ14_1 = @occ14[!1 = @sid]
+@occ21_1 = @occ21[!1 = @sid]
+@occ12_1 = @occ12[req = req_4,h = hostH,!1 = @sid]
+goal reachable: attacker(res_4) && attacker(pf_2) && b-event(@p_act(@occ14_1,(res_4,pf_2))) && b-event(@p_act(@occ21_1,hostkey(hostM,kM[]))) && b-inj-event(gatewayCalls(hostM,req_4,n_6),@occ12_1) && attacker(req_4) -> inj-event(gatewayAcceptsResult(hostM,req_4,n_6,res_4),@occ18_1)
+The 1st, 2nd, 6th hypotheses occur before the conclusion.
+The 3rd, 4th, 5th hypotheses occur strictly before the conclusion.
+Abbreviations:
+n_6 = n[req = req_4,h = hostM,!1 = @sid]
+@occ18_1 = @occ18[pf = pf_2,res = res_4,k = kM[],req = req_4,h = hostM,!1 = @sid]
+@occ14_1 = @occ14[!1 = @sid]
+@occ21_1 = @occ21[!1 = @sid]
+@occ12_1 = @occ12[req = req_4,h = hostM,!1 = @sid]
+RESULT inj-event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> inj-event(gatewayCalls(h_4,req_4,n_6)) is true.
+-- Query inj-event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> inj-event(hostAsks(h_4,req_4,n_6)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> inj-event(hostAsks(h_4,req_4,n_6))
+goal reachable: attacker(res_4) && attacker(pf_2) && b-event(@p_act(@occ37_1,(res_4,pf_2))) && b-event(@p_act(@occ43_1,hostkey(hostH,kH[]))) && b-inj-event(hostAsks(hostH,req_4,n_6),@occ35_1) && attacker(req_4) -> inj-event(hostAcceptsReply(hostH,req_4,n_6,res_4),@occ41_1)
+The 1st, 2nd, 6th hypotheses occur before the conclusion.
+The 3rd, 4th, 5th hypotheses occur strictly before the conclusion.
+Abbreviations:
+n_6 = n_3[req_2 = req_4,!1 = @sid]
+@occ41_1 = @occ41[pf_1 = pf_2,res_2 = res_4,k_2 = kH[],req_2 = req_4,!1 = @sid]
+@occ37_1 = @occ37[!1 = @sid]
+@occ43_1 = @occ43[!1 = @sid]
+@occ35_1 = @occ35[req_2 = req_4,!1 = @sid]
+RESULT inj-event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> inj-event(hostAsks(h_4,req_4,n_6)) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(honestResultAccepted(req_4,n_6,res_4)) is false.
+
+Query not event(honestReplyAccepted(req_4,n_6,res_4)) is false.
+
+Query event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> event(hostAnswers(h_4,req_4,n_6,res_4)) || h_4 = hostM is false.
+
+Query event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> event(gatewayAnswers(h_4,req_4,n_6,res_4)) is false.
+
+Query inj-event(gatewayAcceptsResult(h_4,req_4,n_6,res_4)) ==> inj-event(gatewayCalls(h_4,req_4,n_6)) is true.
+
+Query inj-event(hostAcceptsReply(h_4,req_4,n_6,res_4)) ==> inj-event(hostAsks(h_4,req_4,n_6)) is true.
+
+--------------------------------------------------------------
+

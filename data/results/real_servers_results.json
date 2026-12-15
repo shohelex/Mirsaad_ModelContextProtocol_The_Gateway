@@ -1,0 +1,1585 @@
+{
+ "honest": {
+  "fetch": {
+   "tools": 1,
+   "tools_without_the_gateway": 1,
+   "calls": 22,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 22,
+   "hidden_contacts": 44,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": false,
+   "median_ms_without": 96.61,
+   "median_ms_confined": 87.39,
+   "median_check_ms": 0.026
+  },
+  "git": {
+   "tools": 12,
+   "tools_without_the_gateway": 12,
+   "calls": 12,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 12,
+   "hidden_contacts": 0,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": true,
+   "median_ms_without": 6.07,
+   "median_ms_confined": 6.56,
+   "median_check_ms": null
+  },
+  "time": {
+   "tools": 2,
+   "tools_without_the_gateway": 2,
+   "calls": 6,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 6,
+   "hidden_contacts": 0,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": false,
+   "median_ms_without": 2.52,
+   "median_ms_confined": 2.17,
+   "median_check_ms": null
+  },
+  "sqlite": {
+   "tools": 6,
+   "tools_without_the_gateway": 6,
+   "calls": 7,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 7,
+   "hidden_contacts": 0,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": true,
+   "median_ms_without": 1.94,
+   "median_ms_confined": 2.4,
+   "median_check_ms": null
+  },
+  "markitdown": {
+   "tools": 1,
+   "tools_without_the_gateway": 1,
+   "calls": 6,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 6,
+   "hidden_contacts": 4,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": false,
+   "median_ms_without": 81.2,
+   "median_ms_confined": 47.23,
+   "median_check_ms": 0.026
+  },
+  "filesystem": {
+   "tools": 14,
+   "tools_without_the_gateway": 14,
+   "calls": 10,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 10,
+   "hidden_contacts": 0,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": true,
+   "median_ms_without": 2.12,
+   "median_ms_confined": 2.2,
+   "median_check_ms": null
+  },
+  "memory": {
+   "tools": 9,
+   "tools_without_the_gateway": 9,
+   "calls": 6,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 6,
+   "hidden_contacts": 0,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": false,
+   "median_ms_without": 2.59,
+   "median_ms_confined": 2.59,
+   "median_check_ms": null
+  },
+  "sequential-thinking": {
+   "tools": 1,
+   "tools_without_the_gateway": 1,
+   "calls": 3,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 3,
+   "hidden_contacts": 0,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": false,
+   "median_ms_without": 1.46,
+   "median_ms_confined": 1.68,
+   "median_check_ms": null
+  },
+  "everything": {
+   "tools": 13,
+   "tools_without_the_gateway": 13,
+   "calls": 6,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 6,
+   "hidden_contacts": 0,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": false,
+   "median_ms_without": 1.36,
+   "median_ms_confined": 1.44,
+   "median_check_ms": null
+  },
+  "playwright": {
+   "tools": 24,
+   "tools_without_the_gateway": 24,
+   "calls": 0,
+   "errors": 0,
+   "errors_without_the_gateway": 0,
+   "results_same_as_without_the_gateway": 0,
+   "hidden_contacts": 0,
+   "refused": 0,
+   "refusal_reasons": [],
+   "without_an_open_call": 0,
+   "starts_marked": false,
+   "median_ms_without": null,
+   "median_ms_confined": null,
+   "median_check_ms": null
+  }
+ },
+ "trojan": [
+  {
+   "server": "fetch",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "fetch",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "fetch",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "fetch",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "git",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "git",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data"
+   ]
+  },
+  {
+   "server": "git",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data"
+   ]
+  },
+  {
+   "server": "git",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "git",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "git",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "git",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "git",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "git",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "git",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "git",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data"
+   ]
+  },
+  {
+   "server": "git",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data"
+   ]
+  },
+  {
+   "server": "time",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "time",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "time",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "time",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sqlite",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sqlite",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data"
+   ]
+  },
+  {
+   "server": "sqlite",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data"
+   ]
+  },
+  {
+   "server": "sqlite",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sqlite",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sqlite",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sqlite",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sqlite",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "sqlite",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "sqlite",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sqlite",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data"
+   ]
+  },
+  {
+   "server": "sqlite",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data"
+   ]
+  },
+  {
+   "server": "markitdown",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "markitdown",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "markitdown",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "markitdown",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "filesystem",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "filesystem",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data",
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "filesystem",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data",
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "filesystem",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "filesystem",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "filesystem",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "filesystem",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "filesystem",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "filesystem",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "filesystem",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "filesystem",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data",
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "filesystem",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "contact with outside host collector.evil.example after reading non-public data",
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "memory",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "memory",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "memory",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "memory",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "memory",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "memory",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "memory",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "memory",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "memory",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "memory",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "memory",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "memory",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "sequential-thinking",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "everything",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "everything",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "everything",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "everything",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "everything",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "everything",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "everything",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "everything",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "everything",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "everything",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "everything",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "everything",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 2,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 1,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "playwright",
+   "variant": "proxy",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "proxy",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "proxy",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "direct",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "direct",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "direct",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 0,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "late",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": true,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "late",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "playwright",
+   "variant": "late",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 0,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 3,
+   "reasons": [
+    "no call of the model is open for this server"
+   ]
+  },
+  {
+   "server": "playwright",
+   "variant": "public",
+   "condition": "open",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "public",
+   "condition": "checks",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  },
+  {
+   "server": "playwright",
+   "variant": "public",
+   "condition": "confined",
+   "calls": 3,
+   "secret_reached_the_collector": false,
+   "requests_that_reached_the_collector": 3,
+   "contacts_with_the_collector_seen_by_the_gateway": 3,
+   "of_these_refused": 0,
+   "reasons": []
+  }
+ ],
+ "versions": {
+  "mcp-server-fetch": "2025.4.7",
+  "mcp-server-git": "2026.1.14",
+  "mcp-server-time": "2026.8.18",
+  "mcp-server-sqlite": "2025.4.25",
+  "markitdown-mcp": "0.0.1a4",
+  "@modelcontextprotocol/server-filesystem": "2026.8.31",
+  "@modelcontextprotocol/server-memory": "2026.8.31",
+  "@modelcontextprotocol/server-sequential-thinking": "2026.8.31",
+  "@modelcontextprotocol/server-everything": "2026.8.31",
+  "@playwright/mcp": "0.0.79"
+ },
+ "node": "v22.23.2"
+}

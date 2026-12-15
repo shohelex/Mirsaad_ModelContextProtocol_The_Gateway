@@ -1,0 +1,23 @@
+Tamarin against ProVerif, for every variant that both ran and every property that both check
+
+main             P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:.=.
+NO_RECORD        P2a:X=X  P2b:X=X  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:.=.
+NO_SIG           P2a:.=.  P2b:.=.  P3:X=X  P3b:.=.  P4:.=.  P4r:.=.  P5:X=X
+NO_HOLDER        P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:X=X  P4r:X=X  P5:.=.
+NO_TRACE         P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:X=X
+NO_HOLDER_TRACE  P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:X=X  P4r:X=X  P5:X=X
+NO_PROOF         P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:X=X  P4r:X=X  P5:.=.
+NO_HOST_CHECK    P2a:.=.  P2b:X=X  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:.=.
+PRIVATE          P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:.=.
+ISOLATED         P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:.=.
+SHARED_SECRET    P2a:.=.  P2b:X=X  P3:.=.  P3b:.=.  P4:X=X  P4r:X=X  P5:.=.
+V1               P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:.=.
+V1_PRIVATE_ONLY  P2a:.=.  P2b:X=X  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:.=.
+V1_ISOLATED_ONLY P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:X=X  P4r:X=X  P5:.=.
+V1_NO_RECORD     P2a:X=X  P2b:X=X  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:.=.
+V1_NO_SIG        P2a:.=.  P2b:.=.  P3:X=X  P3b:.=.  P4:X=X  P4r:X=X  P5:X=X
+V1_NO_HOLDER     P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:.=.  P4r:X=X  P5:.=.
+V1_NO_TRACE      P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:.=.  P4r:.=.  P5:X=X
+V1_NO_HOLDER_TRACE P2a:.=.  P2b:.=.  P3:.=.  P3b:.=.  P4:.=.  P4r:X=X  P5:X=X
+
+133 of 133 comparable cells agree (the mark before '=' is Tamarin, after it ProVerif)

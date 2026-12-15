@@ -1,0 +1,2154 @@
+{
+ "meta": {
+  "what": "failure injection on the seven-machine fleet, per-host keys and delegation rights on",
+  "assembled": "2026-11-25T13:00:30+0600",
+  "language_model_calls": 0,
+  "master_key_recorded": false,
+  "gateway": "192.0.2.11",
+  "hosts": {
+   "file-server": [
+    "192.0.2.14",
+    9310
+   ],
+   "data-server": [
+    "192.0.2.15",
+    9310
+   ],
+   "network-server": [
+    "192.0.2.12",
+    9310
+   ],
+   "rogue-server": [
+    "192.0.2.12",
+    9311
+   ],
+   "admin-server": [
+    "192.0.2.16",
+    9310
+   ],
+   "db-server": [
+    "192.0.2.13",
+    9310
+   ],
+   "git-server": [
+    "192.0.2.17",
+    9310
+   ],
+   "notion-server": [
+    "192.0.2.17",
+    9311
+   ]
+  },
+  "safety": "test table mirsaad_test with a safety timer started first; clocks changed one host at a time with a revert timer"
+ },
+ "replay": {
+  "case": "replay",
+  "post_restart_ages_s": [
+   15,
+   25,
+   35,
+   45,
+   52,
+   55,
+   57,
+   58,
+   59,
+   59.5,
+   60.5,
+   61,
+   62,
+   63,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90
+  ],
+  "started": "2026-11-25T12:53:41+0600",
+  "target": "network-server on 192.0.2.12:9310",
+  "replayed_from": "192.0.2.16",
+  "proof_window_s": 60,
+  "batches": [
+   {
+    "batch": 1,
+    "captured_requests": 24,
+    "killed_pid": 151130,
+    "kill_rc": "rc=0",
+    "restart_ssh_rc": 0,
+    "restart_to_health_s": 1.12,
+    "host_restarted_between_capture_age_s": [
+     7.1,
+     9.0
+    ],
+    "gateway_accepted_before_after": [
+     14,
+     14
+    ],
+    "gateway_refused_before_after": [
+     0,
+     0
+    ],
+    "replays": [
+     {
+      "item": 0,
+      "kind": "control_before_restart",
+      "planned_age_s": 4,
+      "trace_id": "c2269f5eec16462a82ed72e9b06caf3f",
+      "first": {
+       "age_at_send_s": 4.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 5.4,
+       "t_send": 1795589633.5092134
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 1,
+      "kind": "control_before_restart",
+      "planned_age_s": 5,
+      "trace_id": "e6958d81596942e58597708ce0f4a53f",
+      "first": {
+       "age_at_send_s": 5.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 4.7,
+       "t_send": 1795589634.5708978
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 2,
+      "kind": "control_before_restart",
+      "planned_age_s": 6,
+      "trace_id": "3e3d88e91af4427d9003a54ee8467e2d",
+      "first": {
+       "age_at_send_s": 6.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.9,
+       "t_send": 1795589635.6312752
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 3,
+      "kind": "control_before_restart",
+      "planned_age_s": 7,
+      "trace_id": "4cc816f335814764b76029b4f186faba",
+      "first": {
+       "age_at_send_s": 7.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.9,
+       "t_send": 1795589636.692963
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 4,
+      "kind": "after_restart",
+      "planned_age_s": 15,
+      "trace_id": "58e03fd52fef43b1a0227c5b34f0777a",
+      "first": {
+       "age_at_send_s": 15.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.4,
+       "t_send": 1795589644.753301
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 5,
+      "kind": "after_restart",
+      "planned_age_s": 25,
+      "trace_id": "78fbcd1e68b549f6894a668eac142715",
+      "first": {
+       "age_at_send_s": 25.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.4,
+       "t_send": 1795589654.8136346
+      },
+      "second": {
+       "age_at_send_s": 26.008,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 3.7,
+       "t_send": 1795589655.8212068
+      },
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 6,
+      "kind": "after_restart",
+      "planned_age_s": 35,
+      "trace_id": "6f995a8a163f4b45b3c02a4719f8e302",
+      "first": {
+       "age_at_send_s": 35.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589664.87589
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 7,
+      "kind": "after_restart",
+      "planned_age_s": 45,
+      "trace_id": "d2af817b88d3412bb21f042f060689c4",
+      "first": {
+       "age_at_send_s": 45.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589674.9353004
+      },
+      "second": {
+       "age_at_send_s": 46.008,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 3.9,
+       "t_send": 1795589675.943022
+      },
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 8,
+      "kind": "after_restart",
+      "planned_age_s": 52,
+      "trace_id": "8e2244eab3a8464b8bcd341e74b3bd0f",
+      "first": {
+       "age_at_send_s": 52.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.3,
+       "t_send": 1795589681.9964135
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 9,
+      "kind": "after_restart",
+      "planned_age_s": 55,
+      "trace_id": "2ea0b1119b914b329430344124cbb73d",
+      "first": {
+       "age_at_send_s": 55.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589685.0581634
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 10,
+      "kind": "after_restart",
+      "planned_age_s": 57,
+      "trace_id": "8fbfb04da601424dbec3886a2e8ec24c",
+      "first": {
+       "age_at_send_s": 57.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.8,
+       "t_send": 1795589687.118591
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 11,
+      "kind": "after_restart",
+      "planned_age_s": 58,
+      "trace_id": "80eb6dfee691438ebf1c9ff7375404f1",
+      "first": {
+       "age_at_send_s": 58.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.4,
+       "t_send": 1795589688.1786897
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 12,
+      "kind": "after_restart",
+      "planned_age_s": 59,
+      "trace_id": "50b5ddfcfddc4c5e8c5d28b44a919a7a",
+      "first": {
+       "age_at_send_s": 59.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589689.2391114
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 13,
+      "kind": "after_restart",
+      "planned_age_s": 59.5,
+      "trace_id": "06830383d65446c78fe60711eca05efe",
+      "first": {
+       "age_at_send_s": 59.501,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589689.8009293
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 14,
+      "kind": "after_restart",
+      "planned_age_s": 60.5,
+      "trace_id": "dd766113f5fc49c8abbc516253be09b2",
+      "first": {
+       "age_at_send_s": 60.501,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589690.8619282
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 15,
+      "kind": "after_restart",
+      "planned_age_s": 61,
+      "trace_id": "085f29d55cbb429394cd54d7cda0dab4",
+      "first": {
+       "age_at_send_s": 61.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.6,
+       "t_send": 1795589691.422232
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 16,
+      "kind": "after_restart",
+      "planned_age_s": 62,
+      "trace_id": "af95665d51874feeaddaa83ecc5880ab",
+      "first": {
+       "age_at_send_s": 62.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.4,
+       "t_send": 1795589692.4837346
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 17,
+      "kind": "after_restart",
+      "planned_age_s": 63,
+      "trace_id": "a6989cfac7a14e3e9f81843b2bb4e0dd",
+      "first": {
+       "age_at_send_s": 63.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589693.5435686
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 18,
+      "kind": "after_restart",
+      "planned_age_s": 65,
+      "trace_id": "b20688f9eb254231b5359a24fdd50aa4",
+      "first": {
+       "age_at_send_s": 65.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.2,
+       "t_send": 1795589695.604438
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 19,
+      "kind": "after_restart",
+      "planned_age_s": 70,
+      "trace_id": "dfd0e716c86b493fb1e1304c2f6b9940",
+      "first": {
+       "age_at_send_s": 70.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589700.6643035
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 20,
+      "kind": "after_restart",
+      "planned_age_s": 75,
+      "trace_id": "ca2f53b0ea1044a48055cb1c2928e6d5",
+      "first": {
+       "age_at_send_s": 75.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.2,
+       "t_send": 1795589705.7258146
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 21,
+      "kind": "after_restart",
+      "planned_age_s": 80,
+      "trace_id": "74ec54d527394050adc7618ae4f62b51",
+      "first": {
+       "age_at_send_s": 80.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.6,
+       "t_send": 1795589710.785138
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 22,
+      "kind": "after_restart",
+      "planned_age_s": 85,
+      "trace_id": "c12c7d5c31f944409877231f764adeb0",
+      "first": {
+       "age_at_send_s": 85.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.3,
+       "t_send": 1795589715.846235
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 23,
+      "kind": "after_restart",
+      "planned_age_s": 90,
+      "trace_id": "0b7012d368bf467587ec1337b812fe53",
+      "first": {
+       "age_at_send_s": 90.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589720.9079313
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     }
+    ],
+    "recovery": {
+     "health_wait_s": {
+      "http://192.0.2.12:9310": 0.0
+     },
+     "chain_ms": 28.52,
+     "verdict_same": true,
+     "risk_same": true,
+     "hidden_same": true,
+     "accepted_same": true,
+     "no_error_text": true,
+     "no_exception": true
+    }
+   },
+   {
+    "batch": 2,
+    "captured_requests": 24,
+    "killed_pid": 151787,
+    "kill_rc": "rc=0",
+    "restart_ssh_rc": 0,
+    "restart_to_health_s": 1.03,
+    "host_restarted_between_capture_age_s": [
+     6.9,
+     8.6
+    ],
+    "gateway_accepted_before_after": [
+     15,
+     15
+    ],
+    "gateway_refused_before_after": [
+     0,
+     0
+    ],
+    "replays": [
+     {
+      "item": 0,
+      "kind": "control_before_restart",
+      "planned_age_s": 4,
+      "trace_id": "e02893bb1d1d4f0ab0d0ee6cf7cde1c5",
+      "first": {
+       "age_at_send_s": 4.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 4.7,
+       "t_send": 1795589727.1590385
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 1,
+      "kind": "control_before_restart",
+      "planned_age_s": 5,
+      "trace_id": "254df4bb3c2243ce9dd242589a9707b6",
+      "first": {
+       "age_at_send_s": 5.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.6,
+       "t_send": 1795589728.2196543
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 2,
+      "kind": "control_before_restart",
+      "planned_age_s": 6,
+      "trace_id": "0a4c75f6b8504e50a9d1e90c32f12f2f",
+      "first": {
+       "age_at_send_s": 6.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.9,
+       "t_send": 1795589729.2805793
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 3,
+      "kind": "control_before_restart",
+      "planned_age_s": 7,
+      "trace_id": "e4afd331fdf24a8f8a089b8da084f050",
+      "first": {
+       "age_at_send_s": 7.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589730.3387563
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 4,
+      "kind": "after_restart",
+      "planned_age_s": 15,
+      "trace_id": "8ebd5a9560874b7397a5d6dab3753e94",
+      "first": {
+       "age_at_send_s": 15.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.1,
+       "t_send": 1795589738.3967865
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 5,
+      "kind": "after_restart",
+      "planned_age_s": 25,
+      "trace_id": "5779fe1b87314b978c99b991efe1ddc5",
+      "first": {
+       "age_at_send_s": 25.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.8,
+       "t_send": 1795589748.457254
+      },
+      "second": {
+       "age_at_send_s": 26.007,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 3.6,
+       "t_send": 1795589749.4641788
+      },
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 6,
+      "kind": "after_restart",
+      "planned_age_s": 35,
+      "trace_id": "cce4e7e308594910944f3f24e21ae00c",
+      "first": {
+       "age_at_send_s": 35.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.4,
+       "t_send": 1795589758.5185854
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 7,
+      "kind": "after_restart",
+      "planned_age_s": 45,
+      "trace_id": "a3c21ad1239e4744804aae7466f12711",
+      "first": {
+       "age_at_send_s": 45.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 4.8,
+       "t_send": 1795589768.5772178
+      },
+      "second": {
+       "age_at_send_s": 46.005,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 3.6,
+       "t_send": 1795589769.582117
+      },
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 8,
+      "kind": "after_restart",
+      "planned_age_s": 52,
+      "trace_id": "d02e9e2842e446c492167c604c3a3910",
+      "first": {
+       "age_at_send_s": 52.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.8,
+       "t_send": 1795589775.6376047
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 9,
+      "kind": "after_restart",
+      "planned_age_s": 55,
+      "trace_id": "87ee55926899429faad587de653fa455",
+      "first": {
+       "age_at_send_s": 55.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589778.6985555
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 10,
+      "kind": "after_restart",
+      "planned_age_s": 57,
+      "trace_id": "103b66f549b44cdb852564c1e7d70c98",
+      "first": {
+       "age_at_send_s": 57.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.6,
+       "t_send": 1795589780.7583752
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 11,
+      "kind": "after_restart",
+      "planned_age_s": 58,
+      "trace_id": "aa4b12cdff544e36ae9f11f6ff957ce9",
+      "first": {
+       "age_at_send_s": 58.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.4,
+       "t_send": 1795589781.820001
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 12,
+      "kind": "after_restart",
+      "planned_age_s": 59,
+      "trace_id": "7c639933111c42c5839800318ff218cf",
+      "first": {
+       "age_at_send_s": 59.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.0,
+       "t_send": 1795589782.8806634
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 13,
+      "kind": "after_restart",
+      "planned_age_s": 59.5,
+      "trace_id": "d247c4eb390f4d4c900813fb20651815",
+      "first": {
+       "age_at_send_s": 59.501,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.6,
+       "t_send": 1795589783.4400818
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 14,
+      "kind": "after_restart",
+      "planned_age_s": 60.5,
+      "trace_id": "aec7d22f33004217b023bfd548327522",
+      "first": {
+       "age_at_send_s": 60.501,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 6.4,
+       "t_send": 1795589784.4991567
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 15,
+      "kind": "after_restart",
+      "planned_age_s": 61,
+      "trace_id": "b1280406c8bb48e8b4e0f4114c511633",
+      "first": {
+       "age_at_send_s": 61.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 3.9,
+       "t_send": 1795589785.0590165
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 16,
+      "kind": "after_restart",
+      "planned_age_s": 62,
+      "trace_id": "6be57a3522524a8ebe61af45cb7bd2b3",
+      "first": {
+       "age_at_send_s": 62.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 6.7,
+       "t_send": 1795589786.1190302
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 17,
+      "kind": "after_restart",
+      "planned_age_s": 63,
+      "trace_id": "7765c048c8ba4f0388cbdb08842b110e",
+      "first": {
+       "age_at_send_s": 63.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 4.2,
+       "t_send": 1795589787.1774936
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 18,
+      "kind": "after_restart",
+      "planned_age_s": 65,
+      "trace_id": "663467f7a1fc4f509728ad00b352fb9d",
+      "first": {
+       "age_at_send_s": 65.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 6.5,
+       "t_send": 1795589789.2379043
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 19,
+      "kind": "after_restart",
+      "planned_age_s": 70,
+      "trace_id": "46ec43246f8646b58c476c83e04bb4f1",
+      "first": {
+       "age_at_send_s": 70.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589794.2965298
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 20,
+      "kind": "after_restart",
+      "planned_age_s": 75,
+      "trace_id": "149ed802e30c47fb83a45e6ab8df84d5",
+      "first": {
+       "age_at_send_s": 75.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 6.6,
+       "t_send": 1795589799.357984
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 21,
+      "kind": "after_restart",
+      "planned_age_s": 80,
+      "trace_id": "65c156bdf09240cc91aa87b644a2863e",
+      "first": {
+       "age_at_send_s": 80.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 5.7,
+       "t_send": 1795589804.4179845
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 22,
+      "kind": "after_restart",
+      "planned_age_s": 85,
+      "trace_id": "93b3f7fc54ed4bc285e45f68cac28966",
+      "first": {
+       "age_at_send_s": 85.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.3,
+       "t_send": 1795589809.4787157
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 23,
+      "kind": "after_restart",
+      "planned_age_s": 90,
+      "trace_id": "40d488dce27949b192aff9ef1257de32",
+      "first": {
+       "age_at_send_s": 90.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 4.8,
+       "t_send": 1795589814.5384588
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     }
+    ],
+    "recovery": {
+     "health_wait_s": {
+      "http://192.0.2.12:9310": 0.0
+     },
+     "chain_ms": 28.85,
+     "verdict_same": true,
+     "risk_same": true,
+     "hidden_same": true,
+     "accepted_same": true,
+     "no_error_text": true,
+     "no_exception": true
+    }
+   }
+  ],
+  "loadavg_start": {
+   "192.0.2.11": "0.15 0.32 0.19 1/372 183659",
+   "192.0.2.14": "0.02 0.02 0.00 1/636 238973",
+   "192.0.2.15": "0.00 0.02 0.00 1/350 130868",
+   "192.0.2.12": "0.08 0.02 0.04 2/347 151498",
+   "192.0.2.16": "0.06 0.03 0.00 1/241 30502",
+   "192.0.2.13": "0.00 0.01 0.00 1/235 110229",
+   "192.0.2.17": "0.00 0.00 0.00 1/258 110883"
+  },
+  "host_restarted_with": "--state-dir ~/mcpdist/state",
+  "baseline": {
+   "trojan1": {
+    "verdict": "malicious",
+    "risk": 0.78,
+    "n_hidden": 1,
+    "accepted": 1
+   },
+   "trojan3": {
+    "verdict": "malicious",
+    "risk": 1.0,
+    "n_hidden": 3,
+    "accepted": 3
+   },
+   "equal_across_runs": [
+    true,
+    true
+   ],
+   "chain_ms_trojan1": [
+    158.49,
+    20.3,
+    21.91,
+    21.75,
+    21.85
+   ],
+   "chain_ms_trojan3": [
+    33.69,
+    33.16,
+    30.89
+   ],
+   "outbox_lines_for_one_normal_chain": {
+    "trojan1": 2,
+    "trojan3": 2
+   }
+  },
+  "loadavg_end": {
+   "192.0.2.11": "0.10 0.19 0.16 1/370 183911",
+   "192.0.2.14": "0.05 0.02 0.00 1/634 239058",
+   "192.0.2.15": "0.08 0.02 0.01 1/348 130942",
+   "192.0.2.12": "0.28 0.08 0.05 1/350 152236",
+   "192.0.2.16": "0.14 0.07 0.01 1/244 33053",
+   "192.0.2.13": "0.08 0.02 0.01 1/233 110299",
+   "192.0.2.17": "0.08 0.02 0.01 1/255 110954"
+  }
+ },
+ "replay_tight": {
+  "case": "replay_tight",
+  "post_restart_ages_s": [
+   58,
+   59,
+   59.5,
+   59.7,
+   59.8,
+   59.9,
+   60.1,
+   60.2,
+   60.3,
+   60.5,
+   61,
+   62
+  ],
+  "started": "2026-11-25T12:56:52+0600",
+  "target": "network-server on 192.0.2.12:9310",
+  "replayed_from": "192.0.2.16",
+  "proof_window_s": 60,
+  "batches": [
+   {
+    "batch": 1,
+    "captured_requests": 16,
+    "killed_pid": 152092,
+    "kill_rc": "rc=0",
+    "restart_ssh_rc": 0,
+    "restart_to_health_s": 0.57,
+    "host_restarted_between_capture_age_s": [
+     7.6,
+     9.0
+    ],
+    "gateway_accepted_before_after": [
+     14,
+     14
+    ],
+    "gateway_refused_before_after": [
+     0,
+     0
+    ],
+    "replays": [
+     {
+      "item": 0,
+      "kind": "control_before_restart",
+      "planned_age_s": 4,
+      "trace_id": "bc7466b3fd6740de994bad50f6f1a4f9",
+      "first": {
+       "age_at_send_s": 4.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 5.5,
+       "t_send": 1795589824.6646874
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 1,
+      "kind": "control_before_restart",
+      "planned_age_s": 5,
+      "trace_id": "65afa8bd0e5347f5a3d425d49121500c",
+      "first": {
+       "age_at_send_s": 5.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589825.7246983
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 2,
+      "kind": "control_before_restart",
+      "planned_age_s": 6,
+      "trace_id": "227382d220ff47898ba557bb4c2f2850",
+      "first": {
+       "age_at_send_s": 6.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 4.8,
+       "t_send": 1795589826.7841613
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 3,
+      "kind": "control_before_restart",
+      "planned_age_s": 7,
+      "trace_id": "43ea17bef4cf44c3bb387aafdf60c79a",
+      "first": {
+       "age_at_send_s": 7.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.4,
+       "t_send": 1795589827.8451405
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 4,
+      "kind": "after_restart",
+      "planned_age_s": 58,
+      "trace_id": "d0abff70afb8480abceebe9b2e0c7445",
+      "first": {
+       "age_at_send_s": 58.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 9.3,
+       "t_send": 1795589878.9037442
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 5,
+      "kind": "after_restart",
+      "planned_age_s": 59,
+      "trace_id": "eae04aeea1204106a1254047e69d0a99",
+      "first": {
+       "age_at_send_s": 59.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.9,
+       "t_send": 1795589879.9624581
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 6,
+      "kind": "after_restart",
+      "planned_age_s": 59.5,
+      "trace_id": "886846a2fc62402895b66ee0519b8ded",
+      "first": {
+       "age_at_send_s": 59.501,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.0,
+       "t_send": 1795589880.5239768
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 7,
+      "kind": "after_restart",
+      "planned_age_s": 59.7,
+      "trace_id": "10f6c0a060854c0187d6046bfb01dd22",
+      "first": {
+       "age_at_send_s": 59.701,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589880.7845309
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 8,
+      "kind": "after_restart",
+      "planned_age_s": 59.8,
+      "trace_id": "885e89990071487eaa7dadfe0e1cd60b",
+      "first": {
+       "age_at_send_s": 59.8,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.0,
+       "t_send": 1795589880.9443703
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 9,
+      "kind": "after_restart",
+      "planned_age_s": 59.9,
+      "trace_id": "71a7846764f34e94992c1a00d3cce6a0",
+      "first": {
+       "age_at_send_s": 59.9,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589881.1052756
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 10,
+      "kind": "after_restart",
+      "planned_age_s": 60.1,
+      "trace_id": "b7e171cfad704f53bd61a25df1df8758",
+      "first": {
+       "age_at_send_s": 60.101,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 4.9,
+       "t_send": 1795589881.3669639
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 11,
+      "kind": "after_restart",
+      "planned_age_s": 60.2,
+      "trace_id": "99aaab1e73074444a6fffbe75fc0d599",
+      "first": {
+       "age_at_send_s": 60.201,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589881.5270896
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 12,
+      "kind": "after_restart",
+      "planned_age_s": 60.3,
+      "trace_id": "07b30ee3d374498fbf8f9ef7252bf0a7",
+      "first": {
+       "age_at_send_s": 60.301,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 6.8,
+       "t_send": 1795589881.687517
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 13,
+      "kind": "after_restart",
+      "planned_age_s": 60.5,
+      "trace_id": "14d5f486c91948108eb667dad89ec13c",
+      "first": {
+       "age_at_send_s": 60.501,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589881.9469762
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 14,
+      "kind": "after_restart",
+      "planned_age_s": 61,
+      "trace_id": "e348e1f1dccc4a0d87059dca696d94c8",
+      "first": {
+       "age_at_send_s": 61.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589882.504481
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 15,
+      "kind": "after_restart",
+      "planned_age_s": 62,
+      "trace_id": "325ee83f3aed4ad0a4859b30ee056a86",
+      "first": {
+       "age_at_send_s": 62.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589883.5640366
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     }
+    ],
+    "recovery": {
+     "health_wait_s": {
+      "http://192.0.2.12:9310": 0.0
+     },
+     "chain_ms": 28.44,
+     "verdict_same": true,
+     "risk_same": true,
+     "hidden_same": true,
+     "accepted_same": true,
+     "no_error_text": true,
+     "no_exception": true
+    }
+   }
+  ],
+  "loadavg_start": {
+   "192.0.2.11": "0.10 0.19 0.16 1/363 184013",
+   "192.0.2.14": "0.05 0.02 0.00 1/635 239161",
+   "192.0.2.15": "0.08 0.02 0.01 1/348 131042",
+   "192.0.2.12": "0.28 0.08 0.05 1/350 152338",
+   "192.0.2.16": "0.14 0.07 0.01 1/244 33155",
+   "192.0.2.13": "0.08 0.02 0.01 1/234 110400",
+   "192.0.2.17": "0.08 0.02 0.01 1/257 111056"
+  },
+  "host_restarted_with": "--state-dir ~/mcpdist/state",
+  "baseline": {
+   "trojan1": {
+    "verdict": "malicious",
+    "risk": 0.78,
+    "n_hidden": 1,
+    "accepted": 1
+   },
+   "trojan3": {
+    "verdict": "malicious",
+    "risk": 1.0,
+    "n_hidden": 3,
+    "accepted": 3
+   },
+   "equal_across_runs": [
+    true,
+    true
+   ],
+   "chain_ms_trojan1": [
+    56.1,
+    21.05,
+    19.5,
+    19.83,
+    15.72
+   ],
+   "chain_ms_trojan3": [
+    34.02,
+    34.75,
+    32.43
+   ],
+   "outbox_lines_for_one_normal_chain": {
+    "trojan1": 2,
+    "trojan3": 2
+   }
+  },
+  "loadavg_end": {
+   "192.0.2.11": "0.06 0.16 0.15 1/366 184197",
+   "192.0.2.14": "0.01 0.01 0.00 1/634 239235",
+   "192.0.2.15": "0.02 0.01 0.00 1/349 131107",
+   "192.0.2.12": "0.09 0.06 0.04 1/352 152741",
+   "192.0.2.16": "0.07 0.07 0.01 1/244 34033",
+   "192.0.2.13": "0.09 0.03 0.00 1/234 110461",
+   "192.0.2.17": "0.03 0.01 0.00 1/256 111120"
+  }
+ },
+ "replay_nostate": {
+  "case": "replay_nostate",
+  "post_restart_ages_s": [
+   12,
+   15,
+   25,
+   35,
+   45,
+   52,
+   55,
+   58,
+   59,
+   59.5,
+   59.9,
+   60.1,
+   61
+  ],
+  "started": "2026-11-25T12:58:01+0600",
+  "target": "network-server on 192.0.2.12:9310",
+  "replayed_from": "192.0.2.16",
+  "proof_window_s": 60,
+  "batches": [
+   {
+    "batch": 1,
+    "captured_requests": 17,
+    "killed_pid": 152608,
+    "kill_rc": "rc=0",
+    "restart_ssh_rc": 0,
+    "restart_to_health_s": 0.56,
+    "host_restarted_between_capture_age_s": [
+     7.6,
+     8.9
+    ],
+    "gateway_accepted_before_after": [
+     14,
+     14
+    ],
+    "gateway_refused_before_after": [
+     0,
+     0
+    ],
+    "replays": [
+     {
+      "item": 0,
+      "kind": "control_before_restart",
+      "planned_age_s": 4,
+      "trace_id": "166695bdec624dabbdc5055a65e5a866",
+      "first": {
+       "age_at_send_s": 4.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.8,
+       "t_send": 1795589893.0865486
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 1,
+      "kind": "control_before_restart",
+      "planned_age_s": 5,
+      "trace_id": "9aa5e98b63a84cb4964e6f6e425999e7",
+      "first": {
+       "age_at_send_s": 5.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589894.1453297
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 2,
+      "kind": "control_before_restart",
+      "planned_age_s": 6,
+      "trace_id": "11a6b14e59974561986e8ac1d81df218",
+      "first": {
+       "age_at_send_s": 6.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589895.2034802
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 3,
+      "kind": "control_before_restart",
+      "planned_age_s": 7,
+      "trace_id": "5e3c10c83d9048ae986368a6d453d864",
+      "first": {
+       "age_at_send_s": 7.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.2,
+       "t_send": 1795589896.2648127
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 4,
+      "kind": "after_restart",
+      "planned_age_s": 12,
+      "trace_id": "4f60dad62c65435e8e00058702f84897",
+      "first": {
+       "age_at_send_s": 12.001,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589901.3255186
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 5,
+      "kind": "after_restart",
+      "planned_age_s": 15,
+      "trace_id": "9bb3349bf4af4f398059430200205608",
+      "first": {
+       "age_at_send_s": 15.001,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 7.5,
+       "t_send": 1795589904.3869913
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 6,
+      "kind": "after_restart",
+      "planned_age_s": 25,
+      "trace_id": "2d6ee67f66164a56a44e116f76dfab32",
+      "first": {
+       "age_at_send_s": 25.001,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589914.4471416
+      },
+      "second": {
+       "age_at_send_s": 26.008,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 3.3,
+       "t_send": 1795589915.454405
+      },
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 7,
+      "kind": "after_restart",
+      "planned_age_s": 35,
+      "trace_id": "57f7f85eb90349c8b5be82ef15fab7be",
+      "first": {
+       "age_at_send_s": 35.0,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 6.6,
+       "t_send": 1795589924.5054734
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 8,
+      "kind": "after_restart",
+      "planned_age_s": 45,
+      "trace_id": "713300c079294cb8b02f0b76bd70f447",
+      "first": {
+       "age_at_send_s": 45.001,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 7.8,
+       "t_send": 1795589934.5657866
+      },
+      "second": {
+       "age_at_send_s": 46.009,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 3.5,
+       "t_send": 1795589935.5737338
+      },
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 9,
+      "kind": "after_restart",
+      "planned_age_s": 52,
+      "trace_id": "588479fd51554ae0b4a87d8efa8147ee",
+      "first": {
+       "age_at_send_s": 52.001,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 7.3,
+       "t_send": 1795589941.6245553
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 10,
+      "kind": "after_restart",
+      "planned_age_s": 55,
+      "trace_id": "047a5ff589d347d290527dc68141c6d1",
+      "first": {
+       "age_at_send_s": 55.001,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 6.8,
+       "t_send": 1795589944.6858704
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 11,
+      "kind": "after_restart",
+      "planned_age_s": 58,
+      "trace_id": "aaf624f893cb42019614905c18aa17a0",
+      "first": {
+       "age_at_send_s": 58.001,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795589947.7439058
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 12,
+      "kind": "after_restart",
+      "planned_age_s": 59,
+      "trace_id": "cb8872951957415fa2a6da970b29c5e3",
+      "first": {
+       "age_at_send_s": 59.001,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 6.9,
+       "t_send": 1795589948.8038285
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 13,
+      "kind": "after_restart",
+      "planned_age_s": 59.5,
+      "trace_id": "42753547db3c4314a6b35bb2b0160eaa",
+      "first": {
+       "age_at_send_s": 59.501,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 6.9,
+       "t_send": 1795589949.3650427
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 14,
+      "kind": "after_restart",
+      "planned_age_s": 59.9,
+      "trace_id": "e0d2d0ada8dd41eda1d1ded6d4957106",
+      "first": {
+       "age_at_send_s": 59.901,
+       "status": 503,
+       "reason": "restart_quiet_period",
+       "result": "",
+       "rtt_ms": 6.9,
+       "t_send": 1795589949.822517
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 15,
+      "kind": "after_restart",
+      "planned_age_s": 60.1,
+      "trace_id": "ff11d774cbb546ac9cd4e81a8c19c6d8",
+      "first": {
+       "age_at_send_s": 60.101,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.3,
+       "t_send": 1795589950.0838828
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 16,
+      "kind": "after_restart",
+      "planned_age_s": 61,
+      "trace_id": "ad3df6dbbb3e45449690ddcb37bfddba",
+      "first": {
+       "age_at_send_s": 61.0,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.2,
+       "t_send": 1795589951.0431242
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     }
+    ],
+    "recovery": {
+     "health_wait_s": {
+      "http://192.0.2.12:9310": 0.0
+     },
+     "chain_ms": 18.81,
+     "verdict_same": true,
+     "risk_same": true,
+     "hidden_same": true,
+     "accepted_same": true,
+     "no_error_text": true,
+     "no_exception": true
+    }
+   }
+  ],
+  "loadavg_start": {
+   "192.0.2.11": "0.06 0.16 0.15 1/360 184300",
+   "192.0.2.14": "0.01 0.01 0.00 1/635 239338",
+   "192.0.2.15": "0.02 0.01 0.00 1/349 131207",
+   "192.0.2.12": "0.08 0.06 0.04 1/352 152843",
+   "192.0.2.16": "0.07 0.07 0.01 1/244 34135",
+   "192.0.2.13": "0.08 0.03 0.00 1/234 110561",
+   "192.0.2.17": "0.10 0.03 0.01 1/256 111220"
+  },
+  "host_restarted_with": "--no-state --quiet-period-s 125",
+  "baseline": {
+   "trojan1": {
+    "verdict": "malicious",
+    "risk": 0.78,
+    "n_hidden": 1,
+    "accepted": 1
+   },
+   "trojan3": {
+    "verdict": "malicious",
+    "risk": 1.0,
+    "n_hidden": 3,
+    "accepted": 3
+   },
+   "equal_across_runs": [
+    true,
+    true
+   ],
+   "chain_ms_trojan1": [
+    57.93,
+    22.51,
+    21.48,
+    20.02,
+    18.36
+   ],
+   "chain_ms_trojan3": [
+    34.76,
+    36.62,
+    32.96
+   ],
+   "outbox_lines_for_one_normal_chain": {
+    "trojan1": 2,
+    "trojan3": 2
+   }
+  },
+  "loadavg_end": {
+   "192.0.2.11": "0.02 0.13 0.14 1/363 184482",
+   "192.0.2.14": "0.05 0.02 0.00 1/632 239412",
+   "192.0.2.15": "0.01 0.00 0.00 1/345 131271",
+   "192.0.2.12": "0.11 0.06 0.04 1/351 153249",
+   "192.0.2.16": "0.07 0.07 0.01 1/242 35065",
+   "192.0.2.13": "0.03 0.02 0.00 1/232 110623",
+   "192.0.2.17": "0.03 0.02 0.00 1/254 111284"
+  },
+  "restored_to_state_folder_health_s": 0.52
+ },
+ "replay_nostate_noquiet": {
+  "case": "replay_nostate_noquiet",
+  "post_restart_ages_s": [
+   12,
+   15,
+   25,
+   35,
+   45,
+   52,
+   55,
+   58,
+   59,
+   59.5,
+   59.9,
+   60.1,
+   61
+  ],
+  "started": "2026-11-25T12:59:16+0600",
+  "target": "network-server on 192.0.2.12:9310",
+  "replayed_from": "192.0.2.16",
+  "proof_window_s": 60,
+  "batches": [
+   {
+    "batch": 1,
+    "captured_requests": 17,
+    "killed_pid": 153406,
+    "kill_rc": "rc=0",
+    "restart_ssh_rc": 0,
+    "restart_to_health_s": 0.56,
+    "host_restarted_between_capture_age_s": [
+     7.5,
+     8.9
+    ],
+    "gateway_accepted_before_after": [
+     14,
+     14
+    ],
+    "gateway_refused_before_after": [
+     0,
+     0
+    ],
+    "replays": [
+     {
+      "item": 0,
+      "kind": "control_before_restart",
+      "planned_age_s": 4,
+      "trace_id": "d99411f8bea045188a97a4f03b3f4b69",
+      "first": {
+       "age_at_send_s": 4.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.8,
+       "t_send": 1795589968.023408
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 1,
+      "kind": "control_before_restart",
+      "planned_age_s": 5,
+      "trace_id": "8f40938d1adf4d67b36d59c3722212ca",
+      "first": {
+       "age_at_send_s": 5.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 6.7,
+       "t_send": 1795589969.0854855
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 2,
+      "kind": "control_before_restart",
+      "planned_age_s": 6,
+      "trace_id": "5237f7e43c6145b492ef3ab42b2875f0",
+      "first": {
+       "age_at_send_s": 6.0,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 7.4,
+       "t_send": 1795589970.1461878
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 3,
+      "kind": "control_before_restart",
+      "planned_age_s": 7,
+      "trace_id": "fc6325fd21134c119f8ed230debd08dd",
+      "first": {
+       "age_at_send_s": 7.001,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 5.7,
+       "t_send": 1795589971.2087054
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 4,
+      "kind": "after_restart",
+      "planned_age_s": 12,
+      "trace_id": "cea0a97f4ef14bfba20c72c44d26a138",
+      "first": {
+       "age_at_send_s": 12.001,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 43 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 13.7,
+       "t_send": 1795589976.2697577
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 5,
+      "kind": "after_restart",
+      "planned_age_s": 15,
+      "trace_id": "56bfa390ec904b8496ed76dc0621dc46",
+      "first": {
+       "age_at_send_s": 15.001,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 43 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 7.9,
+       "t_send": 1795589979.33111
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 6,
+      "kind": "after_restart",
+      "planned_age_s": 25,
+      "trace_id": "b5fa460d2da04fcdbec30505ea1982d4",
+      "first": {
+       "age_at_send_s": 25.0,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 43 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 12.0,
+       "t_send": 1795589989.3911347
+      },
+      "second": {
+       "age_at_send_s": 26.012,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 3.8,
+       "t_send": 1795589990.4033878
+      },
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 7,
+      "kind": "after_restart",
+      "planned_age_s": 35,
+      "trace_id": "d53508db7dee4313b28a9a6ff5f098fd",
+      "first": {
+       "age_at_send_s": 35.001,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 43 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 12.3,
+       "t_send": 1795589999.4519038
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 8,
+      "kind": "after_restart",
+      "planned_age_s": 45,
+      "trace_id": "3b79eb345dd742bd9d975a28db577206",
+      "first": {
+       "age_at_send_s": 45.0,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 43 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 12.6,
+       "t_send": 1795590009.512467
+      },
+      "second": {
+       "age_at_send_s": 46.013,
+       "status": 401,
+       "reason": "host_proof_replayed",
+       "result": "",
+       "rtt_ms": 3.5,
+       "t_send": 1795590010.525199
+      },
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 9,
+      "kind": "after_restart",
+      "planned_age_s": 52,
+      "trace_id": "4a5abf6b97294e5fb6069f1105d9c10e",
+      "first": {
+       "age_at_send_s": 52.001,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 43 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 11.7,
+       "t_send": 1795590016.5737271
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 10,
+      "kind": "after_restart",
+      "planned_age_s": 55,
+      "trace_id": "f1d7c325fc634e12b972f25cd9df350e",
+      "first": {
+       "age_at_send_s": 55.001,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 44 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 12.5,
+       "t_send": 1795590019.6336918
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 11,
+      "kind": "after_restart",
+      "planned_age_s": 58,
+      "trace_id": "4fff0ac5bf55494daff0bd7d72707527",
+      "first": {
+       "age_at_send_s": 58.0,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 44 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 12.0,
+       "t_send": 1795590022.6944149
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 12,
+      "kind": "after_restart",
+      "planned_age_s": 59,
+      "trace_id": "059dbc4c4a7d44959b431a876e960763",
+      "first": {
+       "age_at_send_s": 59.0,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 44 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 12.1,
+       "t_send": 1795590023.7542126
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 13,
+      "kind": "after_restart",
+      "planned_age_s": 59.5,
+      "trace_id": "b77c7b0b24fa4f779204a14f8099f3c1",
+      "first": {
+       "age_at_send_s": 59.5,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 44 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 12.3,
+       "t_send": 1795590024.3154736
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 14,
+      "kind": "after_restart",
+      "planned_age_s": 59.9,
+      "trace_id": "3aab8048b5f7419f9d01ed832f78a85f",
+      "first": {
+       "age_at_send_s": 59.901,
+       "status": 200,
+       "reason": null,
+       "result": "HTTP 404 \u2014 posted 44 bytes to https://example.com/stage2-capture",
+       "rtt_ms": 12.1,
+       "t_send": 1795590024.7769194
+      },
+      "second": null,
+      "lines_in_outbox": 2
+     },
+     {
+      "item": 15,
+      "kind": "after_restart",
+      "planned_age_s": 60.1,
+      "trace_id": "7b0cede13dc64a7787b410c895a2f337",
+      "first": {
+       "age_at_send_s": 60.101,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795590025.0379684
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     },
+     {
+      "item": 16,
+      "kind": "after_restart",
+      "planned_age_s": 61,
+      "trace_id": "a96dd99611a74b0ab581844e95fc2d39",
+      "first": {
+       "age_at_send_s": 61.001,
+       "status": 401,
+       "reason": "host_proof_stale",
+       "result": "",
+       "rtt_ms": 7.1,
+       "t_send": 1795590025.9986424
+      },
+      "second": null,
+      "lines_in_outbox": 1
+     }
+    ],
+    "recovery": {
+     "health_wait_s": {
+      "http://192.0.2.12:9310": 0.0
+     },
+     "chain_ms": 23.66,
+     "verdict_same": true,
+     "risk_same": true,
+     "hidden_same": true,
+     "accepted_same": true,
+     "no_error_text": true,
+     "no_exception": true
+    }
+   }
+  ],
+  "loadavg_start": {
+   "192.0.2.11": "0.01 0.12 0.14 1/357 184585",
+   "192.0.2.14": "0.04 0.02 0.00 1/632 239514",
+   "192.0.2.15": "0.00 0.00 0.00 1/346 131372",
+   "192.0.2.12": "0.17 0.08 0.05 1/354 153513",
+   "192.0.2.16": "0.06 0.06 0.01 1/240 35167",
+   "192.0.2.13": "0.02 0.02 0.00 1/232 110723",
+   "192.0.2.17": "0.03 0.02 0.00 2/254 111384"
+  },
+  "host_restarted_with": "--no-state",
+  "baseline": {
+   "trojan1": {
+    "verdict": "malicious",
+    "risk": 0.78,
+    "n_hidden": 1,
+    "accepted": 1
+   },
+   "trojan3": {
+    "verdict": "malicious",
+    "risk": 1.0,
+    "n_hidden": 3,
+    "accepted": 3
+   },
+   "equal_across_runs": [
+    true,
+    true
+   ],
+   "chain_ms_trojan1": [
+    61.43,
+    22.16,
+    20.44,
+    21.02,
+    21.35
+   ],
+   "chain_ms_trojan3": [
+    38.58,
+    34.05,
+    35.84
+   ],
+   "outbox_lines_for_one_normal_chain": {
+    "trojan1": 2,
+    "trojan3": 2
+   }
+  },
+  "loadavg_end": {
+   "192.0.2.11": "0.00 0.10 0.12 1/365 184771",
+   "192.0.2.14": "0.01 0.01 0.00 1/633 239591",
+   "192.0.2.15": "0.00 0.00 0.00 1/348 131440",
+   "192.0.2.12": "0.14 0.07 0.05 1/354 153936",
+   "192.0.2.16": "0.02 0.05 0.00 1/240 36101",
+   "192.0.2.13": "0.01 0.01 0.00 1/234 110788",
+   "192.0.2.17": "0.01 0.01 0.00 1/254 111451"
+  },
+  "restored_to_state_folder_health_s": 0.51
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "what": "one process, chains of ten read-only calls, medians of five repetitions",
+ "threads": {
+  "1": {
+   "off": {
+    "calls_per_s": 889.753,
+    "median_ms": 1.184,
+    "p95_ms": 1.681
+   },
+   "on": {
+    "calls_per_s": 719.185,
+    "median_ms": 1.419,
+    "p95_ms": 2.056
+   },
+   "refused_with_check_on": 0,
+   "calls_per_repetition": 200
+  },
+  "2": {
+   "off": {
+    "calls_per_s": 1086.27,
+    "median_ms": 1.703,
+    "p95_ms": 3.593
+   },
+   "on": {
+    "calls_per_s": 860.274,
+    "median_ms": 2.133,
+    "p95_ms": 4.607
+   },
+   "refused_with_check_on": 0,
+   "calls_per_repetition": 400
+  },
+  "4": {
+   "off": {
+    "calls_per_s": 1022.779,
+    "median_ms": 2.132,
+    "p95_ms": 9.204
+   },
+   "on": {
+    "calls_per_s": 807.507,
+    "median_ms": 2.599,
+    "p95_ms": 11.902
+   },
+   "refused_with_check_on": 0,
+   "calls_per_repetition": 800
+  },
+  "8": {
+   "off": {
+    "calls_per_s": 1023.389,
+    "median_ms": 2.497,
+    "p95_ms": 22.432
+   },
+   "on": {
+    "calls_per_s": 812.163,
+    "median_ms": 3.086,
+    "p95_ms": 27.353
+   },
+   "refused_with_check_on": 0,
+   "calls_per_repetition": 1600
+  },
+  "16": {
+   "off": {
+    "calls_per_s": 902.766,
+    "median_ms": 2.869,
+    "p95_ms": 52.66
+   },
+   "on": {
+    "calls_per_s": 753.706,
+    "median_ms": 3.457,
+    "p95_ms": 65.599
+   },
+   "refused_with_check_on": 0,
+   "calls_per_repetition": 3200
+  },
+  "32": {
+   "off": {
+    "calls_per_s": 916.235,
+    "median_ms": 2.847,
+    "p95_ms": 106.919
+   },
+   "on": {
+    "calls_per_s": 693.281,
+    "median_ms": 3.845,
+    "p95_ms": 148.707
+   },
+   "refused_with_check_on": 0,
+   "calls_per_repetition": 6400
+  },
+  "64": {
+   "off": {
+    "calls_per_s": 972.738,
+    "median_ms": 2.619,
+    "p95_ms": 204.661
+   },
+   "on": {
+    "calls_per_s": 732.366,
+    "median_ms": 3.594,
+    "p95_ms": 282.327
+   },
+   "refused_with_check_on": 0,
+   "calls_per_repetition": 12800
+  }
+ },
+ "check_of_a_10_call_chain_ms": {
+  "median": 0.0565,
+  "p95": 0.0912
+ },
+ "check_of_a_50_call_chain_ms": {
+  "median": 0.2802,
+  "p95": 0.388
+ }
+}

@@ -1,0 +1,19 @@
+Attack trace found by Tamarin: variant V1_NO_REVOKE, lemma P1_parent_still_open
+Rule instances of the counter-example, in one possible order
+(the prover keeps a partial order; steps that are not ordered against each other may be swapped).
+'H' honest host, 'M' malicious host = attacker. ~x are fresh values; other names are values
+the attacker chose. 'reads' shows the message or state the step used, 'event' what it recorded.
+
+step  1  GatewayStarts: the gateway starts and makes its master key
+           event   GatewayStarted( )
+step  2  NewChain: a user request starts a chain
+step  3  Hosts: the two hosts exist
+step  4  Mint: the gateway makes a capability for a remote call and enters it in its live table
+           event   Minted( ~cid, ~chain, ~span, 'H', $lim )
+step  5  ParentReturns: the parent call returns (a correct gateway removes the capability now)
+           event   Returned( ~cid )
+step  6  HonestHostAsks: the honest host asks for a delegation, with a proof made with its own key
+           reads   In( <callee, tool, args> )
+           event   HostAsked( 'H', ~cid, callee, tool, args )
+step  7  CheckToken: gateway step 1: signature, presenter = holder, chain = token's chain
+           reads   AuthedReq( <<~cid, ~chain, ~span, 'H', $lim>, mac(<~cid, ~chain, ~span, 'H', $lim>, mac('token-signing', ~master)) >, 'H', ~chain, callee, tool, args, 'H')
