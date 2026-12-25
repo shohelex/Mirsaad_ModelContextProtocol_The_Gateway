@@ -1,6 +1,6 @@
 # Mirsaad
 
-This repository contains the code of our paper "Mirsaad: A Gateway Against Harmful Tool Chains" (under review). We have included the gateway, the testbed, all the experiments of the paper, the recorded runs, the result files and the formal models.
+This repository contains the code of our paper "Securing hidden server-to-server calls in the Model Context Protocol with call-bound delegation". We have included the gateway, the testbed, all the experiments of the paper, the recorded runs, the result files and the formal models.
 
 Mirsaad is an MCP gateway. Every tool call passes through the gateway. Now, assume that a server needs to call another server to serve a particular call. We call this a hidden call. This call also passes through the gateway. So, the gateway itself records the whole chain of calls (gateway record).
 
